@@ -1,7 +1,6 @@
 // import archipelagoLogin from "plugins/loginData.json"
 import { log, LogLevel } from "@peacockproject/core/loggingInterop"
 import { Controller } from "@peacockproject/core/controller"
-import { clearInventoryCache } from "@peacockproject/core/inventory"
 import { defaultFlags, getFlag, setFlag } from "@peacockproject/core/flags"
 import {
     Campaign,
@@ -6834,7 +6833,7 @@ const handleRecivedItems = (controller: Controller, itemIds: number[]) => {
                     apItemMap[everythingUnlockables["EVERYTHING"].apId].h1unlockable
                 )
             }
-            clearInventoryCache()
+            controller.inventoryService.clearInventoryCache()
         }
     }
     return !errorOccured
@@ -7194,7 +7193,7 @@ module.exports = function archipelagoCampaign(controller: Controller) {
 			}
 		}
 
-        clearInventoryCache()
+        controller.inventoryService.clearInventoryCache()
         for (const levelName in contractMap){
             setFlag("Level - "+levelName, false)
         }
