@@ -84,6 +84,7 @@ class HitmanContext(SuperContext):
                     self.load_map(1)
                     self.load_map(0)
                 try:
+                    self.check_versions()
                     self.set_slot_data()
                     self.set_goal()
                     self.process_checked_locations(args["checked_locations"])
@@ -112,6 +113,23 @@ class HitmanContext(SuperContext):
         ui = super().make_gui()
         ui.base_title = "Archipelago HITMAN Client"
         return ui
+
+    def check_versions(self):
+        gen_version = self.slot_data.get("gen_version","older than 0.8.0")
+        client_version = AutoWorldRegister.world_types[self.game].world_version.as_simple_string()
+        peacock_version = "older than 0.9.0"
+        try:
+            r = requests.get(self.peacock_url+"/version")
+            r.raise_for_status()
+            peacock_version = str(r.text)
+        except Exception as e:
+            print("Error getting peacock version", e)
+
+        if peacock_version != client_version or peacock_version != gen_version:
+            self.print_error("Version mismatch detected! If you encounter any issues, please make sure that the Hitman AP Client, Peacock Plugin and APWorld used for generation are the same version.")
+            self.print_error("Peacock Plugin: "+peacock_version)
+            self.print_error("Client APWorld: "+client_version)
+            self.print_error("APWorld used during generation: "+gen_version)
 
     def set_slot_data(self):
         logger.info("Sending Slot Data to Peacock...")

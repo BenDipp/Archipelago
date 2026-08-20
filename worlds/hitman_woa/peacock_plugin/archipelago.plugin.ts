@@ -7139,6 +7139,9 @@ module.exports = function archipelagoCampaign(controller: Controller) {
     webFeaturesRouter.get("/archipelago", (req,res)=>{
         res.contentType("text").send("OK")
     })
+    webFeaturesRouter.get("/archipelago/version", (req,res)=>{
+        res.contentType("text").send("0.8.3")
+    })
     webFeaturesRouter.post("/archipelago/sendCheckedLocations", (req,res)=>{
         const locationIds: number[] = JSON.parse(String(req.query.items))
         const worked = handleCheckedLocations(controller, locationIds)
