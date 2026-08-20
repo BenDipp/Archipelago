@@ -595,6 +595,7 @@ class HitmanWorld(World):
                     if location.name in section_tuple[1]:
                         if self.options.split_itemsanity.value:
                             self.create_ut_event(section_tuple[0], section_tuple[1][0], split_item_pickup_location_table[section_tuple[1][0]].get_rule(self.enabled_entitlements[self.player]), map_region)
+                            self.create_ut_event(section_tuple[1][0]+("​"*section_tuple[1][1].count("​")), section_tuple[1][0], split_item_pickup_location_table[section_tuple[1][0]].get_rule(self.enabled_entitlements[self.player]), map_region)
                         else:
                             self.create_ut_event(section_tuple[0], section_tuple[1][1].strip("​"), split_item_pickup_location_table[section_tuple[1][0]].get_rule(self.enabled_entitlements[self.player]), map_region)
             if not self.options.split_itemsanity.value and "split_itemsanity" in self.enabled_entitlements[self.player]:
@@ -610,6 +611,8 @@ class HitmanWorld(World):
         return HitmanItem(event, ItemClassification.progression, None, self.player)
 
     def create_ut_event(self, name:str, real_location:str, rule:Rule, connecting_region:Region):
+        if any(name == location.name for location in self.multiworld.get_locations(self.player)):
+            return
         region = HitmanRegion(name, self.player, self.multiworld)
         region.ut_mirrored_location = real_location #return true in "can_reach" if this location was checked
         connecting_region.connect(region, rule=rule)
