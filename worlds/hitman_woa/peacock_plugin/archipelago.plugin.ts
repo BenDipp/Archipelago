@@ -7468,7 +7468,9 @@ module.exports = function archipelagoCampaign(controller: Controller) {
          },
          session: ContractSession)=>{
         if(event.Name == "ContractStart" || event.Name == "ContractLoad"){
-            sendToSSE({id:"autoTabLocation", map: modifiedContractMap[session.contractId].name})
+            if(modifiedContractMap[session.contractId] !== undefined){
+                sendToSSE({id:"autoTabLocation", map: modifiedContractMap[session.contractId].name})
+            }
         }
         if(event.Name == "ContractFailed" || event.Name == "ContractEnd"){
             sendToSSE({id:"autoTabLocation", map:"overview"})
