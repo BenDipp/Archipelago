@@ -44,6 +44,13 @@ class HitmanWorld(World):
     options_dataclass = HitmanOptions
     options: HitmanOptions
 
+    @staticmethod
+    def map_page_index(map_name):
+        print(map_name)
+        if map_name not in list(goal_table):
+            return 0
+        return list(goal_table).index(map_name)+1
+
     tracker_world: ClassVar = {
         "map_page_folder" : "tracker",
         "map_page_maps" : "maps/maps.json",
@@ -53,9 +60,9 @@ class HitmanWorld(World):
                                 "locations/completion_locations.json",
                                 "locations/elimination_locations.json",
                                 "locations/disguise_locations.json"],
-        "map_page_layouts": ["layouts/layout.json"]
-        #"map_page_setting_key" : <optional tag that informs which data storage key will be watched for auto tabbing> TODO: is Autotabbing possible?
-        #"map_page_index" : <optional function that will control the auto tabbing>
+        "map_page_layouts": ["layouts/layout.json"],
+        "map_page_setting_key" : "{player}_{team}_UT_MAP",
+        "map_page_index": map_page_index
     }
 
     location_name_to_id = {name: data.id + base_id for name, data in location_table.items()}

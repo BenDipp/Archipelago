@@ -7,36 +7,6 @@
     "location_shape": "diamond"
   },
   {
-    "name": "berlin_3",
-    "location_size": 10,
-    "location_border_thickness": 2,
-    "img": "images/berlin_3.jpeg"
-  },
-  {
-    "name": "ica_facility_3",
-    "location_size": 10,
-    "location_border_thickness": 2,
-    "img": "images/ica_facility_3.jpeg"
-  },
-  {
-    "name": "colorado_3",
-    "location_size": 10,
-    "location_border_thickness": 2,
-    "img": "images/colorado_3.jpeg"
-  },
-  {
-    "name": "hawkes_bay_2",
-    "location_size": 10,
-    "location_border_thickness": 2,
-    "img": "images/hawkes_bay_2.jpeg"
-  },
-  {
-    "name": "haven_island_3",
-    "location_size": 10,
-    "location_border_thickness": 2,
-    "img": "images/haven_island_3.jpeg"
-  },
-  {
     "name": "ica_facility_all",
     "location_size": 10,
     "location_border_thickness": 2,
@@ -167,6 +137,37 @@
     "location_size": 10,
     "location_border_thickness": 2,
     "img": "images/ambrose_island_all.jpeg"
+  },
+
+  {
+    "name": "berlin_3",
+    "location_size": 10,
+    "location_border_thickness": 2,
+    "img": "images/berlin_3.jpeg"
+  },
+  {
+    "name": "ica_facility_3",
+    "location_size": 10,
+    "location_border_thickness": 2,
+    "img": "images/ica_facility_3.jpeg"
+  },
+  {
+    "name": "colorado_3",
+    "location_size": 10,
+    "location_border_thickness": 2,
+    "img": "images/colorado_3.jpeg"
+  },
+  {
+    "name": "hawkes_bay_2",
+    "location_size": 10,
+    "location_border_thickness": 2,
+    "img": "images/hawkes_bay_2.jpeg"
+  },
+  {
+    "name": "haven_island_3",
+    "location_size": 10,
+    "location_border_thickness": 2,
+    "img": "images/haven_island_3.jpeg"
   },
 
   { "name" : "ica_facility_0", "location_size": 10, "location_border_thickness": 2, "img": "images/ica_facility_0.jpeg"},

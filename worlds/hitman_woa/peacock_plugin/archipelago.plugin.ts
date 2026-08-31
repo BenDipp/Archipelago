@@ -3,7 +3,7 @@ import { log, LogLevel } from "@peacockproject/core/loggingInterop"
 import { Controller } from "@peacockproject/core/controller"
 import { defaultFlags, getFlag, setFlag } from "@peacockproject/core/flags"
 import {
-    Campaign,
+    Campaign, ClientToServerEvent, ContractSession,
     GameChanger,
     GameVersion,
     GenSingleMissionFunc,
@@ -6138,6 +6138,7 @@ const customImages: Record<string, {path:string, base64:string}> = {
 let challangeIdToApIdMap:Record<string,number> = {}
 let challangesNeedToBeUnset:boolean = false
 
+let SSEres: any = undefined
 const logTag = "Archipelago Plugin"
 const logArchipelago = (msg: string) => {
     log(LogLevel.INFO, msg, logTag)
@@ -6168,17 +6169,11 @@ let latestUnlockedLevel = ""
 
 const listOfUnsentChecks:number[] = []
 const checkLocation = (id:number) =>{
-    if(id !== undefined){
-        id = id + baseId
-        if(!listOfUnsentChecks.includes(id)){
-            logArchipelago("Saving id: "+id+" to send")
-            listOfUnsentChecks.push(id)
-        }else{
-            logArchipelago("Id: "+id+" already in list to send")
-        }
-    }else{
+    if(id === undefined) {
         errArchipelago("Invalid Archipelago Id found, either this Completed Level was not from AP or this item/elimination isn't a check.")
+        return
     }
+    sendToSSE({id:"checkedLocation",location:(id + baseId)})
 }
 const listOfUncheckedChallanges:string[]=[]
 function handleCheckedLocations(controller:Controller, locations:number[]):boolean{
@@ -7110,6 +7105,17 @@ function setupFlags(){
         setFlag("Level - "+levelName, false)
     }
 }
+
+function sendToSSE(message:any){
+    const stringedMessage = (typeof message === "string" ? message : JSON.stringify(message))
+    if(SSEres === undefined){
+        errArchipelago("Failed to send to client, no connection found. Sent data: "+ stringedMessage)
+        return
+    }
+    logArchipelago("Sending as SSE: "+stringedMessage)
+    SSEres.write(`data:${stringedMessage}\n\n`);
+}
+
 module.exports = function archipelagoCampaign(controller: Controller) {
     logArchipelago("Loading Archipelago Plugin (v0.9.0 Beta 1 (Trap Support))")
 
@@ -7265,6 +7271,27 @@ module.exports = function archipelagoCampaign(controller: Controller) {
                 res.status(200).send("Invalid goal mode")
         }
     })
+    webFeaturesRouter.get("/archipelago/SSE",(req,res)=>{
+        res.setHeader('Content-Type', 'text/event-stream');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Connection', 'keep-alive');
+
+        SSEres = res
+
+        sendToSSE({id:"text", text:"Connected to SSE"})
+    })
+    webFeaturesRouter.get("/archipelago/abortSSE",(req,res)=>{
+        if(SSEres !== undefined){
+            SSEres.end()
+        }
+        SSEres = undefined
+
+        res.status(200).send()
+    })
+    webFeaturesRouter.get("/archipelago/mockSSE/:msg",(req,res)=>{
+        sendToSSE(req.params.msg)
+        res.status(200).send()
+    })
 
     // =============== CAMPAIGN SETUP ==================
     controller.hooks.contributeCampaigns.tap("addArchipelagoCampaign",
@@ -7402,6 +7429,20 @@ module.exports = function archipelagoCampaign(controller: Controller) {
             }
         }
         return manifest
+    })
+    controller.hooks.newEvent.tap("noteMapForAutoTabbing",
+        (event: ClientToServerEvent<unknown>,
+         details: {
+            gameVersion: GameVersion
+            userId: string
+         },
+         session: ContractSession)=>{
+        if(event.Name == "ContractStart" || event.Name == "ContractLoad"){
+            sendToSSE({id:"autoTabLocation", map: modifiedContractMap[session.contractId].name})
+        }
+        if(event.Name == "ContractFailed" || event.Name == "ContractEnd"){
+            sendToSSE({id:"autoTabLocation", map:"overview"})
+        }
     })
     /*
     controller.hooks.onMissionEnd.tap("why no SA?",(session:ContractSession) => {

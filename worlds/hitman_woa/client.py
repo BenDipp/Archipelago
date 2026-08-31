@@ -1,4 +1,5 @@
 import asyncio
+import json
 
 import threading
 import time
@@ -34,7 +35,7 @@ class HitmanContext(SuperContext):
     slot_data = {}
     collected_contract_pieces = 0
     sse_thread = None
-    sse_running = False
+    sse_response = None
     peacock_url = "http://"+get_settings().hitman_woa_options.peacock_url+ "/_wf/archipelago"
     current_seed = None
 
@@ -104,8 +105,8 @@ class HitmanContext(SuperContext):
                 print("Not implemented cmd: "+cmd+", with args: "+str(args))
 
     async def disconnect(self, allow_autoreconnect: bool = False):
-        if self.sse_thread is not None:
-            self.sse_running = False
+        if self.sse_response is not None:
+            requests.get(self.peacock_url+"/abortSSE")
 
         await super().disconnect(allow_autoreconnect)
 
@@ -298,24 +299,51 @@ class HitmanContext(SuperContext):
             asyncio.run_coroutine_threadsafe(self.disconnect(False), asyncio.get_running_loop())
 
     def periodically_get_checks(self):
-        self.sse_running = True
-        while self.sse_running:
-            try:
-                response = requests.get(f"{self.peacock_url}/checks")
+        try:
+            response = requests.get(f"{self.peacock_url}/SSE", stream=True)
+            self.sse_response = response
+            response.raise_for_status()
+            for line in response.iter_lines():
+                if not line:
+                    continue
+                print(line)
+                message = json.loads(str(line).split("data:")[1].strip("'"))
+                match message["id"]:
+                    case "checkedLocation":
+                        if int(message["location"]) <= 15000:
+                            message["location"] = int(message["location"]) + base_id
+                        asyncio.run(self.check_locations([message["location"]]))
+                        if self.slot_data["goal_location_id"] == message["location"]:
+                            asyncio.run(self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}]))
+                    case "autoTabLocation":
+                        if tracker_loaded and self.auto_tab:
+                            print("tabbing to "+message["map"])
+                            if message["map"] == "overview":
+                                asyncio.run(self.send_msgs([{
+                                    "cmd": "Set",
+                                    "key": f"{self.slot}_{self.team}_UT_MAP",
+                                    "operations": [{"operation": "replace", "value": "overview"}]
+                                }]))
+                            else:
+                                new_map = next(key for key, value in goal_table.items() if value == message["map"])
+                                asyncio.run(self.send_msgs([{
+                                    "cmd": "Set",
+                                    "key": f"{self.slot}_{self.team}_UT_MAP",
+                                    "operations": [{"operation":"replace", "value": new_map}]}]))
+                            self.updateTracker()
+                    case "text":
+                        print(message["text"])
+                    case _:
+                        print("unknown SSE message: "+str(message))
 
-                response.raise_for_status()  # Raises on 4xx and 5xx codes
-                checks = response.json()
-                asyncio.run(self.check_locations(checks))
+            self.sse_response = None
+        except Exception as e:
+            print("Error in SSE thread:", e)
+            self.print_error("No response when trying to get Checks from Peacock, disconnecting")
 
-                if self.slot_data["goal_location_id"] in checks:
-                    asyncio.run(self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}]))
-            except requests.RequestException as e:
-                print("Error fetching checks:", e)
-                self.print_error("No response when trying to get Checks from Peacock, disconnecting")
-                asyncio.run(self.disconnect(False))
-                self.sse_running = False
-            if self.sse_running:
-                time.sleep(3)
+            self.sse_response = None
+            asyncio.run(self.disconnect(False))
+
     def print_error(self, text:str):
         self.ui.print_json([{"text":text,"type":"color","color":"red"}])
 
