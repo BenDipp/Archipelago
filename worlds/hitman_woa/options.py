@@ -454,6 +454,10 @@ class IncludeWizardItems(Toggle):
     """Include Items from the Wizard Pack"""
     display_name = "Include Wizard Pack Items"
 
+class IncludeHerbalistItems(Toggle):
+    """Include Items from the Herbalist Pack"""
+    display_name = "Include Herbalist Items"
+
 class IncludeTrinityItems(Toggle):
     """Include Items from the Trinity Pack"""
     display_name = "Include Trinity Pack Items"
@@ -469,6 +473,10 @@ class IncludeMakeshiftItems(Toggle):
 class IncludeSportsItems(Toggle):
     """Include Items from the World Champions Pack"""
     display_name = "Include World Champions Pack Items"
+
+class IncludeGetawayItems(Toggle):
+    """Include Items from the Getaway Pack"""
+    display_name = "Include Getaway Pack Items"
 
 class IncludeH2LegacyItems(Toggle):
     """For HITMAN 2: Include Items from the HITMAN Legacy Pack"""
@@ -553,11 +561,13 @@ class HitmanOptions(PerGameCommonOptions):
     include_eminem_items: IncludeEminemItems
     include_jovovich_items: IncludePatientZeroRequiemItems
     include_wizard_items: IncludeWizardItems
+    include_herbalist_items: IncludeHerbalistItems
 
     include_trinity_items: IncludeTrinityItems
     include_street_art_items: IncludeConcreteArtItems
     include_makeshift_items: IncludeMakeshiftItems
     include_sports_items: IncludeSportsItems
+    include_getaway_items: IncludeGetawayItems
 
     include_h2_silver_items: IncludeH2SilverItems
     include_h2_gold_items: IncludeH2GoldItems
@@ -621,6 +631,7 @@ option_groups = [
             IncludeConcreteArtItems,
             IncludeMakeshiftItems,
             IncludeSportsItems,
+            IncludeGetawayItems,
             IncludeTrinityItems,
             IncludeLambicItems,
             IncludePenecillinItems,
@@ -630,7 +641,8 @@ option_groups = [
             IncludeBruceLeeItems,
             IncludeEminemItems,
             IncludePatientZeroRequiemItems,
-            IncludeWizardItems
+            IncludeWizardItems,
+            IncludeHerbalistItems
         ]),
         OptionGroup("Included Items from HITMAN 2 DLC",[
             IncludeH2SilverItems,

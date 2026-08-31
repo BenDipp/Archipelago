@@ -319,6 +319,9 @@ class HitmanWorld(World):
                     self.enabled_entitlements[self.player].append("H3_VANITY_SPORT")
                     self.enabled_entitlements[self.player].append("H3_ET_PENICILLIN_ITEMS")
 
+                if self.options.include_getaway_items:
+                    self.enabled_entitlements[self.player].append("H3_VANITY_EG04")
+
                 # Check for H3 Elusive Target DLCs
                 if self.options.include_splitter_items:
                     self.enabled_entitlements[self.player].append("H3_ET_LAMBIC")
@@ -347,6 +350,9 @@ class HitmanWorld(World):
 
                 if self.options.include_wizard_items:
                     self.enabled_entitlements[self.player].append("H3_ET_POMADA")
+
+                if self.options.include_herbalist_items:
+                    self.enabled_entitlements[self.player].append("H3_ET_GREENTINI")
 
             case self.options.game_version.option_hitman_2:
                 self.enabled_entitlements[self.player].append("H2_BASE")

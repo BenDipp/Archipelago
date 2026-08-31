@@ -12,7 +12,7 @@ base_id = 2023011800
 	# 	1700-1719   Traps (peacock reserved to 1750)
 
 # id, required entitlement per game version (h0, h1, h2, h3) (all required), classifier, allowed to be duplicated, itemgroups
-item_table= {
+item_table = {
     "Level - ICA Facility":(1,[[],["ica_facility"],["ica_facility"],["ica_facility"]], ItemClassification.progression, False, ["Level - Any"]),
     "Level - Paris":(2,[[],["paris"],["paris"],["paris"]], ItemClassification.progression, False, ["Level - Any"]),
     "Level - Sapienza":(3,[[],["sapienza"],["sapienza"],["sapienza"]], ItemClassification.progression, False, ["Level - Any"]),
@@ -977,7 +977,36 @@ item_table= {
     "Suit - The Star Power Fit":(962,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Suit - Any"]),
     "Melee - Meat Fork":(963,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Melee - Any"]),
     "Tool - L-IV Access Dongle":(964,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Tool - Any"]),
-    "Explosive - The Muay Thai Duck":(965,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Explosive - Any"])
+    "Explosive - The Muay Thai Duck":(965,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Explosive - Any"]),
+    "Suit - The Entrepreneur Fur Coat":(966,[[],["N/A"],["N/A"],["H3_ET_GREENTINI"]], ItemClassification.filler, False, ["Suit - Any"]),
+    "Suit - The Hustler Tracksuit":(967,[[],["N/A"],["N/A"],["H3_ET_GREENTINI"]], ItemClassification.filler, False, ["Suit - Any"]),
+    "Suit - The Green G Fit":(968,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Suit - Any"]),
+    "Suit - The Hemp Suit":(969,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Suit - Any"]),
+    "Pistol - \"The Smoke\"":(970,[[],["N/A"],["N/A"],["H3_ET_GREENTINI"]], ItemClassification.filler, True, ["Pistol - Any"]),
+    "Suitcase - Big Biz Briefcase":(971,[[],["N/A"],["N/A"],["H3_ET_GREENTINI"]], ItemClassification.filler, False, ["Suitcase - Any"]),
+    "Distraction - Morsizzles Cookie":(972,[[],["N/A"],["N/A"],["H3_ET_GREENTINI"]], ItemClassification.filler, True, ["Distraction - Any"]),
+    "Melee - Ryte LX2 Custom Mic":(973,[[],["N/A"],["N/A"],["H3_ET_GREENTINI"]], ItemClassification.filler, True, ["Melee - Any"]),
+    "Suit - The Blue Lagoon Suit":(974,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, False, ["Suit - Any"]),
+    "Suit - The Sundown Casual Suit":(975,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, False, ["Suit - Any"]),
+    "Suit - The Riviera Retro Suit":(976,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, False, ["Suit - Any"]),
+    "Sniper - Sunsieger 300":(977,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, True, ["Sniper - Any"]),
+    "Pistol - The Sweetpea Baller":(978,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, True, ["Pistol - Any"]),
+    "Melee - SPF 47":(979,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, True, ["Melee - Any"]),
+    "Melee - Red Water Balloon":(980,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, True, ["Melee - Any"]),
+    "Suitcase - Croquet Case":(981,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, False, ["Suitcase - Any"]),
+    "Melee - Croquet Mallet":(982,[[],["N/A"],["N/A"],["H3_VANITY_EG04"]], ItemClassification.filler, True, ["Melee - Any"]),
+    "Tool - The Dank Duck":(983,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Tool - Any"]),
+    "Explosive - The See-No-Evil Duck":(984,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Explosive - Any"]),
+    "Explosive - The Purple Streak Proximity Explosive":(985,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Explosive - Any"]),
+    "Melee - Green Grapes":(986,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Melee - Any"]),
+    "Pistol - ICA19 Spider Lily":(987,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Pistol - Any"]),
+    "Distraction - Lucky Coin":(988,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, True, ["Distraction - Any"]),
+    #"Starting Location - Bench Outside Villa":(989,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Starting Location - Any"]),
+    #"Starting Location - Villa Terrace":(990,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Starting Location - Any"]),
+    #"Starting Location - Villa Bar":(991,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Starting Location - Any"]),
+    #"Starting Location - Cannabis Farm":(992,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Starting Location - Any"]),
+    #"Starting Location - Security Room Terrace":(993,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Starting Location - Any"]),
+    #"Starting Location - Private Island":(994,[[],["N/A"],["N/A"],["H3_BASE"]], ItemClassification.filler, False, ["Starting Location - Any"]),
 }
 item_table["Contract Piece"] = (1000,[[],["contract_mode"],["contract_mode"],["contract_mode"]],ItemClassification.progression, False, [])
 #item_table["Nothing"] = (1001,[],ItemClassification.filler, False, [])
