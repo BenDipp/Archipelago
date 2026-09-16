@@ -7,21 +7,21 @@ from .locations import game_changers_table
 
 class Goal(Choice):
     """The goal condition for your Archipelago run.
-    -level_completion: requires beating a specific level with a specific rating 
+    -mission_completion: requires beating a specific mission with a specific rating
     -contract_collection: shuffles a number of \"Contract Piece\" items into the item pool and requires the collection of them to instantly goal
-    -contract_collection_level_completion: requires beating a specific level with a specific rating, after collecting a certain number of Contract Pieces from the item pool to unlock that level
-    -number_of_completions: forces Contract Pieces to only be placed on beating each level with a specific rating and requires the collection of a number of them to instantly goal """
+    -contract_collection_mission_completion: requires beating a specific mission with a specific rating, after collecting a certain number of Contract Pieces from the item pool to unlock that mission
+    -number_of_completions: forces Contract Pieces to only be placed on beating each mission with a specific rating and requires the collection of a number of them to instantly goal """
     display_name = "Goal"
-    option_level_completion = 2
+    option_mission_completion = 2
     option_contract_collection = 3
-    option_contract_collection_level_completion = 4
+    option_contract_collection_mission_completion = 4
     option_number_of_completions = 5
     default = 2
     
 class GoalDifficulty(Choice):
-    """When goal is set to contract_collection_level_completion or level_completion, which rating the goal level needs to be completed with to win.
-    When goal is set to number_of_completions, which rating each level needs to be completed with to gain a Contract Piece."""
-    display_name = "Goal Level Rating"
+    """When goal is set to contract_collection_mission_completion or mission_completion, which rating the goal mission needs to be completed with to win.
+    When goal is set to number_of_completions, which rating each mission needs to be completed with to gain a Contract Piece."""
+    display_name = "Goal Mission Rating"
     option_any = 1
     option_silent_assassin = 2
     option_suit_only = 3
@@ -30,48 +30,48 @@ class GoalDifficulty(Choice):
     default = 1
 
 class GoalLevel(Choice):
-    """When goal is set to level_completion or contract_collection_level_completion, which level is the goal. If the selected level is not included in the "included_x_locations" options, it will be added to it."""
-    display_name = "Goal Level"
-    option_ica_facility = 0
-    option_paris = 1
-    option_sapienza = 2
-    option_marrakesh = 3
-    option_bangkok = 4
-    option_colorado = 5
-    option_hokkaido = 6
-    option_hawkes_bay = 7
-    option_miami = 8
-    option_santa_fortuna = 9
-    option_mumbai = 10 
-    option_whittleton_creek = 11
-    option_isle_of_sgail = 12
-    option_new_york = 13
-    option_haven_island = 14
-    option_dubai = 15
-    option_dartmoor = 16
-    option_berlin = 17
-    option_chongqing = 18
-    option_mendoza = 19
-    option_carpathian_mountains = 20
-    option_ambrose_island = 21
+    """When goal is set to mission_completion or contract_collection_mission_completion, which mission is the goal. If the selected mission is not included in the "included_x_missions" options, it will be added to it."""
+    display_name = "Goal Mission"
+    option_final_test = 0
+    option_showstopper = 1
+    option_world_of_tomorrow = 2
+    option_gilded_cage = 3
+    option_club_27 = 4
+    option_freedom_fighters = 5
+    option_situs_inversus = 6
+    option_nightcall = 7
+    option_finish_line = 8
+    option_three_headed_serpent = 9
+    option_chasing_ghost = 10
+    option_another_life = 11
+    option_ark_society = 12
+    option_golden_handshake = 13
+    option_last_resort = 14
+    option_top_of_world = 15
+    option_death_in_family = 16
+    option_apex_predator = 17
+    option_end_of_era = 18
+    option_farewell = 19
+    option_untouchable = 20
+    option_shadows_in_water = 21
     default = 20
 
 class GoalAmount(Range):
-   """When the goal is set to number_of_completions, how many levels must be beaten with the selected rating to award the goal."""
+   """When the goal is set to number_of_completions, how many missions must be beaten with the selected rating to award the goal."""
    display_name = "Goal Amount"
    range_end = 22
    range_start = 1
    default = 5
 
 class RequiredContractPieceAmount(Range):
-    """When the goal is set to contract_collection or contract_collection_level_completion, how many contract pieces are shuffled into the item pool and are required to be collected to award the goal."""
+    """When the goal is set to contract_collection or contract_collection_mission_completion, how many contract pieces are shuffled into the item pool and are required to be collected to award the goal."""
     display_name = "Required Contract Pieces"
     range_end = 100
     range_start = 1
     default = 5
 
 class AdditionalContractPieces(Range):
-    """When the goal is set to contract_collection or contract_collection_level_completion, how many additional contract pieces are added in the item pool."""
+    """When the goal is set to contract_collection or contract_collection_mission_completion, how many additional contract pieces are added in the item pool."""
     display_name = "Number of Additional Contract Pieces"
     range_end = 100
     range_start = 0
@@ -89,98 +89,98 @@ class GameVersion(Choice):
 
 
 class StartingLevel(Choice):
-    """Which level is unlocked from the start. If the selected level is not included in the "included_x_locations"options, it will be added to it."""
-    display_name = "Starting Level"
-    option_ica_facility = 0 
-    option_paris = 1
-    option_sapienza = 2
-    option_marrakesh = 3
-    option_bangkok = 4
-    option_colorado = 5
-    option_hokkaido = 6
-    option_hawkes_bay = 7
-    option_miami = 8
-    option_santa_fortuna = 9
-    option_mumbai = 10 
-    option_whittleton_creek = 11
-    option_isle_of_sgail = 12
-    option_new_york = 13
-    option_haven_island = 14
-    option_dubai = 15
-    option_dartmoor = 16
-    option_berlin = 17
-    option_chongqing = 18
-    option_mendoza = 19
-    option_carpathian_mountains = 20
-    option_ambrose_island = 21
+    """Which mission is unlocked from the start. If the selected mission is not included in the "included_x_missions" options, it will be added to it."""
+    display_name = "Starting Mission"
+    option_final_test = 0
+    option_showstopper = 1
+    option_world_of_tomorrow = 2
+    option_gilded_cage = 3
+    option_club_27 = 4
+    option_freedom_fighters = 5
+    option_situs_inversus = 6
+    option_nightcall = 7
+    option_finish_line = 8
+    option_three_headed_serpent = 9
+    option_chasing_ghost = 10
+    option_another_life = 11
+    option_ark_society = 12
+    option_golden_handshake = 13
+    option_last_resort = 14
+    option_top_of_world = 15
+    option_death_in_family = 16
+    option_apex_predator = 17
+    option_end_of_era = 18
+    option_farewell = 19
+    option_untouchable = 20
+    option_shadows_in_water = 21
     default = 0
 
 class IncludedH1Levels(OptionSet):
     """
-    Include Locations from the following Hitman 1 Levels in the Location Pool
-    valid options: ica_facility, paris, sapienza, marrakesh, bangkok, colorado, hokkaido
+    Include Locations from the following Hitman 1 Missions in the Location Pool
+    valid options: final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus
     """
-    display_name = "Included Hitman 1 Levels"
-    valid_keys = ["ica_facility", "paris", "sapienza", "marrakesh", "bangkok", "colorado", "hokkaido"]
-    default = ["ica_facility", "paris", "sapienza", "marrakesh", "bangkok", "colorado", "hokkaido"]
+    display_name = "Included Hitman 1 Missions"
+    valid_keys = ["final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus"]
+    default = ["final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus"]
 
 class IncludedH2Levels(OptionSet):
     """
-    Include Locations from the following Hitman 2 Levels in the Location Pool
-    valid options: hawkes_bay, miami, santa_fortuna, mumbai, whittleton_creek, isle_of_sgail
+    Include Locations from the following Hitman 2 Missions in the Location Pool
+    valid options: nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society
     """
-    display_name = "Included Hitman 2 Levels"
-    valid_keys = ["hawkes_bay", "miami", "santa_fortuna", "mumbai", "whittleton_creek", "isle_of_sgail"]
-    default = ["hawkes_bay", "miami", "santa_fortuna", "mumbai", "whittleton_creek", "isle_of_sgail"]
+    display_name = "Included Hitman 2 Missions"
+    valid_keys = ["nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society"]
+    default = ["nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society"]
 
 class IncludedH2DLCLevels(OptionSet):
     """
-    Include Locations from the following Hitman 2 Expansion Levels in the Location Pool
-    valid options: new_york, haven_island
+    Include Locations from the following Hitman 2 Expansion Missions in the Location Pool
+    valid options: golden_handshake, last_resort
     """
-    display_name = "Included Hitman 2 DLC Levels"
-    valid_keys = ["new_york", "haven_island"]
+    display_name = "Included Hitman 2 DLC Missions"
+    valid_keys = ["golden_handshake", "last_resort"]
     default = []
 
 class IncludedH3Levels(OptionSet):
     """
-    Include Locations from the following Hitman 3 Levels in the Location Pool
-    valid options: dubai, dartmoor, berlin, chongqing, mendoza, carpathian_mountains, ambrose_island
+    Include Locations from the following Hitman 3 Missions in the Location Pool
+    valid options: top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water
     """
-    display_name = "Included Hitman 3 Levels"
-    valid_keys = ["dubai", "dartmoor", "berlin", "chongqing", "mendoza", "carpathian_mountains", "ambrose_island"]
-    default = ["dubai", "dartmoor", "berlin", "chongqing", "mendoza", "carpathian_mountains", "ambrose_island"]
+    display_name = "Included Hitman 3 Missions"
+    valid_keys = ["top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
+    default = ["top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
 
 class CheckForCompletion(OptionSet):
-    """Add a check for beating each of the listed levels, regardless of Rating
-    valid options: all, ica_facility, paris, sapienza, marrakesh, bangkok, colorado, hokkaido, hawkes_bay, miami, santa_fortuna, mumbai, whittleton_creek, isle_of_sgail, new_york, haven_island, dubai, dartmoor, berlin, chongqing, mendoza, carpathian_mountains, ambrose_island"""
-    display_name = "Levels with completion checks"
-    valid_keys = ["all", "ica_facility", "paris", "sapienza", "marrakesh", "bangkok", "colorado", "hokkaido", "hawkes_bay", "miami", "santa_fortuna", "mumbai", "whittleton_creek", "isle_of_sgail", "new_york", "haven_island", "dubai", "dartmoor", "berlin", "chongqing", "mendoza", "carpathian_mountains", "ambrose_island"]
+    """Add a check for beating each of the listed missions, regardless of Rating
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    display_name = "Missions with completion checks"
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
     default = ["all"]
 
 class CheckForSA(OptionSet):
-    """Add a check for beating each of the listed levels with a Silent Assassin Rating
-    valid options: all, ica_facility, paris, sapienza, marrakesh, bangkok, colorado, hokkaido, hawkes_bay, miami, santa_fortuna, mumbai, whittleton_creek, isle_of_sgail, new_york, haven_island, dubai, dartmoor, berlin, chongqing, mendoza, carpathian_mountains, ambrose_island"""
-    display_name = "Levels with Silent Assassin checks"
-    valid_keys = ["all", "ica_facility", "paris", "sapienza", "marrakesh", "bangkok", "colorado", "hokkaido", "hawkes_bay", "miami", "santa_fortuna", "mumbai", "whittleton_creek", "isle_of_sgail", "new_york", "haven_island", "dubai", "dartmoor", "berlin", "chongqing", "mendoza", "carpathian_mountains", "ambrose_island"]
+    """Add a check for beating each of the listed missions with a Silent Assassin Rating
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    display_name = "Missions with Silent Assassin checks"
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
 
 class CheckForSO(OptionSet):
-    """Add a check for beating each of the listed levels without using disguises
-    valid options: all, ica_facility, paris, sapienza, marrakesh, bangkok, colorado, hokkaido, hawkes_bay, miami, santa_fortuna, mumbai, whittleton_creek, isle_of_sgail, new_york, haven_island, dubai, dartmoor, berlin, chongqing, mendoza, carpathian_mountains, ambrose_island"""
-    display_name = "Levels with Suit Only checks"
-    valid_keys = ["all", "ica_facility", "paris", "sapienza", "marrakesh", "bangkok", "colorado", "hokkaido", "hawkes_bay", "miami", "santa_fortuna", "mumbai", "whittleton_creek", "isle_of_sgail", "new_york", "haven_island", "dubai", "dartmoor", "berlin", "chongqing", "mendoza", "carpathian_mountains", "ambrose_island"]
+    """Add a check for beating each of the listed missions without using disguises
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    display_name = "Missions with Suit Only checks"
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
 
 class CheckForSASO(OptionSet):
-    """Add a check for beating each of the listed levels with Silent Assassin Rating without using disguises
-    valid options: all, ica_facility, paris, sapienza, marrakesh, bangkok, colorado, hokkaido, hawkes_bay, miami, santa_fortuna, mumbai, whittleton_creek, isle_of_sgail, new_york, haven_island, dubai, dartmoor, berlin, chongqing, mendoza, carpathian_mountains, ambrose_island"""
-    display_name = "Levels with Silent Assassin, Suit Only checks"
-    valid_keys = ["all", "ica_facility", "paris", "sapienza", "marrakesh", "bangkok", "colorado", "hokkaido", "hawkes_bay", "miami", "santa_fortuna", "mumbai", "whittleton_creek", "isle_of_sgail", "new_york", "haven_island", "dubai", "dartmoor", "berlin", "chongqing", "mendoza", "carpathian_mountains", "ambrose_island"]
+    """Add a check for beating each of the listed missions with Silent Assassin Rating without using disguises
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    display_name = "Missions with Silent Assassin, Suit Only checks"
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
 
 class CheckForSnA(OptionSet):
-    """Add a check for beating each of the listed levels with Sniper Assassin Rating
-    valid options: all, ica_facility, paris, sapienza, marrakesh, bangkok, colorado, hokkaido, hawkes_bay, miami, santa_fortuna, mumbai, whittleton_creek, isle_of_sgail, new_york, haven_island, dubai, dartmoor, berlin, chongqing, mendoza, ambrose_island"""
-    display_name = "Levels with Sniper Assassin checks"
-    valid_keys = ["all", "ica_facility", "paris", "sapienza", "marrakesh", "bangkok", "colorado", "hokkaido", "hawkes_bay", "miami", "santa_fortuna", "mumbai", "whittleton_creek", "isle_of_sgail", "new_york", "haven_island", "dubai", "dartmoor", "berlin", "chongqing", "mendoza", "ambrose_island"]
+    """Add a check for beating each of the listed missions with Sniper Assassin Rating
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    display_name = "Missions with Sniper Assassin checks"
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "shadows_in_water"]
 
 class CheckForTarget(DefaultOnToggle):
     """Add a check for each Target to be eliminated"""
@@ -191,17 +191,17 @@ class Itemsanity(Toggle):
     display_name = "Enable Itemsanity"
 
 class DisguiseSanity(Toggle):
-    """Add a check for each unique disguise that can be found in each level"""
+    """Add a check for each unique disguise that can be found in each mission"""
     display_name = "Enable Disguisesanity"
 
 class SplitItemsanity(Toggle):
-    """Split the checks from itemsanity by map (\"Itempickup - Crowbar\" becomes \"Itempickup - ICA Facility - Crowbar\", \"Itempickup - Paris - Crowbar\", \"Itempickup - Sapienza - Crowbar\" etc.)"""
+    """Split the checks from itemsanity by mission (\"Itempickup - Crowbar\" becomes \"Itempickup - Final Test - Crowbar\", \"Itempickup - Showstopper - Crowbar\", \"Itempickup - World of Tomorrow - Crowbar\" etc.)"""
     display_name = "Split Itemsanity"
 
 class MaxNumberOfCheckInLevel(Range):
-    """The maximum number of Itemsanity and Disguisesanity checks enabled in each level.
+    """The maximum number of Itemsanity and Disguisesanity checks enabled in each mission.
     If set to 0, no maximum is enforced."""
-    display_name = "Max Itemsanity and Disguisesanity checks per Level"
+    display_name = "Max Itemsanity and Disguisesanity checks per Mission"
     range_start = 0
     range_end = 157
     default = 0
@@ -230,12 +230,12 @@ class DisableAnnoyingSanityChecks(OptionCounter):
     max = 1
 
 class RemoveGoalLevelChecks(Choice):
-    """When goal is set to level_completion or contract_collection_level_completion, excludes or removes all sanity-checks in the Goal-Level
+    """When goal is set to mission_completion or contract_collection_mission_completion, excludes or removes all sanity-checks in the Goal-Mission
     - Keep: Keep all checks without modification.
     - Exclude: Adds the checks to the list of excluded checks, preventing progression items to be placed there.
     - Remove: Completely removes the checks.
     """
-    display_name = "Remove Goal Level checks"
+    display_name = "Remove Goal Mission checks"
     option_keep = 0
     option_exclude = 1
     option_remove = 2
@@ -254,36 +254,36 @@ class GameDifficulty(Choice):
     default = 1
 
 class RandomTargets(Toggle):
-    """Should random Targets be assigned to each Level. For each level, a random number of targets between min_number_of_targets and max_number_of_targets is chosen. If off, the vanilla targets will be chosen (Note: Carpathian Mountains will always remain vanilla.)"""
+    """Should random Targets be assigned to each Mission. For each mission, a random number of targets between min_number_of_targets and max_number_of_targets is chosen. If off, the vanilla targets will be chosen (Note: Untouchable will always remain vanilla.)"""
     display_name = "Random Targets"
 
 class MaxRandomTargets(Range):
-    """The maximum number of Targets to be assigned to a Level if Random Targets is active""" 
+    """The maximum number of Targets to be assigned to a Mission if Random Targets is active"""
     display_name = "Max Number of Random Targets"
     range_end = 5
     range_start = 1
     default = 2
 
 class MinRandomTargets(Range):
-    """The minimum number of Targets to be assigned to a Level if Random Targets is active""" 
+    """The minimum number of Targets to be assigned to a Mission if Random Targets is active"""
     display_name = "Min Number of Random Targets"
     range_end = 5
     range_start = 1
     default = 2
 
 class RandomComplications(Toggle):
-    """Should random Complications be assigned to each Level. For each level, a random number of complications between min_number_of_complications and max_number_of_complications is chosen (Note: Carpathian Mountains will always remain vanilla.)"""
+    """Should random Complications be assigned to each Mission. For each mission, a random number of complications between min_number_of_complications and max_number_of_complications is chosen (Note: Untouchable will always remain vanilla.)"""
     display_name = "Random Complications"
 
 class MaxComplications(Range):
-    """The maximum number of Complications to be assigned to a Level if Random Complications is active""" 
+    """The maximum number of Complications to be assigned to a Mission if Random Complications is active"""
     display_name = "Max Number of Complications"
     range_end = 5
     range_start = 1
     default = 2
 
 class MinComplications(Range):
-    """The minimum number of Complications to be assigned to a Level if Random Complications is active""" 
+    """The minimum number of Complications to be assigned to a Mission if Random Complications is active"""
     display_name = "Min Number of Complications"
     range_end = 5
     range_start = 0
@@ -502,9 +502,9 @@ class HitmanOptions(PerGameCommonOptions):
     enable_itemsanity: Itemsanity
     split_itemsanity: SplitItemsanity
     enable_disguisesanity: DisguiseSanity
-    max_sanity_checks_per_level: MaxNumberOfCheckInLevel
+    max_sanity_checks_per_mission: MaxNumberOfCheckInLevel
     enable_target_checks : CheckForTarget
-    remove_goal_level_locations : RemoveGoalLevelChecks
+    remove_goal_mission_locations : RemoveGoalLevelChecks
     disable_annoying_locations: DisableAnnoyingSanityChecks
 
     random_complications : RandomComplications
@@ -512,10 +512,10 @@ class HitmanOptions(PerGameCommonOptions):
     max_number_of_complications: MaxComplications
     complications_weights : ComplicationWeights
 
-    included_s1_locations: IncludedH1Levels
-    included_s2_locations: IncludedH2Levels
-    included_s2_dlc_locations: IncludedH2DLCLevels
-    included_s3_locations: IncludedH3Levels
+    included_s1_missions: IncludedH1Levels
+    included_s2_missions: IncludedH2Levels
+    included_s2_dlc_missions: IncludedH2DLCLevels
+    included_s3_missions: IncludedH3Levels
 
     excluded_items: ExcludedItems
     excluded_starting_items: ExcludedStartingItems
@@ -526,19 +526,19 @@ class HitmanOptions(PerGameCommonOptions):
     trap_percentage: TrapPercent
     trap_weights: TrapWeights
 
-    starting_location: StartingLevel
+    starting_mission: StartingLevel
     goal_mode: Goal
     goal_rating: GoalDifficulty
-    goal_level: GoalLevel
+    goal_mission: GoalLevel
     goal_amount: GoalAmount
     goal_required_contract_pieces: RequiredContractPieceAmount
     goal_additional_contract_pieces: AdditionalContractPieces
 
-    levels_with_check_for_completion: CheckForCompletion
-    levels_with_check_for_sa: CheckForSA
-    levels_with_check_for_so: CheckForSO
-    levels_with_check_for_saso: CheckForSASO
-    levels_with_check_for_sna: CheckForSnA
+    missions_with_check_for_completion: CheckForCompletion
+    missions_with_check_for_sa: CheckForSA
+    missions_with_check_for_so: CheckForSO
+    missions_with_check_for_saso: CheckForSASO
+    missions_with_check_for_sna: CheckForSnA
 
     random_targets: RandomTargets
     min_number_of_targets: MinRandomTargets
@@ -585,7 +585,7 @@ option_groups = [
             MaxComplications,
             ComplicationWeights
         ]),
-        OptionGroup("Level Settings",[
+        OptionGroup("Mission Settings",[
             IncludedH1Levels,
             IncludedH2Levels,
             IncludedH2DLCLevels,

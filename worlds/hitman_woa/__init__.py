@@ -9,7 +9,7 @@ from .settings import HitmanSettings
 from .items import HitmanItem, item_table, base_id
 from .options import HitmanOptions
 from .locations import HitmanLocation, location_table, sanity_location_table, level_completion_location_table, \
-    goal_table, valid_targets_table, valid_targets_table_non_master, vanilla_target_table, game_changers_table, \
+    mission_info_table, game_changers_table, \
     LocationTableEntry, item_pickup_location_table, ut_named_sections_table, split_item_pickup_location_table
 
 
@@ -46,10 +46,9 @@ class HitmanWorld(World):
 
     @staticmethod
     def map_page_index(map_name):
-        print(map_name)
-        if map_name not in list(goal_table):
+        if map_name not in list(mission_info_table):
             return 0
-        return list(goal_table).index(map_name)+1
+        return list(mission_info_table).index(map_name)+1
 
     tracker_world: ClassVar = {
         "map_page_folder" : "tracker",
@@ -103,27 +102,28 @@ class HitmanWorld(World):
     ut_can_gen_without_yaml = True
 
     def generate_early(self):
-        if self.options.game_version.value < 3 and len(self.options.included_s3_locations.value) != 0:
-            raise OptionError("Cannot enable HITMAN 3 Levels when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        if self.options.game_version.value < 3 and len(self.options.included_s3_missions.value) != 0:
+            raise OptionError("Cannot enable HITMAN 3 Missions when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        if self.options.game_version.value < 2 and len(self.options.included_s2_locations.value) != 0:
-            raise OptionError("Cannot enable HITMAN 2 Levels when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        if self.options.game_version.value < 2 and len(self.options.included_s2_missions.value) != 0:
+            raise OptionError("Cannot enable HITMAN 2 Missions when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        if self.options.game_version.value < 3 and self.options.starting_location >= 15:
-            raise OptionError("Cannot set a HITMAN 3 Level as starting level when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        #TODO: >=15 will be wonky with more missions
+        if self.options.game_version.value < 3 and self.options.starting_mission >= 15:
+            raise OptionError("Cannot set a HITMAN 3 Mission as starting mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        if self.options.game_version.value < 2 and self.options.starting_location >= 7:
-            raise OptionError("Cannot set a HITMAN 2 Level as starting level when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        if self.options.game_version.value < 2 and self.options.starting_mission >= 7:
+            raise OptionError("Cannot set a HITMAN 2 Mission as starting mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        if self.options.game_version.value < 3 and self.options.goal_level >= 15 \
-        and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion
-        or self.options.goal_mode.value == self.options.goal_mode.option_level_completion):
-            raise OptionError("Cannot set a HITMAN 3 Level as goal level when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        if self.options.game_version.value < 3 and self.options.goal_mission >= 15 \
+        and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
+        or self.options.goal_mode.value == self.options.goal_mode.option_mission_completion):
+            raise OptionError("Cannot set a HITMAN 3 Mission as goal mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        if self.options.game_version.value < 2 and self.options.goal_level >= 7 \
-        and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion
-        or self.options.goal_mode.value == self.options.goal_mode.option_level_completion):
-            raise OptionError("Cannot set a HITMAN 2 Level as goal level when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        if self.options.game_version.value < 2 and self.options.goal_mission >= 7 \
+        and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
+        or self.options.goal_mode.value == self.options.goal_mode.option_mission_completion):
+            raise OptionError("Cannot set a HITMAN 2 Mission as goal mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
         if self.options.random_targets.value and self.options.min_number_of_targets.value > self.options.max_number_of_targets.value:
             print("WARNING "+self.player_name+": Minimum number of targets cannot exceed Maximum number of targets, Swapping values to avoid generation Failure.")
@@ -137,16 +137,14 @@ class HitmanWorld(World):
             self.options.min_number_of_complications.value = self.options.max_number_of_complications.value
             self.options.max_number_of_complications.value = min
 
-        if (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion or
-        self.options.goal_mode.value == self.options.goal_mode.option_level_completion) and\
-        self.options.goal_level.value == self.options.starting_location.value:
-            raise OptionError("Goal Level cannot be the same as Starting Level")
+        if (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion or
+        self.options.goal_mode.value == self.options.goal_mode.option_mission_completion) and\
+        self.options.goal_mission.value == self.options.starting_mission.value:
+            raise OptionError("Goal Mission cannot be the same as Starting Level")
 
-        if any(x.startswith("Level - ") for x in self.options.excluded_items.value):
-            raise OptionError("Cannot exclude Level-Items. If you want to exclude a Level, use the \"included_x_locations\" options.")
-        
-        if any(x.startswith("Level - ") for x in self.options.excluded_starting_items.value):
-            raise OptionError("Cannot exclude Level-Items. If you want to exclude a Level, use the \"included_x_locations\" options.")
+        if any(x.startswith("Mission - ") for x in self.options.excluded_items.value) or\
+           any(x.startswith("Mission - ") for x in self.options.excluded_items.value) :
+            raise OptionError("Cannot exclude Mission-Items. If you want to exclude a Mission, use the \"included_x_missions\" options.")
 
         if self.options.include_sniper_assassin_weapons.value and self.options.game_version.value != 3:
             raise OptionError("Sniper Assassin Weapons can only be enabled when game version is HITMAN 3")
@@ -177,93 +175,93 @@ class HitmanWorld(World):
                     return
         
         # make sure the goal Level is added as location
-        if self.options.goal_mode.value == self.options.goal_mode.option_level_completion or \
-        self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion:
-            self.enabled_entitlements[self.player].append(self.options.goal_level.current_key)
+        if self.options.goal_mode.value == self.options.goal_mode.option_mission_completion or \
+        self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion:
+            self.enabled_entitlements[self.player].append(self.options.goal_mission.current_key)
             match self.options.goal_rating.value:
                 case self.options.goal_rating.option_any:
-                                self.enabled_entitlements[self.player].append(self.options.goal_level.current_key+"_completed")
-                                self.goal_location = goal_table[self.options.goal_level.current_key] + " Completed"
+                                self.enabled_entitlements[self.player].append(self.options.goal_mission.current_key + "_completed")
+                                self.goal_location = mission_info_table[self.options.goal_mission.current_key].name + " Completed"
                 case self.options.goal_rating.option_silent_assassin:
-                                self.enabled_entitlements[self.player].append(self.options.goal_level.current_key+"_sa")
-                                self.goal_location = goal_table[self.options.goal_level.current_key] + " Completed - Silent Assassin"
+                                self.enabled_entitlements[self.player].append(self.options.goal_mission.current_key + "_sa")
+                                self.goal_location = mission_info_table[self.options.goal_mission.current_key].name + " Completed - Silent Assassin"
                 case self.options.goal_rating.option_suit_only:
-                                self.enabled_entitlements[self.player].append(self.options.goal_level.current_key+"_so")
-                                self.goal_location = goal_table[self.options.goal_level.current_key] + " Completed - Suit Only"
+                                self.enabled_entitlements[self.player].append(self.options.goal_mission.current_key + "_so")
+                                self.goal_location = mission_info_table[self.options.goal_mission.current_key].name + " Completed - Suit Only"
                 case self.options.goal_rating.option_silent_assassin_suit_only:
-                                self.enabled_entitlements[self.player].append(self.options.goal_level.current_key+"_saso")
-                                self.goal_location = goal_table[self.options.goal_level.current_key] + " Completed - Silent Assassin, Suit Only"
+                                self.enabled_entitlements[self.player].append(self.options.goal_mission.current_key + "_saso")
+                                self.goal_location = mission_info_table[self.options.goal_mission.current_key].name + " Completed - Silent Assassin, Suit Only"
                 case self.options.goal_rating.option_sniper_assassin:
-                                self.enabled_entitlements[self.player].append(self.options.goal_level.current_key+"_sna")
-                                self.goal_location = goal_table[self.options.goal_level.current_key] + " Completed - Sniper Assassin"
+                                self.enabled_entitlements[self.player].append(self.options.goal_mission.current_key + "_sna")
+                                self.goal_location = mission_info_table[self.options.goal_mission.current_key].name + " Completed - Sniper Assassin"
 
         # make sure the start Level is added as location
-        self.enabled_entitlements[self.player].append(self.options.starting_location.current_key)
+        self.enabled_entitlements[self.player].append(self.options.starting_mission.current_key)
 
-        self.enabled_entitlements[self.player].extend(self.options.included_s1_locations.value)
-        self.enabled_entitlements[self.player].extend(self.options.included_s2_locations.value)
-        self.enabled_entitlements[self.player].extend(self.options.included_s2_dlc_locations.value)
-        self.enabled_entitlements[self.player].extend(self.options.included_s3_locations.value)
+        self.enabled_entitlements[self.player].extend(self.options.included_s1_missions.value)
+        self.enabled_entitlements[self.player].extend(self.options.included_s2_missions.value)
+        self.enabled_entitlements[self.player].extend(self.options.included_s2_dlc_missions.value)
+        self.enabled_entitlements[self.player].extend(self.options.included_s3_missions.value)
 
         if self.options.goal_mode.value == self.options.goal_mode.option_number_of_completions and\
            self.options.goal_amount.value > len(set(self.enabled_entitlements[self.player])):
-            raise OptionError("Not enough levels enabled for chosen Goal Amount.")
+            raise OptionError("Not enough Missions enabled for chosen Goal Amount.")
 
-        if (self.options.goal_mode.value == self.options.goal_mode.option_level_completion or
-           self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion) and\
+        if (self.options.goal_mode.value == self.options.goal_mode.option_mission_completion or
+           self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion) and\
            self.options.goal_rating.value == self.options.goal_rating.option_sniper_assassin and\
-           self.options.goal_level.value == self.options.goal_level.option_carpathian_mountains:
-            raise OptionError("Carpathian Mountains Completed - Sniper Assassin cannot be set as goal, since Carpathian Mountains cannot be completed with a Sniper Assassin rating.")
+           self.options.goal_mission.value == self.options.goal_mission.option_untouchable:
+            raise OptionError("Untouchable Completed - Sniper Assassin cannot be set as goal, since Untouchable cannot be completed with a Sniper Assassin rating.")
 
         if self.options.goal_mode.value == self.options.goal_mode.option_number_of_completions and\
            self.options.goal_rating == self.options.goal_rating.option_sniper_assassin and\
            "carpathian_mountains" in self.enabled_entitlements[self.player] and\
            self.options.goal_amount.value > len(set(self.enabled_entitlements[self.player]))-1:
-            raise OptionError("Not enough levels enabled for chosen Goal Amount. (Note: Carpathian Mountains cannot contain a Sniper Assassin check)")
+            raise OptionError("Not enough Missions enabled for chosen Goal Amount. (Note: Untouchable cannot contain a Sniper Assassin check)")
 
         if self.options.goal_mode.value == self.options.goal_mode.option_number_of_completions:
             match self.options.goal_rating.value:
                 case self.options.goal_rating.option_any:
-                    self.options.levels_with_check_for_completion.value.add("all")
+                    self.options.missions_with_check_for_completion.value.add("all")
                 case self.options.goal_rating.option_silent_assassin:
-                    self.options.levels_with_check_for_sa.value.add("all")
+                    self.options.missions_with_check_for_sa.value.add("all")
                 case self.options.goal_rating.option_suit_only:
-                    self.options.levels_with_check_for_so.value.add("all")
+                    self.options.missions_with_check_for_so.value.add("all")
                 case self.options.goal_rating.option_silent_assassin_suit_only:
-                    self.options.levels_with_check_for_saso.value.add("all")
+                    self.options.missions_with_check_for_saso.value.add("all")
                 case self.options.goal_rating.option_sniper_assassin:
-                    self.options.levels_with_check_for_sna.value.add("all")
+                    self.options.missions_with_check_for_sna.value.add("all")
 
         # enable completion checks
-        if "all" in self.options.levels_with_check_for_completion.value:
+        if "all" in self.options.missions_with_check_for_completion.value:
             self.enabled_entitlements[self.player].append("completed")
         else:
-            for location in self.options.levels_with_check_for_completion.value:
-                self.enabled_entitlements[self.player].append(location+"_completed")
+            for mission in self.options.missions_with_check_for_completion.value:
+                self.enabled_entitlements[self.player].append(mission+"_completed")
 
-        if "all" in self.options.levels_with_check_for_sa.value:
+        if "all" in self.options.missions_with_check_for_sa.value:
             self.enabled_entitlements[self.player].append("sa")
         else:
-            for location in self.options.levels_with_check_for_sa.value:
-                self.enabled_entitlements[self.player].append(location+"_sa")
+            for mission in self.options.missions_with_check_for_sa.value:
+                self.enabled_entitlements[self.player].append(mission+"_sa")
 
-        if "all" in self.options.levels_with_check_for_so.value:
+        if "all" in self.options.missions_with_check_for_so.value:
             self.enabled_entitlements[self.player].append("so")
         else:
-            for location in self.options.levels_with_check_for_so.value:
-                self.enabled_entitlements[self.player].append(location+"_so")
+            for mission in self.options.missions_with_check_for_so.value:
+                self.enabled_entitlements[self.player].append(mission+"_so")
 
-        if "all" in self.options.levels_with_check_for_saso.value:
+        if "all" in self.options.missions_with_check_for_saso.value:
             self.enabled_entitlements[self.player].append("saso")
         else:
-            for location in self.options.levels_with_check_for_saso.value:
-                self.enabled_entitlements[self.player].append(location+"_saso")
+            for mission in self.options.missions_with_check_for_saso.value:
+                self.enabled_entitlements[self.player].append(mission+"_saso")
 
-        if "all" in self.options.levels_with_check_for_sna.value:
+        if "all" in self.options.missions_with_check_for_sna.value:
             self.enabled_entitlements[self.player].append("sna")
         else:
-            for location in self.options.levels_with_check_for_sna.value:
-                self.enabled_entitlements[self.player].append(location+"_sna")
+            for mission in self.options.missions_with_check_for_sna.value:
+                self.enabled_entitlements[self.player].append(mission+"_sna")
 
         if self.options.enable_itemsanity:
             if self.options.split_itemsanity:
@@ -388,14 +386,14 @@ class HitmanWorld(World):
         if self.options.random_targets.value:
             target_slot_data = ""
             already_used_targets = []
-            for level in valid_targets_table:
-                if level in self.enabled_entitlements[self.player]:
+            for mission in mission_info_table:
+                if mission in self.enabled_entitlements[self.player]:
                     num_of_targets = self.random.randint(self.options.min_number_of_targets.value,self.options.max_number_of_targets.value)
-                    valid_targets = valid_targets_table[level].copy()
+                    valid_targets = mission_info_table[mission].valid_targets.copy()
                     if self.options.game_difficulty.value != self.options.game_difficulty.option_master:
-                        valid_targets += valid_targets_table_non_master[level]
+                        valid_targets += mission_info_table[mission].valid_targets_non_master
                     if len(valid_targets) == 0 and self.options.enable_target_checks.value:
-                        for i in vanilla_target_table[level]:
+                        for i in mission_info_table[mission].vanilla_targets:
                             self.enabled_entitlements[self.player].append("TARGET_"+str(i))
                     for i in range(0, num_of_targets):
                         if len(valid_targets) <= len(already_used_targets):
@@ -414,9 +412,9 @@ class HitmanWorld(World):
         else:
             self.enabled_entitlements[self.player].append("vanilla_targets")
             if self.options.enable_target_checks.value:
-                for level in vanilla_target_table:
-                    if level in self.enabled_entitlements[self.player]:
-                        for i in vanilla_target_table[level]:
+                for mission in mission_info_table:
+                    if mission in self.enabled_entitlements[self.player]:
+                        for i in mission_info_table[mission].vanilla_targets:
                             self.enabled_entitlements[self.player].append("TARGET_"+str(i)) #TODO: could be replaced with "vanilla_targets" entitlement
 
             self.target_slotdata = "vanilla"
@@ -424,31 +422,31 @@ class HitmanWorld(World):
         if self.options.random_complications.value:
             complication_slot_data = ""
             complication_weights = self.options.complications_weights.value
-            num_of_levels = sum(1 for level in goal_table if level in self.enabled_entitlements[self.player] and not level == "carpathian_mountains")
+            num_of_missions = sum(1 for mission in mission_info_table if mission in self.enabled_entitlements[self.player] and not mission == "untouchable") #TODO: generic for Vector and others
 
-            for level in goal_table:
-                if level in self.enabled_entitlements[self.player] and level != "carpathian_mountains":
+            for mission in mission_info_table:
+                if mission in self.enabled_entitlements[self.player] and mission != "untouchable":
                     num_of_complications = self.random.randint(self.options.min_number_of_complications.value,
                                                                self.options.max_number_of_complications.value)
 
                     already_used_complications = []
                     available_complications = complication_weights.copy()
 
-                    if level == "dubai" and self.options.starting_location.value == self.options.starting_location.option_dubai:
+                    if mission == "top_of_world" and self.options.starting_mission.value == self.options.starting_mission.option_top_of_world:
                         #if dubai is starting location, there is no chance to gain other Starting Location to avoid softlock
                         available_complications["No Agility"] = 0
 
-                    if level == "chongqing" and self.options.starting_location.value == self.options.starting_location.option_chongqing and\
+                    if mission == "end_of_era" and self.options.starting_mission.value == self.options.starting_mission.option_end_of_era and\
                        not self.options.random_targets.value and not self.options.enable_target_checks.value and not self.options.enable_itemsanity and\
                        not self.options.enable_disguisesanity.value:
                         #if chongqing is starting location, has vanilla targets and there are only completion checks,
                         #there is no chance to gain other Starting Location to avoid softlock (one that skips reactor)
                         available_complications["No Agility"] = 0
 
-                    if level == self.options.goal_level.current_key\
+                    if mission == self.options.goal_mission.current_key\
                        and self.options.goal_rating.value == self.options.goal_rating.option_sniper_assassin\
-                       and (self.options.goal_mode.value == self.options.goal_mode.option_level_completion
-                       or  self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion):
+                       and (self.options.goal_mode.value == self.options.goal_mode.option_mission_completion
+                       or  self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion):
                         #if goal_level is relevant and goal_rating is sna
                         #remove no ballistic to ensure the goal_check is not removed
                         available_complications["No Balistic Kills"] = 0
@@ -457,7 +455,7 @@ class HitmanWorld(World):
                        and self.options.goal_rating.value == self.options.goal_rating.option_sniper_assassin:
                         #if goal_mode is level_completion and goal_rating is sna and there are already too many no_ballistics
                         #make sure remaining levels don't have no_ballistic so that there are enough contract pieces
-                        if num_of_levels - complication_slot_data.count(str(game_changers_table["No Balistic Kills"][0])) <= self.options.goal_amount.value:
+                        if num_of_missions - complication_slot_data.count(str(game_changers_table["No Balistic Kills"][0])) <= self.options.goal_amount.value:
                             available_complications["No Balistic Kills"] = 0
 
                     for _ in range(0, num_of_complications):
@@ -471,7 +469,7 @@ class HitmanWorld(World):
 
                         already_used_complications.append(chosen_complication)
                         for entitlement in game_changers_table[chosen_complication][1]:
-                            self.enabled_entitlements[self.player].append(level+entitlement)
+                            self.enabled_entitlements[self.player].append(mission+entitlement)
 
                         complication_slot_data += str(game_changers_table[chosen_complication][0]) + "_"
 
@@ -480,9 +478,9 @@ class HitmanWorld(World):
         else:
             self.complications = "vanilla"
 
-        if "chongqing_no_agility" in self.enabled_entitlements[self.player]\
+        if "end_of_era_no_agility" in self.enabled_entitlements[self.player]\
         and "vanilla_targets" in self.enabled_entitlements[self.player]:
-            self.enabled_entitlements[self.player].append("chongqing_need_to_skip_datacore")
+            self.enabled_entitlements[self.player].append("end_of_era_need_to_skip_datacore")
 
         if self.options.disable_annoying_locations.value.get("skip_locations_with_wait_time", 0):
             self.enabled_entitlements[self.player].append("SKIP_LOCATIONS_WITH_WAIT_TIMES")
@@ -503,17 +501,17 @@ class HitmanWorld(World):
         self.multiworld.regions.append(map_region)
         menu_region.connect(map_region)
 
-        if self.options.remove_goal_level_locations.value == self.options.remove_goal_level_locations.option_remove\
-         and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion
-         or  self.options.goal_mode.value == self.options.goal_mode.option_level_completion):
-            while self.options.goal_level.current_key in self.enabled_entitlements[self.player]:
-                self.enabled_entitlements[self.player].remove(self.options.goal_level.current_key)
+        if self.options.remove_goal_mission_locations.value == self.options.remove_goal_mission_locations.option_remove\
+         and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
+         or  self.options.goal_mode.value == self.options.goal_mode.option_mission_completion):
+            while self.options.goal_mission.current_key in self.enabled_entitlements[self.player]:
+                self.enabled_entitlements[self.player].remove(self.options.goal_mission.current_key)
 
-        if self.options.max_sanity_checks_per_level.value > 0:
+        if self.options.max_sanity_checks_per_mission.value > 0:
             if hasattr(self.multiworld, "re_gen_passthrough"):
                 allowed_sanity_checks = self.multiworld.re_gen_passthrough[self.game]["allowed_sanity_checks"]
             else:
-                max_per_level = self.options.max_sanity_checks_per_level.value
+                max_per_level = self.options.max_sanity_checks_per_mission.value
 
                 # Build mapping: check -> set(levels it belongs to)
                 check_levels = {}
@@ -522,17 +520,17 @@ class HitmanWorld(World):
                         continue
                     levels = set()
 
-                    for level in goal_table:
+                    for mission in mission_info_table:
                         if any(condition.is_fulfilled(self.enabled_entitlements[self.player]) and
-                          "Level - "+goal_table[level] in condition.required_items
+                          "Mission - "+mission_info_table[mission].name in condition.required_items
                           for condition in sanity_location_table[check].inclusion_conditions):
-                            levels.add(level)
+                            levels.add(mission)
 
                     if levels:
                         check_levels[check] = levels
 
                 # Track how many checks each level currently has
-                level_counts = {level: 0 for level in goal_table}
+                level_counts = {level: 0 for level in mission_info_table}
                 allowed_sanity_checks = []
 
                 # Shuffle checks to keep randomness
@@ -545,8 +543,8 @@ class HitmanWorld(World):
                     # Only allow if ALL levels are still below cap
                     if all(level_counts[level] < max_per_level for level in levels):
                         allowed_sanity_checks.append(check)
-                        for level in levels:
-                            level_counts[level] += 1
+                        for mission in levels:
+                            level_counts[mission] += 1
 
                 self.allowed_sanity_checks = allowed_sanity_checks
         else:
@@ -562,7 +560,7 @@ class HitmanWorld(World):
                 self.set_rule(self.multiworld.get_location(location, self.player), location_table[location].get_rule(self.enabled_entitlements[self.player]))
 
         if self.options.goal_mode.value == self.options.goal_mode.option_contract_collection or \
-        self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion:
+        self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion:
             map_region.add_locations({"All Contract Pieces Collected":self.location_name_to_id["All Contract Pieces Collected"]},HitmanLocation)
             self.set_rule(self.multiworld.get_location("All Contract Pieces Collected", self.player),
                           Has("Contract Piece",self.options.goal_required_contract_pieces.value))
@@ -572,20 +570,20 @@ class HitmanWorld(World):
             self.set_rule(self.multiworld.get_location("All Contract Pieces Collected", self.player),
                           Has("Contract Piece",self.options.goal_amount.value))
 
-        if self.options.remove_goal_level_locations.value == self.options.remove_goal_level_locations.option_exclude\
-         and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion
-         or  self.options.goal_mode.value == self.options.goal_mode.option_level_completion):
+        if self.options.remove_goal_mission_locations.value == self.options.remove_goal_mission_locations.option_exclude\
+         and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
+         or  self.options.goal_mode.value == self.options.goal_mode.option_mission_completion):
 
-            goal_item = "Level - "+goal_table[self.options.goal_level.current_key]
+            goal_item = "Mission - "+mission_info_table[self.options.goal_mission.current_key].name
             for location in map_region.locations:
-                if not any(item.startswith("Level - ") and item != goal_item for x in location_table[location.name].fulfilled_conditions(self.enabled_entitlements[self.player]) for item in x.required_items):
+                if not any(item.startswith("Mission - ") and item != goal_item for x in location_table[location.name].fulfilled_conditions(self.enabled_entitlements[self.player]) for item in x.required_items):
                     location.progress_type = LocationProgressType.EXCLUDED
 
         #Re-add goal location if it wasn't added because of remove_goal_level_locations
-        if self.options.remove_goal_level_locations.value == self.options.remove_goal_level_locations.option_remove\
-         and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion
-         or  self.options.goal_mode.value == self.options.goal_mode.option_level_completion):
-            self.enabled_entitlements[self.player].append(self.options.goal_level.current_key)
+        if self.options.remove_goal_mission_locations.value == self.options.remove_goal_mission_locations.option_remove\
+         and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
+         or  self.options.goal_mode.value == self.options.goal_mode.option_mission_completion):
+            self.enabled_entitlements[self.player].append(self.options.goal_mission.current_key)
             if not any(location.name == self.goal_location for location in map_region.locations):
                 map_region.add_locations({self.goal_location:self.location_name_to_id[self.goal_location]},HitmanLocation)
                 self.set_rule(self.multiworld.get_location(self.goal_location, self.player), location_table[self.goal_location].get_rule(self.enabled_entitlements[self.player]))
@@ -594,15 +592,15 @@ class HitmanWorld(World):
         if hasattr(self.multiworld, "generation_is_fake") and self.options.enable_itemsanity.value:
             if not self.options.split_itemsanity.value:
                 self.enabled_entitlements[self.player].append("split_itemsanity") #To be able to use the access_rules of the split_itemsanity versions
-                for level in goal_table:
-                    if not level in self.enabled_entitlements[self.player]:
+                for mission in mission_info_table:
+                    if not mission in self.enabled_entitlements[self.player]:
                         continue
 
                     for location in map_region.locations:
                         if location.name in item_pickup_location_table and\
-                        "Level - "+goal_table[level] in location_table[location.name].get_required_items(self.enabled_entitlements[self.player]):
-                            new_name = location.name+("​"*(list(goal_table).index(level)+1))
-                            self.create_ut_event(new_name,location.name,location_table[location.name.replace("-","- "+goal_table[level]+" -",1)].get_rule(self.enabled_entitlements[self.player]),menu_region)
+                        "Mission - "+mission_info_table[mission].name in location_table[location.name].get_required_items(self.enabled_entitlements[self.player]):
+                            new_name = location.name+("​"*(list(mission_info_table).index(mission)+1))
+                            self.create_ut_event(new_name,location.name,location_table[location.name.replace("-","- "+mission_info_table[mission].name+" -",1)].get_rule(self.enabled_entitlements[self.player]),menu_region)
             for section_tuple in ut_named_sections_table:
                 for location in frozenset(self.get_locations()):
                     if location.name in section_tuple[1]:
@@ -642,7 +640,7 @@ class HitmanWorld(World):
         valid_useful = []
         priority_filler = []
         valid_duplicats = []
-        starting_locaiton = "Level - "+goal_table[self.options.starting_location.current_key]
+        starting_locaiton = "Mission - "+mission_info_table[self.options.starting_mission.current_key].name
         required_itemgroups = list(group for location in location_table for group in location_table[location].get_required_item_groups(self.enabled_entitlements[self.player]))
         required_items = list(item for location in location_table for item in location_table[location].get_required_items(self.enabled_entitlements[self.player]))
 
@@ -688,13 +686,13 @@ class HitmanWorld(World):
                 item_pool.append(self.create_item_with_classification(chosen_item, ItemClassification.progression))
 
         if self.options.goal_mode.value == self.options.goal_mode.option_contract_collection or \
-        self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion:
+        self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion:
             for i in range(0, self.options.goal_required_contract_pieces.value+self.options.goal_additional_contract_pieces.value):
                 item_pool.append(self.create_item_with_classification("Contract Piece", ItemClassification.progression_deprioritized_skip_balancing))
 
-        if self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_level_completion:
-            item_pool.remove(self.create_item("Level - "+goal_table[self.options.goal_level.current_key]))
-            self.multiworld.get_location("All Contract Pieces Collected", self.player).place_locked_item(self.create_item("Level - "+goal_table[self.options.goal_level.current_key]))
+        if self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion:
+            item_pool.remove(self.create_item("Mission - " + mission_info_table[self.options.goal_mission.current_key].name))
+            self.multiworld.get_location("All Contract Pieces Collected", self.player).place_locked_item(self.create_item("Mission - " + mission_info_table[self.options.goal_mission.current_key].name))
 
         if self.options.goal_mode.value == self.options.goal_mode.option_number_of_completions:
             goal_entitlement = None 
@@ -777,12 +775,12 @@ class HitmanWorld(World):
                   usefulitempool: List["Item"],
                   filleritempool: List["Item"],
                   fill_locations: List["Location"]) -> None:
-        if self.options.goal_mode.value == self.options.goal_mode.option_level_completion:
-            progitempool.sort(key = lambda item: item.player == self.player and item.name == "Level - "+goal_table[self.options.goal_level.current_key])
+        if self.options.goal_mode.value == self.options.goal_mode.option_mission_completion:
+            progitempool.sort(key = lambda item: item.player == self.player and item.name == "Mission - "+mission_info_table[self.options.goal_mission.current_key].name)
 
     def set_rules(self) -> None:
         match self.options.goal_mode.value:
-            case self.options.goal_mode.option_level_completion | self.options.goal_mode.option_contract_collection_level_completion:
+            case self.options.goal_mode.option_mission_completion | self.options.goal_mode.option_contract_collection_mission_completion:
                 self.multiworld.completion_condition[self.player] = lambda state: state.can_reach_location(self.goal_location, self.player)
             case self.options.goal_mode.option_contract_collection | self.options.goal_mode.option_number_of_completions:
                 self.multiworld.completion_condition[self.player] = lambda state: state.can_reach_location("All Contract Pieces Collected", self.player)
@@ -790,19 +788,19 @@ class HitmanWorld(World):
     def fill_slot_data(self):
         slotdata = self.options.as_dict( # copy options for yaml-less Universal Tracker
             "game_version",
-            "game_difficulty", "enable_itemsanity", "split_itemsanity", "enable_disguisesanity", "max_sanity_checks_per_level",
-            "enable_target_checks", "remove_goal_level_locations",
+            "game_difficulty", "enable_itemsanity", "split_itemsanity", "enable_disguisesanity", "max_sanity_checks_per_mission",
+            "enable_target_checks", "remove_goal_mission_locations",
             "random_complications", "min_number_of_complications", "max_number_of_complications", "complications_weights",
-            "included_s1_locations", "included_s2_locations", "included_s2_dlc_locations", "included_s3_locations",
+            "included_s1_missions", "included_s2_missions", "included_s2_dlc_missions", "included_s3_missions",
             "excluded_items", "excluded_starting_items", "prioritized_filler", "item_packages",
-            "include_sniper_assassin_weapons", "starting_location", "goal_mode", "goal_rating",
-            "goal_level", "goal_amount", "goal_required_contract_pieces", "goal_additional_contract_pieces",
-            "levels_with_check_for_completion", "levels_with_check_for_sa","levels_with_check_for_so",
-            "levels_with_check_for_saso", "levels_with_check_for_sna",
+            "include_sniper_assassin_weapons", "starting_mission", "goal_mode", "goal_rating",
+            "goal_mission", "goal_amount", "goal_required_contract_pieces", "goal_additional_contract_pieces",
+            "missions_with_check_for_completion", "missions_with_check_for_sa","missions_with_check_for_so",
+            "missions_with_check_for_saso", "missions_with_check_for_sna",
             "random_targets", "min_number_of_targets", "max_number_of_targets"
         )
         slotdata["entitlements"] = self.enabled_entitlements[self.player]
-        slotdata["starting_location_name"] = self.options.starting_location.current_key
+        slotdata["starting_mission_name"] = self.options.starting_mission.current_key
 
         match self.options.game_difficulty.value:
             case self.options.game_difficulty.option_casual:
@@ -817,15 +815,15 @@ class HitmanWorld(World):
             case self.options.goal_mode.option_number_of_completions:
                 slotdata["goal_rating_name"] = self.options.goal_rating.current_key
                 slotdata["goal_location_id"] = self.location_name_to_id["All Contract Pieces Collected"]
-            case self.options.goal_mode.option_level_completion:
+            case self.options.goal_mode.option_mission_completion:
                 slotdata["goal_location_id"] = self.location_name_to_id[self.goal_location]
-                slotdata["goal_location_name"] = self.options.goal_level.current_key
+                slotdata["goal_mission_name"] = self.options.goal_mission.current_key
                 slotdata["goal_rating_name"] = self.options.goal_rating.current_key
             case self.options.goal_mode.option_contract_collection:
                 slotdata["goal_location_id"] = self.location_name_to_id["All Contract Pieces Collected"]
-            case self.options.goal_mode.option_contract_collection_level_completion:
+            case self.options.goal_mode.option_contract_collection_mission_completion:
                 slotdata["goal_location_id"] = self.location_name_to_id[self.goal_location]
-                slotdata["goal_location_name"] = self.options.goal_level.current_key
+                slotdata["goal_mission_name"] = self.options.goal_mission.current_key
                 slotdata["goal_rating_name"] = self.options.goal_rating.current_key
 
         slotdata["targets"] = self.target_slotdata

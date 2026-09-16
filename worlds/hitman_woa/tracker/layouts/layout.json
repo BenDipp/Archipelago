@@ -32,7 +32,7 @@
                 "type": "tabbed",
                 "tabs": [
                   {
-                    "title": "ICA Facility",
+                    "title": "The Final Test",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -40,42 +40,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["ica_facility_all"]
+                            "maps": ["final_test_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["ica_facility_0"]
+                            "maps": ["final_test_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["ica_facility_1"]
+                            "maps": ["final_test_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["ica_facility_2"]
+                            "maps": ["final_test_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["ica_facility_3"]
+                            "maps": ["final_test_3"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Paris",
+                    "title": "The Showstopper",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -83,42 +83,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["paris_all"]
+                            "maps": ["showstopper_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["paris_0"]
+                            "maps": ["showstopper_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["paris_1"]
+                            "maps": ["showstopper_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["paris_2"]
+                            "maps": ["showstopper_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["paris_3"]
+                            "maps": ["showstopper_3"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Sapienza",
+                    "title": "World of Tomorrow",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -126,70 +126,70 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_all"]
+                            "maps": ["world_of_tomorrow_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_0"]
+                            "maps": ["world_of_tomorrow_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_1"]
+                            "maps": ["world_of_tomorrow_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_2"]
+                            "maps": ["world_of_tomorrow_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_3"]
+                            "maps": ["world_of_tomorrow_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_4"]
+                            "maps": ["world_of_tomorrow_4"]
                           }
                         },
                         {
                           "title": "Level 5",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_5"]
+                            "maps": ["world_of_tomorrow_5"]
                           }
                         },
                         {
                           "title": "Level 6",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_6"]
+                            "maps": ["world_of_tomorrow_6"]
                           }
                         },
                         {
                           "title": "Level 7",
                           "content": {
                             "type": "map",
-                            "maps": ["sapienza_7"]
+                            "maps": ["world_of_tomorrow_7"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Marrakesh",
+                    "title": "A Gilded Cage",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -197,42 +197,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["marrakesh_all"]
+                            "maps": ["gilded_cage_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["marrakesh_0"]
+                            "maps": ["gilded_cage_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["marrakesh_1"]
+                            "maps": ["gilded_cage_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["marrakesh_2"]
+                            "maps": ["gilded_cage_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["marrakesh_3"]
+                            "maps": ["gilded_cage_3"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Bangkok",
+                    "title": "Club 27",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -240,56 +240,56 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["bangkok_all"]
+                            "maps": ["club_27_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["bangkok_0"]
+                            "maps": ["club_27_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["bangkok_1"]
+                            "maps": ["club_27_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["bangkok_2"]
+                            "maps": ["club_27_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["bangkok_3"]
+                            "maps": ["club_27_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["bangkok_4"]
+                            "maps": ["club_27_4"]
                           }
                         },
                         {
                           "title": "Level 5",
                           "content": {
                             "type": "map",
-                            "maps": ["bangkok_5"]
+                            "maps": ["club_27_5"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Colorado",
+                    "title": "Freedom Fighters",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -297,42 +297,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["colorado_all"]
+                            "maps": ["freedom_fighters_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["colorado_0"]
+                            "maps": ["freedom_fighters_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["colorado_1"]
+                            "maps": ["freedom_fighters_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["colorado_2"]
+                            "maps": ["freedom_fighters_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["colorado_3"]
+                            "maps": ["freedom_fighters_3"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Hokkadio",
+                    "title": "Situs Inversus",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -340,35 +340,35 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["hokkaido_all"]
+                            "maps": ["situs_inversus_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["hokkaido_0"]
+                            "maps": ["situs_inversus_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["hokkaido_1"]
+                            "maps": ["situs_inversus_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["hokkaido_2"]
+                            "maps": ["situs_inversus_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["hokkaido_3"]
+                            "maps": ["situs_inversus_3"]
                           }
                         }
                       ]
@@ -383,7 +383,7 @@
                 "type": "tabbed",
                 "tabs": [
                   {
-                    "title": "Hawke's Bay",
+                    "title": "Nightcall",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -391,35 +391,35 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["hawkes_bay_all"]
+                            "maps": ["nightcall_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["hawkes_bay_0"]
+                            "maps": ["nightcall_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["hawkes_bay_1"]
+                            "maps": ["nightcall_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["hawkes_bay_2"]
+                            "maps": ["nightcall_2"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Miami",
+                    "title": "The Finish Line",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -427,49 +427,49 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["miami_all"]
+                            "maps": ["finish_line_all"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["miami_-1"]
+                            "maps": ["finish_line_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["miami_0"]
+                            "maps": ["finish_line_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["miami_1"]
+                            "maps": ["finish_line_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["miami_2"]
+                            "maps": ["finish_line_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["miami_3"]
+                            "maps": ["finish_line_3"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Santa Fortuna",
+                    "title": "Three-Headed Serpent",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -477,42 +477,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["santa_fortuna_all"]
+                            "maps": ["three_headed_serpent_all"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["santa_fortuna_-1"]
+                            "maps": ["three_headed_serpent_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["santa_fortuna_0"]
+                            "maps": ["three_headed_serpent_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["santa_fortuna_1"]
+                            "maps": ["three_headed_serpent_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["santa_fortuna_2"]
+                            "maps": ["three_headed_serpent_2"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Mumbai",
+                    "title": "three_headed_serpent",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -520,77 +520,77 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_all"]
+                            "maps": ["chasing_ghost_all"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_-1"]
+                            "maps": ["chasing_ghost_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_0"]
+                            "maps": ["chasing_ghost_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_1"]
+                            "maps": ["chasing_ghost_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_2"]
+                            "maps": ["chasing_ghost_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_3"]
+                            "maps": ["chasing_ghost_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_4"]
+                            "maps": ["chasing_ghost_4"]
                           }
                         },
                         {
                           "title": "Level 5",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_5"]
+                            "maps": ["chasing_ghost_5"]
                           }
                         },
                         {
                           "title": "Level 6",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_6"]
+                            "maps": ["chasing_ghost_6"]
                           }
                         },
                         {
                           "title": "Level 7",
                           "content": {
                             "type": "map",
-                            "maps": ["mumbai_7"]
+                            "maps": ["chasing_ghost_7"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Whittleton Creek",
+                    "title": "Another Life",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -598,42 +598,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["whittleton_creek_all"]
+                            "maps": ["another_life_all"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["whittleton_creek_-1"]
+                            "maps": ["another_life_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["whittleton_creek_0"]
+                            "maps": ["another_life_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["whittleton_creek_1"]
+                            "maps": ["another_life_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["whittleton_creek_2"]
+                            "maps": ["another_life_2"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Isle of Sgàil",
+                    "title": "The Ark Society",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -641,77 +641,77 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_all"]
+                            "maps": ["ark_society_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_0"]
+                            "maps": ["ark_society_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_1"]
+                            "maps": ["ark_society_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_2"]
+                            "maps": ["ark_society_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_3"]
+                            "maps": ["ark_society_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_4"]
+                            "maps": ["ark_society_4"]
                           }
                         },
                         {
                           "title": "Level 5",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_5"]
+                            "maps": ["ark_society_5"]
                           }
                         },
                         {
                           "title": "Level 6",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_6"]
+                            "maps": ["ark_society_6"]
                           }
                         },
                         {
                           "title": "Level 7",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_7"]
+                            "maps": ["ark_society_7"]
                           }
                         },
                         {
                           "title": "Level 8",
                           "content": {
                             "type": "map",
-                            "maps": ["isle_of_sgail_8"]
+                            "maps": ["ark_society_8"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "New York",
+                    "title": "Golden Handshake",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -719,49 +719,49 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["new_york_all"]
+                            "maps": ["golden_handshake_all"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["new_york_-1"]
+                            "maps": ["golden_handshake_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["new_york_0"]
+                            "maps": ["golden_handshake_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["new_york_1"]
+                            "maps": ["golden_handshake_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["new_york_2"]
+                            "maps": ["golden_handshake_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["new_york_3"]
+                            "maps": ["golden_handshake_3"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Haven Island",
+                    "title": "The Last Resort",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -769,56 +769,56 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["haven_island_all"]
+                            "maps": ["last_resort_all"]
                           }
                         },
                         {
                           "title": "Level -3",
                           "content": {
                             "type": "map",
-                            "maps": ["haven_island_-3"]
+                            "maps": ["last_resort_-3"]
                           }
                         },
                         {
                           "title": "Level -2",
                           "content": {
                             "type": "map",
-                            "maps": ["haven_island_-2"]
+                            "maps": ["last_resort_-2"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["haven_island_-1"]
+                            "maps": ["last_resort_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["haven_island_0"]
+                            "maps": ["last_resort_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["haven_island_1"]
+                            "maps": ["last_resort_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["haven_island_2"]
+                            "maps": ["last_resort_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["haven_island_3"]
+                            "maps": ["last_resort_3"]
                           }
                         }
                       ]
@@ -833,7 +833,7 @@
                 "type": "tabbed",
                 "tabs": [
                   {
-                    "title": "Dubai",
+                    "title": "On Top of the World",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -841,63 +841,63 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["dubai_all"]
+                            "maps": ["top_of_world_all"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["dubai_-1"]
+                            "maps": ["top_of_world_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["dubai_0"]
+                            "maps": ["top_of_world_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["dubai_1"]
+                            "maps": ["top_of_world_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["dubai_2"]
+                            "maps": ["top_of_world_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["dubai_3"]
+                            "maps": ["top_of_world_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["dubai_4"]
+                            "maps": ["top_of_world_4"]
                           }
                         },
                         {
                           "title": "Level 5",
                           "content": {
                             "type": "map",
-                            "maps": ["dubai_5"]
+                            "maps": ["top_of_world_5"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Dartmoor",
+                    "title": "Death in the Family",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -905,42 +905,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["dartmoor_all"]
+                            "maps": ["death_in_family_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["dartmoor_0"]
+                            "maps": ["death_in_family_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["dartmoor_1"]
+                            "maps": ["death_in_family_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["dartmoor_2"]
+                            "maps": ["death_in_family_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["dartmoor_3"]
+                            "maps": ["death_in_family_3"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Berlin",
+                    "title": "Apex Predator",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -948,63 +948,63 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["berlin_all"]
+                            "maps": ["apex_predator_all"]
                           }
                         },
                         {
                           "title": "Level -2",
                           "content": {
                             "type": "map",
-                            "maps": ["berlin_-2"]
+                            "maps": ["apex_predator_-2"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["berlin_-1"]
+                            "maps": ["apex_predator_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["berlin_0"]
+                            "maps": ["apex_predator_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["berlin_1"]
+                            "maps": ["apex_predator_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["berlin_2"]
+                            "maps": ["apex_predator_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["berlin_3"]
+                            "maps": ["apex_predator_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["berlin_4"]
+                            "maps": ["apex_predator_4"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Chongqing",
+                    "title": "End of an Era",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -1012,77 +1012,77 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_all"]
+                            "maps": ["end_of_era_all"]
                           }
                         },
                         {
                           "title": "Level -3",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_-3"]
+                            "maps": ["end_of_era_-3"]
                           }
                         },
                         {
                           "title": "Level -2",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_-2"]
+                            "maps": ["end_of_era_-2"]
                           }
                         },
                         {
                           "title": "Level -1",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_-1"]
+                            "maps": ["end_of_era_-1"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_0"]
+                            "maps": ["end_of_era_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_1"]
+                            "maps": ["end_of_era_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_2"]
+                            "maps": ["end_of_era_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_3"]
+                            "maps": ["end_of_era_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_4"]
+                            "maps": ["end_of_era_4"]
                           }
                         },
                         {
                           "title": "Level 5",
                           "content": {
                             "type": "map",
-                            "maps": ["chongqing_5"]
+                            "maps": ["end_of_era_5"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Mendoza",
+                    "title": "The Farewell",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -1090,63 +1090,63 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["mendoza_all"]
+                            "maps": ["farewell_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["mendoza_0"]
+                            "maps": ["farewell_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["mendoza_1"]
+                            "maps": ["farewell_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["mendoza_2"]
+                            "maps": ["farewell_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["mendoza_3"]
+                            "maps": ["farewell_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["mendoza_4"]
+                            "maps": ["farewell_4"]
                           }
                         },
                         {
                           "title": "Level 5",
                           "content": {
                             "type": "map",
-                            "maps": ["mendoza_5"]
+                            "maps": ["farewell_5"]
                           }
                         },
                         {
                           "title": "Level 6",
                           "content": {
                             "type": "map",
-                            "maps": ["mendoza_6"]
+                            "maps": ["farewell_6"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Carpathian Mountains",
+                    "title": "Untouchable",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -1154,42 +1154,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["carpathian_mountains_all"]
+                            "maps": ["untouchable_all"]
                           }
                         },
                         {
                           "title": "Lab Area",
                           "content": {
                             "type": "map",
-                            "maps": ["carpathian_mountains_0"]
+                            "maps": ["untouchable_0"]
                           }
                         },
                         {
                           "title": "Beginning to Bar",
                           "content": {
                             "type": "map",
-                            "maps": ["carpathian_mountains_1"]
+                            "maps": ["untouchable_1"]
                           }
                         },
                         {
                           "title": "After Bar to Offices",
                           "content": {
                             "type": "map",
-                            "maps": ["carpathian_mountains_2"]
+                            "maps": ["untouchable_2"]
                           }
                         },
                         {
                           "title": "Offices",
                           "content": {
                             "type": "map",
-                            "maps": ["carpathian_mountains_3"]
+                            "maps": ["untouchable_3"]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "title": "Ambrose Island",
+                    "title": "Shadows in the Water",
                     "content": {
                       "type": "tabbed",
                       "tabs": [
@@ -1197,42 +1197,42 @@
                           "title": "All",
                           "content": {
                             "type": "map",
-                            "maps": ["ambrose_island_all"]
+                            "maps": ["shadows_in_water_all"]
                           }
                         },
                         {
                           "title": "Level 0",
                           "content": {
                             "type": "map",
-                            "maps": ["ambrose_island_0"]
+                            "maps": ["shadows_in_water_0"]
                           }
                         },
                         {
                           "title": "Level 1",
                           "content": {
                             "type": "map",
-                            "maps": ["ambrose_island_1"]
+                            "maps": ["shadows_in_water_1"]
                           }
                         },
                         {
                           "title": "Level 2",
                           "content": {
                             "type": "map",
-                            "maps": ["ambrose_island_2"]
+                            "maps": ["shadows_in_water_2"]
                           }
                         },
                         {
                           "title": "Level 3",
                           "content": {
                             "type": "map",
-                            "maps": ["ambrose_island_3"]
+                            "maps": ["shadows_in_water_3"]
                           }
                         },
                         {
                           "title": "Level 4",
                           "content": {
                             "type": "map",
-                            "maps": ["ambrose_island_4"]
+                            "maps": ["shadows_in_water_4"]
                           }
                         }
                       ]

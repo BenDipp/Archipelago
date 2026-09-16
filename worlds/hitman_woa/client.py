@@ -12,7 +12,7 @@ from settings import get_settings
 
 from worlds import AutoWorldRegister
 from .items import item_table, base_id
-from .locations import goal_table, item_pickup_location_table, split_item_pickup_location_table, level_completion_location_table, target_kill_location_table, disguise_location_table
+from .locations import mission_info_table, item_pickup_location_table, split_item_pickup_location_table, level_completion_location_table, target_kill_location_table, disguise_location_table
 
 tracker_loaded = False
 try:
@@ -135,19 +135,19 @@ class HitmanContext(SuperContext):
     def set_slot_data(self):
         logger.info("Sending Slot Data to Peacock...")
         try:
-            cares_about_goal_rating = self.slot_data["goal_mode"] == "level_completion" or\
-                    self.slot_data["goal_mode"] == "contract_collection_level_completion"
+            cares_about_goal_rating = self.slot_data["goal_mode"] == "mission_completion" or\
+                    self.slot_data["goal_mode"] == "contract_collection_mission_completion"
 
-            enabled_levels = self.slot_data["included_s1_locations"]+\
-            self.slot_data["included_s2_locations"]+\
-            self.slot_data["included_s2_dlc_locations"]+\
-            self.slot_data["included_s3_locations"]+\
-            [self.slot_data["starting_location_name"]]
+            enabled_missions = self.slot_data["included_s1_missions"]+\
+            self.slot_data["included_s2_missions"]+\
+            self.slot_data["included_s2_dlc_missions"]+\
+            self.slot_data["included_s3_missions"]+\
+            [self.slot_data["starting_mission_name"]]
 
             if(cares_about_goal_rating):
-                enabled_levels.append(self.slot_data["goal_location_name"])
+                enabled_missions.append(self.slot_data["goal_mission_name"])
 
-            level_data = {}
+            mission_data = {}
             targets = self.slot_data.get("targets","vanilla")
             if targets != "vanilla":
                 targets = targets.split("-")
@@ -157,22 +157,22 @@ class HitmanContext(SuperContext):
                 complications = complications.split("-")
 
             i = 0
-            for level in goal_table.keys():
-                level_object = {}
-                if level in enabled_levels:
-                    level_object["enabled"] = True
+            for mission in mission_info_table:
+                mission_object = {}
+                if mission in enabled_missions:
+                    mission_object["enabled"] = True
                     if complications != "vanilla":
-                        level_object["complications"] = list(x for x in complications[i].split("_") if x != "")
+                        mission_object["complications"] = list(x for x in complications[i].split("_") if x != "")
                     else:
-                        level_object["complications"] = []
+                        mission_object["complications"] = []
 
                     if targets != "vanilla" and targets[i] != "":
-                        level_object["targets"] = list(x for x in targets[i].split("_") if x != "")
+                        mission_object["targets"] = list(x for x in targets[i].split("_") if x != "")
 
                 else:
-                    level_object["enabled"] = False
+                    mission_object["enabled"] = False
                 
-                level_data[goal_table[level]] = level_object 
+                mission_data[mission_info_table[mission].name] = mission_object
                 i = i+1
 
             all_checks = {
@@ -208,7 +208,7 @@ class HitmanContext(SuperContext):
                     "seed":self.current_seed,
                     "everythingItemInInventory":self.slot_data.get("item_packages","") == 1, #option_in_inventory
                     "checks":all_checks,
-                    "levels":level_data,
+                    "missions":mission_data,
                     "genVersion":self.slot_data.get("gen_version","pre-0.8.0"),
                     "clientVersion":AutoWorldRegister.world_types[self.game].world_version.as_simple_string()
                     #TODO: consolidate goal into this
@@ -228,17 +228,17 @@ class HitmanContext(SuperContext):
                 self.slot_data["goal_rating_name"] = self.slot_data.get("goal_rating", "N/A")
 
             match self.slot_data.get("goal_mode_name"):
-                case "level_completion":
-                    goal_data = self.slot_data["goal_location_name"]
+                case "mission_completion":
+                    goal_data = self.slot_data["goal_mission_name"]
                     more_goal_data = self.slot_data.get("goal_rating_name")
                     even_more_goal_data = "none"
                 case "contract_collection":
                     goal_data = self.slot_data["goal_required_contract_pieces"]
                     more_goal_data = "none"
                     even_more_goal_data = "none"
-                case "contract_collection_level_completion":
+                case "contract_collection_mission_completion":
                     goal_data = self.slot_data["goal_required_contract_pieces"]
-                    more_goal_data = self.slot_data["goal_location_name"]
+                    more_goal_data = self.slot_data["goal_mission_name"]
                     even_more_goal_data = self.slot_data.get("goal_rating_name")
                 case "number_of_completions":
                     goal_data = self.slot_data["goal_amount"]
@@ -325,7 +325,7 @@ class HitmanContext(SuperContext):
                                     "operations": [{"operation": "replace", "value": "overview"}]
                                 }]))
                             else:
-                                new_map = next(key for key, value in goal_table.items() if value == message["map"])
+                                new_map = next(key for key, value in mission_info_table.items() if value.name == message["map"])
                                 asyncio.run(self.send_msgs([{
                                     "cmd": "Set",
                                     "key": f"{self.slot}_{self.team}_UT_MAP",
