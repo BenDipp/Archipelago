@@ -135,8 +135,8 @@ class HitmanContext(SuperContext):
     def set_slot_data(self):
         logger.info("Sending Slot Data to Peacock...")
         try:
-            cares_about_goal_rating = self.slot_data["goal_mode"] == "mission_completion" or\
-                    self.slot_data["goal_mode"] == "contract_collection_mission_completion"
+            cares_about_goal_rating = self.slot_data["goal_mode_name"] == "mission_completion" or\
+                    self.slot_data["goal_mode_name"] == "contract_collection_mission_completion"
 
             enabled_missions = self.slot_data["included_s1_missions"]+\
             self.slot_data["included_s2_missions"]+\
