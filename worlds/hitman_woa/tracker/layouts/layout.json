@@ -1,1253 +1,284 @@
-{
-  "tracker_horizontal": {
-    "type": "container",
-    "background": "#000000",
-    "content": {
-      "type": "dock",
-      "dropshadow": true,
-      "content": [
-        {
-          "type": "dock",
-          "dock": "bottom",
-          "content": {
-            "type": "layout",
-            "h_alignment": "center",
-            "v_alignment": "center",
-            "key": "shared_item_grid"
-          }
-        },
-        {
-          "type": "tabbed",
-          "tabs": [
-            {
-              "title": "Overview",
-              "content": {
-                "type": "map",
-                "maps": ["overview"]
-              }
-            },
-            {
-              "title": "Hitman 1",
-              "content": {
-                "type": "tabbed",
-                "tabs": [
-                  {
-                    "title": "The Final Test",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["final_test_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["final_test_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["final_test_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["final_test_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["final_test_3"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "The Showstopper",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["showstopper_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["showstopper_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["showstopper_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["showstopper_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["showstopper_3"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "World of Tomorrow",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_4"]
-                          }
-                        },
-                        {
-                          "title": "Level 5",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_5"]
-                          }
-                        },
-                        {
-                          "title": "Level 6",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_6"]
-                          }
-                        },
-                        {
-                          "title": "Level 7",
-                          "content": {
-                            "type": "map",
-                            "maps": ["world_of_tomorrow_7"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "A Gilded Cage",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["gilded_cage_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["gilded_cage_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["gilded_cage_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["gilded_cage_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["gilded_cage_3"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Club 27",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["club_27_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["club_27_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["club_27_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["club_27_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["club_27_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["club_27_4"]
-                          }
-                        },
-                        {
-                          "title": "Level 5",
-                          "content": {
-                            "type": "map",
-                            "maps": ["club_27_5"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Freedom Fighters",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["freedom_fighters_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["freedom_fighters_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["freedom_fighters_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["freedom_fighters_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["freedom_fighters_3"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Situs Inversus",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["situs_inversus_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["situs_inversus_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["situs_inversus_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["situs_inversus_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["situs_inversus_3"]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "title": "Hitman 2",
-              "content": {
-                "type": "tabbed",
-                "tabs": [
-                  {
-                    "title": "Nightcall",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["nightcall_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["nightcall_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["nightcall_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["nightcall_2"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "The Finish Line",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["finish_line_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["finish_line_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["finish_line_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["finish_line_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["finish_line_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["finish_line_3"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Three-Headed Serpent",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["three_headed_serpent_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["three_headed_serpent_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["three_headed_serpent_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["three_headed_serpent_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["three_headed_serpent_2"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "three_headed_serpent",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_4"]
-                          }
-                        },
-                        {
-                          "title": "Level 5",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_5"]
-                          }
-                        },
-                        {
-                          "title": "Level 6",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_6"]
-                          }
-                        },
-                        {
-                          "title": "Level 7",
-                          "content": {
-                            "type": "map",
-                            "maps": ["chasing_ghost_7"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Another Life",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["another_life_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["another_life_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["another_life_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["another_life_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["another_life_2"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "The Ark Society",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_4"]
-                          }
-                        },
-                        {
-                          "title": "Level 5",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_5"]
-                          }
-                        },
-                        {
-                          "title": "Level 6",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_6"]
-                          }
-                        },
-                        {
-                          "title": "Level 7",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_7"]
-                          }
-                        },
-                        {
-                          "title": "Level 8",
-                          "content": {
-                            "type": "map",
-                            "maps": ["ark_society_8"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Golden Handshake",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["golden_handshake_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["golden_handshake_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["golden_handshake_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["golden_handshake_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["golden_handshake_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["golden_handshake_3"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "The Last Resort",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["last_resort_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["last_resort_-3"]
-                          }
-                        },
-                        {
-                          "title": "Level -2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["last_resort_-2"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["last_resort_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["last_resort_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["last_resort_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["last_resort_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["last_resort_3"]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "title": "Hitman 3",
-              "content": {
-                "type": "tabbed",
-                "tabs": [
-                  {
-                    "title": "On Top of the World",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["top_of_world_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["top_of_world_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["top_of_world_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["top_of_world_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["top_of_world_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["top_of_world_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["top_of_world_4"]
-                          }
-                        },
-                        {
-                          "title": "Level 5",
-                          "content": {
-                            "type": "map",
-                            "maps": ["top_of_world_5"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Death in the Family",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["death_in_family_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["death_in_family_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["death_in_family_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["death_in_family_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["death_in_family_3"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Apex Predator",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["apex_predator_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["apex_predator_-2"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["apex_predator_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["apex_predator_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["apex_predator_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["apex_predator_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["apex_predator_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["apex_predator_4"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "End of an Era",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_all"]
-                          }
-                        },
-                        {
-                          "title": "Level -3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_-3"]
-                          }
-                        },
-                        {
-                          "title": "Level -2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_-2"]
-                          }
-                        },
-                        {
-                          "title": "Level -1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_-1"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_4"]
-                          }
-                        },
-                        {
-                          "title": "Level 5",
-                          "content": {
-                            "type": "map",
-                            "maps": ["end_of_era_5"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "The Farewell",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["farewell_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["farewell_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["farewell_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["farewell_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["farewell_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["farewell_4"]
-                          }
-                        },
-                        {
-                          "title": "Level 5",
-                          "content": {
-                            "type": "map",
-                            "maps": ["farewell_5"]
-                          }
-                        },
-                        {
-                          "title": "Level 6",
-                          "content": {
-                            "type": "map",
-                            "maps": ["farewell_6"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Untouchable",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["untouchable_all"]
-                          }
-                        },
-                        {
-                          "title": "Lab Area",
-                          "content": {
-                            "type": "map",
-                            "maps": ["untouchable_0"]
-                          }
-                        },
-                        {
-                          "title": "Beginning to Bar",
-                          "content": {
-                            "type": "map",
-                            "maps": ["untouchable_1"]
-                          }
-                        },
-                        {
-                          "title": "After Bar to Offices",
-                          "content": {
-                            "type": "map",
-                            "maps": ["untouchable_2"]
-                          }
-                        },
-                        {
-                          "title": "Offices",
-                          "content": {
-                            "type": "map",
-                            "maps": ["untouchable_3"]
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "title": "Shadows in the Water",
-                    "content": {
-                      "type": "tabbed",
-                      "tabs": [
-                        {
-                          "title": "All",
-                          "content": {
-                            "type": "map",
-                            "maps": ["shadows_in_water_all"]
-                          }
-                        },
-                        {
-                          "title": "Level 0",
-                          "content": {
-                            "type": "map",
-                            "maps": ["shadows_in_water_0"]
-                          }
-                        },
-                        {
-                          "title": "Level 1",
-                          "content": {
-                            "type": "map",
-                            "maps": ["shadows_in_water_1"]
-                          }
-                        },
-                        {
-                          "title": "Level 2",
-                          "content": {
-                            "type": "map",
-                            "maps": ["shadows_in_water_2"]
-                          }
-                        },
-                        {
-                          "title": "Level 3",
-                          "content": {
-                            "type": "map",
-                            "maps": ["shadows_in_water_3"]
-                          }
-                        },
-                        {
-                          "title": "Level 4",
-                          "content": {
-                            "type": "map",
-                            "maps": ["shadows_in_water_4"]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
+{"tracker_default": {
+  "type": "tabbed",
+  "tabs": [
+    {
+      "title": "Overview",
+      "content": {
+        "type": "map",
+        "maps": ["overview"]
+      }
+    },
+    {
+      "title": "Hitman 1",
+      "content": {
+        "type": "tabbed",
+        "tabs": [
+          {
+            "title": "The Final Test",
+            "content": {
+              "type": "map",
+              "maps": ["The Final Test"]
             }
-          ]
-        }
-      ]
+          },
+          {
+            "title": "The Showstopper",
+            "content": {
+              "type": "map",
+              "maps": ["The Showstopper"]
+            }
+          },
+          {
+            "title": "World of Tomorrow",
+            "content": {
+              "type": "map",
+              "maps": ["World of Tomorrow"]
+            }
+          },
+          {
+            "title": "A Gilded Cage",
+            "content": {
+              "type": "map",
+              "maps": ["A Gilded Cage"]
+            }
+          },
+          {
+            "title": "Club 27",
+            "content": {
+              "type": "map",
+              "maps": ["Club 27"]
+            }
+          },
+          {
+            "title": "Freedom Fighters",
+            "content": {
+              "type": "map",
+              "maps": ["Freedom Fighters"]
+            }
+          },
+          {
+            "title": "Situs Inversus",
+            "content": {
+              "type": "map",
+              "maps": ["Situs Inversus"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Hitman 2",
+      "content": {
+        "type": "tabbed",
+        "tabs": [
+          {
+            "title": "Nightcall",
+            "content": {
+              "type": "map",
+              "maps": ["Nightcall"]
+            }
+          },
+          {
+            "title": "The Finish Line",
+            "content": {
+              "type": "map",
+              "maps": ["The Finish Line"]
+            }
+          },
+          {
+            "title": "Three-Headed Serpent",
+            "content": {
+              "type": "map",
+              "maps": ["Three-Headed Serpent"]
+            }
+          },
+          {
+            "title": "Chasing a Ghost",
+            "content": {
+              "type": "map",
+              "maps": ["Chasing a Ghost"]
+            }
+          },
+          {
+            "title": "Another Life",
+            "content": {
+              "type": "map",
+              "maps": ["Another Life"]
+            }
+          },
+          {
+            "title": "The Ark Society",
+            "content": {
+              "type": "map",
+              "maps": ["The Ark Society"]
+            }
+          },
+          {
+            "title": "Golden Handshake",
+            "content": {
+              "type": "map",
+              "maps": ["Golden Handshake"]
+            }
+          },
+          {
+            "title": "The Last Resort",
+            "content": {
+              "type": "map",
+              "maps": ["The Last Resort"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Hitman 3",
+      "content": {
+        "type": "tabbed",
+        "tabs": [
+          {
+            "title": "On Top of the World",
+            "content": {
+              "type": "map",
+              "maps": ["On Top of the World"]
+            }
+          },
+          {
+            "title": "Death in the Family",
+            "content": {
+              "type": "map",
+              "maps": ["Death in the Family"]
+            }
+          },
+          {
+            "title": "Apex Predator",
+            "content": {
+              "type": "map",
+              "maps": ["Apex Predator"]
+            }
+          },
+          {
+            "title": "End of an Era",
+            "content": {
+              "type": "map",
+              "maps": ["End of an Era"]
+            }
+          },
+          {
+            "title": "The Farewell",
+            "content": {
+              "type": "map",
+              "maps": ["The Farewell"]
+            }
+          },
+          {
+            "title": "Untouchable",
+            "content": {
+              "type": "map",
+              "maps": ["Untouchable"]
+            }
+          },
+          {
+            "title": "Shadows in the Water",
+            "content": {
+              "type": "map",
+              "maps": ["Shadows in the Water"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Patient Zero",
+      "content": {
+        "type": "tabbed",
+        "tabs": [
+          {
+            "title": "The Source",
+            "content": {
+              "type": "map",
+              "maps": ["The Source"]
+            }
+          },
+          {
+            "title": "The Author",
+            "content": {
+              "type": "map",
+              "maps": ["The Author"]
+            }
+          },
+          {
+            "title": "The Vector",
+            "content": {
+              "type": "map",
+              "maps": ["The Vector"]
+            }
+          },
+          {
+            "title": "Patient Zero",
+            "content": {
+              "type": "map",
+              "maps": ["Patient Zero"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Bonus Missions",
+      "content": {
+        "type": "tabbed",
+        "tabs": [
+          {
+            "title": "Freeform Training",
+            "content": {
+              "type": "map",
+              "maps": ["Freeform Training"]
+            }
+          },
+          {
+            "title": "Holiday Hoarders",
+            "content": {
+              "type": "map",
+              "maps": ["Holiday Hoarders"]
+            }
+          },
+          {
+            "title": "The Icon",
+            "content": {
+              "type": "map",
+              "maps": ["The Icon"]
+            }
+          },
+          {
+            "title": "Landslide",
+            "content": {
+              "type": "map",
+              "maps": ["Landslide"]
+            }
+          },
+          {
+            "title": "A House Built on Sand",
+            "content": {
+              "type": "map",
+              "maps": ["A House Built on Sand"]
+            }
+          },
+          {
+            "title": "Hokkaido Snow Festival",
+            "content": {
+              "type": "map",
+              "maps": ["Hokkaido Snow Festival"]
+            }
+          },
+          {
+            "title": "Dartmoor Garden Show",
+            "content": {
+              "type": "map",
+              "maps": ["Dartmoor Garden Show"]
+            }
+          }
+        ]
+      }
     }
-  },
-  "settings_popup": {
-    "type": "layout",
-    "key": "settings"
-  }
+  ]
+}
 }

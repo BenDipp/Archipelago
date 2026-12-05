@@ -54,6 +54,20 @@ class GoalLevel(Choice):
     option_farewell = 19
     option_untouchable = 20
     option_shadows_in_water = 21
+    option_freeform_training = 22
+    option_holiday_hoarders = 23
+    option_icon = 24
+    option_landslide = 25
+    option_house_built_on_sand = 26
+    option_hokkaido_snow_festival = 27
+    option_dartmoor_garden_show = 28
+    option_author = 29
+    option_source = 30
+    option_vector = 31
+    option_patient_zero = 32
+    option_last_yardbird = 33
+    option_pen_and_sword = 34
+    option_crime_and_punishment = 35
     default = 20
 
 class GoalAmount(Range):
@@ -113,6 +127,20 @@ class StartingLevel(Choice):
     option_farewell = 19
     option_untouchable = 20
     option_shadows_in_water = 21
+    option_freeform_training = 22
+    option_holiday_hoarders = 23
+    option_icon = 24
+    option_landslide = 25
+    option_house_built_on_sand = 26
+    option_hokkaido_snow_festival = 27
+    option_dartmoor_garden_show = 28
+    option_author = 29
+    option_source = 30
+    option_vector = 31
+    option_patient_zero = 32
+    option_last_yardbird = 33
+    option_pen_and_sword = 34
+    option_crime_and_punishment = 35
     default = 0
 
 class IncludedH1Levels(OptionSet):
@@ -151,36 +179,63 @@ class IncludedH3Levels(OptionSet):
     valid_keys = ["top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
     default = ["top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
 
+class IncludedPatientZeroMissions(OptionSet):
+    """
+    Include Locations from the following "Patient Zero"-Campaign Missions in the Location Pool
+    valid options: source, author, vector, patient_zero
+    """
+    display_name = "Included Patient Zero Missions"
+    valid_keys = ["source", "author", "vector", "patient_zero"]
+    default = []
+
+class IncludedBonusMissions(OptionSet):
+    """
+    Include Locations from the following Bonus Missions in the Location Pool
+    valid options: freeform_training, holiday_hoarders, icon, landslide, house_built_on_sand, hokkaido_snow_festival, dartmoor_garden_show
+    """
+    display_name = "Included Bonus Missions"
+    valid_keys = ["freeform_training", "holiday_hoarders", "icon", "landslide", "house_built_on_sand", "hokkaido_snow_festival", "dartmoor_garden_show"]
+    default = []
+
+class IncludedSniperMissions(OptionSet):
+    """
+    Include Locations from the following Sniper Assassin Missions in the Location Pool
+    valid options: last_yardbird, pen_and_sword, crime_and_punishment
+    """
+    display_name = "Included Sniper Assassin Missions"
+    valid_keys = ["last_yardbird", "pen_and_sword", "crime_and_punishment"]
+    default = []
+
 class CheckForCompletion(OptionSet):
     """Add a check for beating each of the listed missions, regardless of Rating
-    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with completion checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
     default = ["all"]
 
 class CheckForSA(OptionSet):
     """Add a check for beating each of the listed missions with a Silent Assassin Rating
-    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with Silent Assassin checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
 
 class CheckForSO(OptionSet):
     """Add a check for beating each of the listed missions without using disguises
-    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with Suit Only checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
 
 class CheckForSASO(OptionSet):
     """Add a check for beating each of the listed missions with Silent Assassin Rating without using disguises
-    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with Silent Assassin, Suit Only checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water"]
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
 
 class CheckForSnA(OptionSet):
     """Add a check for beating each of the listed missions with Sniper Assassin Rating
-    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water"""
+    valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with Sniper Assassin checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "shadows_in_water"]
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
 
 class CheckForTarget(DefaultOnToggle):
     """Add a check for each Target to be eliminated"""
@@ -516,6 +571,9 @@ class HitmanOptions(PerGameCommonOptions):
     included_s2_missions: IncludedH2Levels
     included_s2_dlc_missions: IncludedH2DLCLevels
     included_s3_missions: IncludedH3Levels
+    included_patient_zero_missions: IncludedPatientZeroMissions
+    included_bonus_missions: IncludedBonusMissions
+    included_sniper_missions: IncludedSniperMissions
 
     excluded_items: ExcludedItems
     excluded_starting_items: ExcludedStartingItems
@@ -590,6 +648,9 @@ option_groups = [
             IncludedH2Levels,
             IncludedH2DLCLevels,
             IncludedH3Levels,
+            IncludedPatientZeroMissions,
+            IncludedBonusMissions,
+            IncludedSniperMissions,
             StartingLevel
         ]),
         OptionGroup("Enabled Checks",[

@@ -142,6 +142,9 @@ class HitmanContext(SuperContext):
             self.slot_data["included_s2_missions"]+\
             self.slot_data["included_s2_dlc_missions"]+\
             self.slot_data["included_s3_missions"]+\
+            self.slot_data["included_patient_zero_missions"]+\
+            self.slot_data["included_bonus_missions"]+\
+            self.slot_data["included_sniper_missions"]+\
             [self.slot_data["starting_mission_name"]]
 
             if(cares_about_goal_rating):
@@ -258,7 +261,7 @@ class HitmanContext(SuperContext):
         itemIds = []
         for item in items:
             itemIds.append(item.item - base_id)
-            if item.item == base_id + item_table["Contract Piece"][0]:
+            if item.item == base_id + item_table["Contract Piece"].id:
                 self.collected_contract_pieces += 1
 
             if len(itemIds) > 500:
@@ -306,11 +309,10 @@ class HitmanContext(SuperContext):
             for line in response.iter_lines():
                 if not line:
                     continue
-                print(line)
                 message = json.loads(str(line).split("data:")[1].strip("'"))
                 match message["id"]:
                     case "checkedLocation":
-                        if int(message["location"]) <= 15000:
+                        if int(message["location"]) < base_id:
                             message["location"] = int(message["location"]) + base_id
                         asyncio.run(self.check_locations([message["location"]]))
                         if self.slot_data["goal_location_id"] == message["location"]:
@@ -325,6 +327,7 @@ class HitmanContext(SuperContext):
                                     "operations": [{"operation": "replace", "value": "overview"}]
                                 }]))
                             else:
+                                #TODO: double check if this is still nececery after renameing UT map names, saving message["map"] might suffice now
                                 new_map = next(key for key, value in mission_info_table.items() if value.name == message["map"])
                                 asyncio.run(self.send_msgs([{
                                     "cmd": "Set",

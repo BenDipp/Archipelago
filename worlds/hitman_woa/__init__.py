@@ -48,7 +48,24 @@ class HitmanWorld(World):
     def map_page_index(map_name):
         if map_name not in list(mission_info_table):
             return 0
-        return list(mission_info_table).index(map_name)+1
+        #UniversalTracker only uses this function once in load_map.
+        #Though this function is supposed to return an id as int, the result is saved
+        #to the same variable as is used for str map names, which are evaluated and converted to
+        #int ids right below this function call. Only problem is the line:
+        #if not self.auto_tab or map_id < 0 or map_id >= len(self.maps):
+        #To not trigger a "< not supported between str and int", we sneak the str past
+        #these checks.
+        class HiddenString(str):
+            def __lt__(self, other):
+                return False
+
+            def __ge__(self, other):
+                return False
+
+            def __eq__(self, other):
+                return str(self) == other
+
+        return HiddenString(mission_info_table[map_name].name)
 
     tracker_world: ClassVar = {
         "map_page_folder" : "tracker",
@@ -65,16 +82,16 @@ class HitmanWorld(World):
     }
 
     location_name_to_id = {name: data.id + base_id for name, data in location_table.items()}
-    item_name_to_id = {name: data[0] + base_id for name, data in item_table.items()}
+    item_name_to_id = {name: data.id + base_id for name, data in item_table.items()}
 
     #Keep as list with playerId to differentiate enttilements from multiple players using same world
     enabled_entitlements:Dict[int,list] = {}
 
     @staticmethod
-    def build_name_groups(item_list, index):
+    def build_name_groups(item_list):
         name_groups = {}
         for name, data in item_list.items():
-            groups = data[index] 
+            groups = data.item_groups
             if not groups:  # skip if empty
                 continue
             for group in groups:
@@ -93,7 +110,7 @@ class HitmanWorld(World):
         return name_groups
 
     location_name_groups = build_location_groups(location_table)
-    item_name_groups = build_name_groups(item_table, 4)
+    item_name_groups = build_name_groups(item_table)
     
     # Universal Tracker support:
     @staticmethod
@@ -108,22 +125,20 @@ class HitmanWorld(World):
         if self.options.game_version.value < 2 and len(self.options.included_s2_missions.value) != 0:
             raise OptionError("Cannot enable HITMAN 2 Missions when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        #TODO: >=15 will be wonky with more missions
-        if self.options.game_version.value < 3 and self.options.starting_mission >= 15:
-            raise OptionError("Cannot set a HITMAN 3 Mission as starting mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        if self.options.game_version.value < 2 and len(self.options.included_sniper_missions.value) != 0:
+            raise OptionError("Cannot enable Sniper Assassin Missions when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        if self.options.game_version.value < 2 and self.options.starting_mission >= 7:
-            raise OptionError("Cannot set a HITMAN 2 Mission as starting mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        for mission in self.options.included_bonus_missions.value:
+            if self.options.game_version.value not in mission_info_table[mission].available_in_games:
+                raise OptionError("Cannot enable Bonus Mission "+mission+" when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        if self.options.game_version.value < 3 and self.options.goal_mission >= 15 \
-        and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
-        or self.options.goal_mode.value == self.options.goal_mode.option_mission_completion):
-            raise OptionError("Cannot set a HITMAN 3 Mission as goal mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        if self.options.game_version.value not in mission_info_table[self.options.starting_mission.current_key].available_in_games:
+            raise OptionError("Cannot set "+self.options.starting_mission.current_key+" as starting Mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
-        if self.options.game_version.value < 2 and self.options.goal_mission >= 7 \
-        and (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
-        or self.options.goal_mode.value == self.options.goal_mode.option_mission_completion):
-            raise OptionError("Cannot set a HITMAN 2 Mission as goal mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
+        if (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
+        or self.options.goal_mode.value == self.options.goal_mode.option_mission_completion) \
+        and self.options.game_version.value not in mission_info_table[self.options.goal_mission.current_key].available_in_games:
+            raise OptionError("Cannot set "+self.options.goal_mission.current_key+" as goal Mission when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
         if self.options.random_targets.value and self.options.min_number_of_targets.value > self.options.max_number_of_targets.value:
             print("WARNING "+self.player_name+": Minimum number of targets cannot exceed Maximum number of targets, Swapping values to avoid generation Failure.")
@@ -202,6 +217,9 @@ class HitmanWorld(World):
         self.enabled_entitlements[self.player].extend(self.options.included_s2_missions.value)
         self.enabled_entitlements[self.player].extend(self.options.included_s2_dlc_missions.value)
         self.enabled_entitlements[self.player].extend(self.options.included_s3_missions.value)
+        self.enabled_entitlements[self.player].extend(self.options.included_patient_zero_missions.value)
+        self.enabled_entitlements[self.player].extend(self.options.included_bonus_missions.value)
+        self.enabled_entitlements[self.player].extend(self.options.included_sniper_missions.value)
 
         if self.options.goal_mode.value == self.options.goal_mode.option_number_of_completions and\
            self.options.goal_amount.value > len(set(self.enabled_entitlements[self.player])):
@@ -450,13 +468,22 @@ class HitmanWorld(World):
                         #if goal_level is relevant and goal_rating is sna
                         #remove no ballistic to ensure the goal_check is not removed
                         available_complications["No Balistic Kills"] = 0
+                        available_complications["Accident Kills Only"] = 0
 
                     if self.options.goal_mode.value == self.options.goal_mode.option_number_of_completions\
                        and self.options.goal_rating.value == self.options.goal_rating.option_sniper_assassin:
                         #if goal_mode is level_completion and goal_rating is sna and there are already too many no_ballistics
                         #make sure remaining levels don't have no_ballistic so that there are enough contract pieces
-                        if num_of_missions - complication_slot_data.count(str(game_changers_table["No Balistic Kills"][0])) <= self.options.goal_amount.value:
+                        if num_of_missions - complication_slot_data.count(str(game_changers_table["No Balistic Kills"][0])) \
+                           - complication_slot_data.count(str(game_changers_table["Accident Kills Only"][0])) <= self.options.goal_amount.value:
                             available_complications["No Balistic Kills"] = 0
+                            available_complications["Accident Kills Only"] = 0
+
+                    if mission == "last_yardbird" or mission == "pen_and_sword" or mission == "crime_and_punishment" or mission == "vector":
+                        #never allow "no ballistics" on Sniper only missions
+                        #also not "Accidents only" but maybe that's just me
+                        available_complications["No Balistic Kills"] = 0
+                        available_complications["Accident Kills Only"] = 0
 
                     for _ in range(0, num_of_complications):
                         if 0 == sum(1 for x, w in available_complications.items() if w != 0 and x not in already_used_complications):
@@ -599,7 +626,7 @@ class HitmanWorld(World):
                     for location in map_region.locations:
                         if location.name in item_pickup_location_table and\
                         "Mission - "+mission_info_table[mission].name in location_table[location.name].get_required_items(self.enabled_entitlements[self.player]):
-                            new_name = location.name+("​"*(list(mission_info_table).index(mission)+1))
+                            new_name = location.name+("​" * mission_info_table[mission].index)
                             self.create_ut_event(new_name,location.name,location_table[location.name.replace("-","- "+mission_info_table[mission].name+" -",1)].get_rule(self.enabled_entitlements[self.player]),menu_region)
             for section_tuple in ut_named_sections_table:
                 for location in frozenset(self.get_locations()):
@@ -613,10 +640,10 @@ class HitmanWorld(World):
                 self.enabled_entitlements[self.player].remove("split_itemsanity")
 
     def create_item(self, item:str) -> HitmanItem:
-        return HitmanItem(item,item_table[item][2],item_table[item][0]+base_id,self.player)
+        return HitmanItem(item,item_table[item].classification,item_table[item].id+base_id,self.player)
 
     def create_item_with_classification(self, item:str, itemtype:ItemClassification) -> HitmanItem:
-        return HitmanItem(item,itemtype,item_table[item][0]+base_id,self.player)
+        return HitmanItem(item,itemtype,item_table[item].id+base_id,self.player)
 
     def create_event(self, event: str) -> HitmanItem:
         return HitmanItem(event, ItemClassification.progression, None, self.player)
@@ -645,9 +672,9 @@ class HitmanWorld(World):
         required_items = list(item for location in location_table for item in location_table[location].get_required_items(self.enabled_entitlements[self.player]))
 
         for item in item_table:
-            if len(item_table[item][1][self.options.game_version.value]) == 0 or all(x in self.enabled_entitlements[self.player] for x in item_table[item][1][self.options.game_version.value]):
+            if item_table[item].is_allowed(self.enabled_entitlements[self.player]):
                 if item in self.options.excluded_starting_items.value:
-                    if any(itemgroup in item_table[item][4] for itemgroup in required_itemgroups) or\
+                    if any(itemgroup in item_table[item].item_groups for itemgroup in required_itemgroups) or\
                         item in required_items:
                         self.multiworld.push_precollected(self.create_item_with_classification(item, ItemClassification.progression))
                     else:
@@ -657,25 +684,25 @@ class HitmanWorld(World):
                     continue
                 if item in required_items and item != starting_locaiton:
                     item_pool.append(self.create_item_with_classification(item, ItemClassification.progression))
-                if item_table[item][2] == ItemClassification.filler and item not in self.options.prioritized_filler.value and item not in required_items:
+                if item_table[item].classification == ItemClassification.filler and item not in self.options.prioritized_filler.value and item not in required_items:
                     valid_filler.append(item)
-                if item_table[item][2] == ItemClassification.useful and item not in self.options.prioritized_filler.value and item not in required_items:
+                if item_table[item].classification == ItemClassification.useful and item not in self.options.prioritized_filler.value and item not in required_items:
                     valid_useful.append(item)
-                if item_table[item][3]: #is allowed to be duplicated
+                if item_table[item].duplicatable: #is allowed to be duplicated
                     valid_duplicats.append(item)
-                if item in self.options.prioritized_filler.value and item_table[item][2] != ItemClassification.progression:
+                if item in self.options.prioritized_filler.value and item_table[item].classification != ItemClassification.progression:
                     priority_filler.append(item)
 
         for itemgroup in required_itemgroups:
-            if not any(itemgroup in item_table[item.name][4] for item in item_pool+self.multiworld.precollected_items[self.player]): #nothing from required itemgroup is included yet
-                priority_filler_in_group = list(item for item in priority_filler if itemgroup in item_table[item][4])
+            if not any(itemgroup in item_table[item.name].item_groups for item in item_pool+self.multiworld.precollected_items[self.player]): #nothing from required itemgroup is included yet
+                priority_filler_in_group = list(item for item in priority_filler if itemgroup in item_table[item].item_groups)
                 if len(priority_filler_in_group) != 0:
                     chosen_item = self.random.choice(priority_filler_in_group)
                     priority_filler.remove(chosen_item)
                     item_pool.append(self.create_item_with_classification(chosen_item, ItemClassification.progression))
                     continue
 
-                valid_items_in_group = list(item for item in (valid_filler+valid_useful) if itemgroup in item_table[item][4])
+                valid_items_in_group = list(item for item in (valid_filler+valid_useful) if itemgroup in item_table[item].item_groups)
                 if len(valid_items_in_group) == 0:
                     raise OptionError("Every item in itemgroup \""+itemgroup+"\" was excluded or disabled, but was required for one or more locations to be accessible.")
                 chosen_item = self.random.choice(valid_items_in_group)
@@ -719,9 +746,9 @@ class HitmanWorld(World):
             raise OptionError("Not enough locations for progression items. Consider adding more locations or remove some Contract Pieces.")
 
         #fill excludeds first, to make sure not everything get promoted to deprioritized_progression and excluded locations go empty
-        valid_true_filler = list(item for item in valid_filler if not any(group in item_table[item][4] for group in required_itemgroups))
-        priority_true_filler = list(item for item in priority_filler if not any(group in item_table[item][4] for group in required_itemgroups))
-        valid_filler_duplicates = list(item for item in valid_duplicats if not any(group in item_table[item][4] for group in required_itemgroups))
+        valid_true_filler = list(item for item in valid_filler if not any(group in item_table[item].item_groups for group in required_itemgroups))
+        priority_true_filler = list(item for item in priority_filler if not any(group in item_table[item].item_groups for group in required_itemgroups))
+        valid_filler_duplicates = list(item for item in valid_duplicats if not any(group in item_table[item].item_groups for group in required_itemgroups))
         for _ in range(total_excluded_locations):
             if total_traps > 0:
                 chosen_item = self.random.choice(
@@ -762,7 +789,7 @@ class HitmanWorld(World):
             else:
                 chosen_item = self.random.choice(valid_duplicats)
 
-            if any(group in item_table[chosen_item][4] for group in required_itemgroups):
+            if any(group in item_table[chosen_item].item_groups for group in required_itemgroups):
                 item_pool.append(self.create_item_with_classification(chosen_item, ItemClassification.progression_deprioritized))
             else:
                 item_pool.append(self.create_item(chosen_item))
@@ -792,6 +819,7 @@ class HitmanWorld(World):
             "enable_target_checks", "remove_goal_mission_locations",
             "random_complications", "min_number_of_complications", "max_number_of_complications", "complications_weights",
             "included_s1_missions", "included_s2_missions", "included_s2_dlc_missions", "included_s3_missions",
+            "included_patient_zero_missions", "included_bonus_missions", "included_sniper_missions",
             "excluded_items", "excluded_starting_items", "prioritized_filler", "item_packages",
             "include_sniper_assassin_weapons", "starting_mission", "goal_mode", "goal_rating",
             "goal_mission", "goal_amount", "goal_required_contract_pieces", "goal_additional_contract_pieces",
