@@ -309,7 +309,7 @@ class GameDifficulty(Choice):
     default = 1
 
 class RandomTargets(Toggle):
-    """Should random Targets be assigned to each Mission. For each mission, a random number of targets between min_number_of_targets and max_number_of_targets is chosen. If off, the vanilla targets will be chosen (Note: Untouchable will always remain vanilla.)"""
+    """Should random Targets be assigned to each Mission. For each mission, a random number of targets between min_number_of_targets and max_number_of_targets is chosen. If off, the vanilla targets will be chosen (Note: Untouchable, The Vector and the Sniper Assassin missions will always remain vanilla.)"""
     display_name = "Random Targets"
 
 class MaxRandomTargets(Range):
