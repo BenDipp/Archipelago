@@ -164,6 +164,9 @@ class HitmanWorld(World):
         if self.options.include_sniper_assassin_weapons.value and self.options.game_version.value != 3:
             raise OptionError("Sniper Assassin Weapons can only be enabled when game version is HITMAN 3")
 
+        if self.options.include_sniper_suits.value and self.options.game_version.value != 3:
+            raise OptionError("Sniper Assassin Suits can only be enabled when game version is HITMAN 3")
+
         if self.options.trap_percentage.value != 0 and self.options.game_version.value != self.options.game_version.option_hitman_world_of_assassination:
             raise OptionError("Traps can only be enabled when game version is HITMAN 3")
 
@@ -295,6 +298,9 @@ class HitmanWorld(World):
         
         if self.options.include_sniper_assassin_weapons:
             self.enabled_entitlements[self.player].append("heavy_snipers")
+
+        if self.options.include_sniper_suits:
+            self.enabled_entitlements[self.player].append("sniper_suits")
 
         if self.options.game_difficulty.value == self.options.game_difficulty.option_master:
             self.enabled_entitlements[self.player].append("master")

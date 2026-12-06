@@ -453,6 +453,11 @@ class IncludeHeavySnipers(Toggle):
     Only available on game version HITMAN 3"""
     display_name = "Include Sniper Assassin Weapons"
 
+class IncludeSniperSuits(Toggle):
+    """Include Knight and Stones Playermodels from the Sniper Assassin Multiplayer as Suits.
+    Only available on game version HITMAN 3"""
+    display_name = "Include Sniper Assassin Suits"
+
 class IncludeDeluxeItems(Toggle):
     """Include Items from the HITMAN 3 Deluxe Pack"""
     display_name = "Include Deluxe Pack Items"
@@ -614,6 +619,8 @@ class HitmanOptions(PerGameCommonOptions):
     min_number_of_targets: MinRandomTargets
     max_number_of_targets: MaxRandomTargets
 
+    include_sniper_suits:IncludeSniperSuits
+
     include_h1goty_items: IncludeGOTYItems
     include_requiempack_items:IncludeRequiemItems
 
@@ -697,7 +704,8 @@ option_groups = [
             IncludedFiller,
             IncludeHeavySnipers,
             TrapPercent,
-            TrapWeights
+            TrapWeights,
+            IncludeSniperSuits
         ]),
         OptionGroup("Included Items from HITMAN 3/WoA DLC",[
             IncludeFreelancerItems,

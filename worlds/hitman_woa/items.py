@@ -1100,7 +1100,11 @@ custom_item_table: dict[str,ItemTableEntry] = {
     "Heavy Sniper - Sieger 300 Viper":ItemTableEntry(1605, False, ItemClassification.filler, [["heavy_snipers"]], ["Sniper - Any", "Heavy Sniper - Any"]),
     "Heavy Sniper - Druzhina 34 ICA Arctic":ItemTableEntry(1606, False, ItemClassification.filler, [["heavy_snipers"]], ["Sniper - Any", "Heavy Sniper - Any"]),
     "Heavy Sniper - Jaeger 7 Snow Fox":ItemTableEntry(1607, False, ItemClassification.filler, [["heavy_snipers"]], ["Sniper - Any", "Heavy Sniper - Any"]),
-    "Heavy Sniper - Siger 300 Ice":ItemTableEntry(1608, False, ItemClassification.filler, [["heavy_snipers"]], ["Sniper - Any", "Heavy Sniper - Any"])
+    "Heavy Sniper - Siger 300 Ice":ItemTableEntry(1608, False, ItemClassification.filler, [["heavy_snipers"]], ["Sniper - Any", "Heavy Sniper - Any"]),
+    "Suit - Knight":ItemTableEntry(1609, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"]),
+    "Suit - Stone":ItemTableEntry(1610, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"]),
+    "Suit - Knight (Siberia)":ItemTableEntry(1611, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"]),
+    "Suit - Stone (Siberia)":ItemTableEntry(1612, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"])
 }
 
 trap_table: dict[str,ItemTableEntry] = { #TODO: consider if "Trap - NAME" format works so it can be consistent with the other items
