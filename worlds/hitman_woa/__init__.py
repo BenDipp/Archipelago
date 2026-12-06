@@ -338,6 +338,11 @@ class HitmanWorld(World):
                 if self.options.include_getaway_items:
                     self.enabled_entitlements[self.player].append("H3_VANITY_EG04")
 
+                if self.options.include_alterego_items:
+                    self.enabled_entitlements[self.player].append("H3_VANITY_EG05")
+
+                if self.options.include_rockstar_items:
+                    self.enabled_entitlements[self.player].append("H3_VANITY_EG06")
                 # Check for H3 Elusive Target DLCs
                 if self.options.include_splitter_items:
                     self.enabled_entitlements[self.player].append("H3_ET_LAMBIC")
@@ -369,6 +374,9 @@ class HitmanWorld(World):
 
                 if self.options.include_herbalist_items:
                     self.enabled_entitlements[self.player].append("H3_ET_GREENTINI")
+
+                if self.options.include_shamrock_items:
+                    self.enabled_entitlements[self.player].append("H3_ET_SHAMROCK")
 
             case self.options.game_version.option_hitman_2:
                 self.enabled_entitlements[self.player].append("H2_BASE")

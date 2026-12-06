@@ -511,7 +511,11 @@ class IncludeWizardItems(Toggle):
 
 class IncludeHerbalistItems(Toggle):
     """Include Items from the Herbalist Pack"""
-    display_name = "Include Herbalist Items"
+    display_name = "Include Herbalist Pack Items"
+
+class IncludeShamrockItems(Toggle):
+    """Include Items from the Host Pack"""
+    display_name = "Include Host Pack Items"
 
 class IncludeTrinityItems(Toggle):
     """Include Items from the Trinity Pack"""
@@ -532,6 +536,14 @@ class IncludeSportsItems(Toggle):
 class IncludeGetawayItems(Toggle):
     """Include Items from the Getaway Pack"""
     display_name = "Include Getaway Pack Items"
+
+class IncludeAlterEgoItems(Toggle):
+    """Include Items from the Alter Ego Pack"""
+    display_name = "Include Alter Ego Pack Items"
+
+class IncludeRockstarItems(Toggle):
+    """Include Items from the Rockstar Pack"""
+    display_name = "Include Rockstar Pack Items"
 
 class IncludeH2LegacyItems(Toggle):
     """For HITMAN 2: Include Items from the HITMAN Legacy Pack"""
@@ -620,12 +632,15 @@ class HitmanOptions(PerGameCommonOptions):
     include_jovovich_items: IncludePatientZeroRequiemItems
     include_wizard_items: IncludeWizardItems
     include_herbalist_items: IncludeHerbalistItems
+    include_shamrock_items: IncludeShamrockItems
 
     include_trinity_items: IncludeTrinityItems
     include_street_art_items: IncludeConcreteArtItems
     include_makeshift_items: IncludeMakeshiftItems
     include_sports_items: IncludeSportsItems
     include_getaway_items: IncludeGetawayItems
+    include_alterego_items:IncludeAlterEgoItems
+    include_rockstar_items:IncludeRockstarItems
 
     include_h2_silver_items: IncludeH2SilverItems
     include_h2_gold_items: IncludeH2GoldItems
@@ -693,6 +708,8 @@ option_groups = [
             IncludeMakeshiftItems,
             IncludeSportsItems,
             IncludeGetawayItems,
+            IncludeAlterEgoItems,
+            IncludeRockstarItems,
             IncludeTrinityItems,
             IncludeLambicItems,
             IncludePenecillinItems,
@@ -703,7 +720,8 @@ option_groups = [
             IncludeEminemItems,
             IncludePatientZeroRequiemItems,
             IncludeWizardItems,
-            IncludeHerbalistItems
+            IncludeHerbalistItems,
+            IncludeShamrockItems
         ]),
         OptionGroup("Included Items from HITMAN 2 DLC",[
             IncludeH2SilverItems,
