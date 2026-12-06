@@ -1,37 +1,11 @@
+import random
 from dataclasses import dataclass
 
-from schema import Schema
 from Options import Choice, ItemSet, OptionCounter, OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle, Visibility, DefaultOnToggle
 from .items import trap_table
 from .locations import game_changers_table
 
-class Goal(Choice):
-    """The goal condition for your Archipelago run.
-    -mission_completion: requires beating a specific mission with a specific rating
-    -contract_collection: shuffles a number of \"Contract Piece\" items into the item pool and requires the collection of them to instantly goal
-    -contract_collection_mission_completion: requires beating a specific mission with a specific rating, after collecting a certain number of Contract Pieces from the item pool to unlock that mission
-    -number_of_completions: forces Contract Pieces to only be placed on beating each mission with a specific rating and requires the collection of a number of them to instantly goal """
-    display_name = "Goal"
-    option_mission_completion = 2
-    option_contract_collection = 3
-    option_contract_collection_mission_completion = 4
-    option_number_of_completions = 5
-    default = 2
-    
-class GoalDifficulty(Choice):
-    """When goal is set to contract_collection_mission_completion or mission_completion, which rating the goal mission needs to be completed with to win.
-    When goal is set to number_of_completions, which rating each mission needs to be completed with to gain a Contract Piece."""
-    display_name = "Goal Mission Rating"
-    option_any = 1
-    option_silent_assassin = 2
-    option_suit_only = 3
-    option_silent_assassin_suit_only = 4
-    option_sniper_assassin = 5
-    default = 1
-
-class GoalLevel(Choice):
-    """When goal is set to mission_completion or contract_collection_mission_completion, which mission is the goal. If the selected mission is not included in the "included_x_missions" options, it will be added to it."""
-    display_name = "Goal Mission"
+class MissionChoice(Choice):
     option_final_test = 0
     option_showstopper = 1
     option_world_of_tomorrow = 2
@@ -68,7 +42,47 @@ class GoalLevel(Choice):
     option_last_yardbird = 33
     option_pen_and_sword = 34
     option_crime_and_punishment = 35
-    default = 20
+
+    option_random_mission = 100
+
+    @classmethod
+    def from_text(cls, text: str) -> Choice:
+        text = text.lower()
+        if text == "random":
+           text = "random_mission"
+        return super().from_text(text)
+
+class MissionSet(OptionSet):
+    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
+
+class Goal(Choice):
+    """The goal condition for your Archipelago run.
+    -mission_completion: requires beating a specific mission with a specific rating
+    -contract_collection: shuffles a number of \"Contract Piece\" items into the item pool and requires the collection of them to instantly goal
+    -contract_collection_mission_completion: requires beating a specific mission with a specific rating, after collecting a certain number of Contract Pieces from the item pool to unlock that mission
+    -number_of_completions: forces Contract Pieces to only be placed on beating each mission with a specific rating and requires the collection of a number of them to instantly goal """
+    display_name = "Goal"
+    option_mission_completion = 2
+    option_contract_collection = 3
+    option_contract_collection_mission_completion = 4
+    option_number_of_completions = 5
+    default = 2
+    
+class GoalDifficulty(Choice):
+    """When goal is set to contract_collection_mission_completion or mission_completion, which rating the goal mission needs to be completed with to win.
+    When goal is set to number_of_completions, which rating each mission needs to be completed with to gain a Contract Piece."""
+    display_name = "Goal Mission Rating"
+    option_any = 1
+    option_silent_assassin = 2
+    option_suit_only = 3
+    option_silent_assassin_suit_only = 4
+    option_sniper_assassin = 5
+    default = 1
+
+class GoalLevel(MissionChoice):
+    """When goal is set to mission_completion or contract_collection_mission_completion, which mission is the goal. If the selected mission is not included in the "included_x_missions" options, generation will fail. If "random" is selected, a random mission from "included_x_missions" will be chosen."""
+    display_name = "Goal Mission"
+    default = super().option_untouchable
 
 class GoalAmount(Range):
    """When the goal is set to number_of_completions, how many missions must be beaten with the selected rating to award the goal."""
@@ -101,47 +115,10 @@ class GameVersion(Choice):
     alias_hitman_3 = option_hitman_world_of_assassination
     default = 3
 
-
-class StartingLevel(Choice):
-    """Which mission is unlocked from the start. If the selected mission is not included in the "included_x_missions" options, it will be added to it."""
+class StartingLevel(MissionChoice):
+    """Which mission is unlocked from the start. If the selected mission is not included in the "included_x_missions" options, generation will fail. If "random" is selected, a random mission from "included_x_missions" will be chosen."""
     display_name = "Starting Mission"
-    option_final_test = 0
-    option_showstopper = 1
-    option_world_of_tomorrow = 2
-    option_gilded_cage = 3
-    option_club_27 = 4
-    option_freedom_fighters = 5
-    option_situs_inversus = 6
-    option_nightcall = 7
-    option_finish_line = 8
-    option_three_headed_serpent = 9
-    option_chasing_ghost = 10
-    option_another_life = 11
-    option_ark_society = 12
-    option_golden_handshake = 13
-    option_last_resort = 14
-    option_top_of_world = 15
-    option_death_in_family = 16
-    option_apex_predator = 17
-    option_end_of_era = 18
-    option_farewell = 19
-    option_untouchable = 20
-    option_shadows_in_water = 21
-    option_freeform_training = 22
-    option_holiday_hoarders = 23
-    option_icon = 24
-    option_landslide = 25
-    option_house_built_on_sand = 26
-    option_hokkaido_snow_festival = 27
-    option_dartmoor_garden_show = 28
-    option_author = 29
-    option_source = 30
-    option_vector = 31
-    option_patient_zero = 32
-    option_last_yardbird = 33
-    option_pen_and_sword = 34
-    option_crime_and_punishment = 35
-    default = 0
+    default = super().option_final_test
 
 class IncludedH1Levels(OptionSet):
     """
@@ -206,36 +183,31 @@ class IncludedSniperMissions(OptionSet):
     valid_keys = ["last_yardbird", "pen_and_sword", "crime_and_punishment"]
     default = []
 
-class CheckForCompletion(OptionSet):
+class CheckForCompletion(MissionSet):
     """Add a check for beating each of the listed missions, regardless of Rating
     valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with completion checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
     default = ["all"]
 
-class CheckForSA(OptionSet):
+class CheckForSA(MissionSet):
     """Add a check for beating each of the listed missions with a Silent Assassin Rating
     valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with Silent Assassin checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
 
-class CheckForSO(OptionSet):
+class CheckForSO(MissionSet):
     """Add a check for beating each of the listed missions without using disguises
     valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with Suit Only checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
 
-class CheckForSASO(OptionSet):
+class CheckForSASO(MissionSet):
     """Add a check for beating each of the listed missions with Silent Assassin Rating without using disguises
     valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with Silent Assassin, Suit Only checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
 
-class CheckForSnA(OptionSet):
+class CheckForSnA(MissionSet):
     """Add a check for beating each of the listed missions with Sniper Assassin Rating
     valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
     display_name = "Missions with Sniper Assassin checks"
-    valid_keys = ["all", "final_test", "showstopper", "world_of_tomorrow", "gilded_cage", "club_27", "freedom_fighters", "situs_inversus", "nightcall", "finish_line", "three_headed_serpent", "chasing_ghost", "another_life", "ark_society", "golden_handshake", "last_resort", "top_of_world", "death_in_family", "apex_predator", "end_of_era", "farewell", "untouchable", "shadows_in_water", "freeform_training", "holiday_hoarders", "icon", "landslide", "author", "house_built_on_sand", "source", "vector", "hokkaido_snow_festival", "patient_zero", "dartmoor_garden_show", "last_yardbird", "pen_and_sword", "crime_and_punishment"]
 
 class CheckForTarget(DefaultOnToggle):
     """Add a check for each Target to be eliminated"""

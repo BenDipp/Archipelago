@@ -119,6 +119,36 @@ class HitmanWorld(World):
     ut_can_gen_without_yaml = True
 
     def generate_early(self):
+        if self.options.starting_mission.value == self.options.starting_mission.option_random_mission:
+            valid_missions = list(
+                self.options.included_s1_missions.value |
+                self.options.included_s2_missions.value |
+                self.options.included_s2_dlc_missions.value |
+                self.options.included_s3_missions.value |
+                self.options.included_patient_zero_missions.value |
+                self.options.included_bonus_missions.value |
+                self.options.included_sniper_missions.value)
+
+            if (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
+            or self.options.goal_mode.value == self.options.goal_mode.option_mission_completion) \
+            and self.options.goal_mission.value != self.options.goal_mission.option_random_mission:
+                valid_missions.remove(self.options.goal_mission.current_key)
+
+            setattr(self.options, "starting_mission", self.options.starting_mission.from_text(self.random.choice(valid_missions)))
+
+        if self.options.goal_mission.value == self.options.goal_mission.option_random_mission:
+            valid_missions = list(
+                self.options.included_s1_missions.value |
+                self.options.included_s2_missions.value |
+                self.options.included_s2_dlc_missions.value |
+                self.options.included_s3_missions.value |
+                self.options.included_patient_zero_missions.value |
+                self.options.included_bonus_missions.value |
+                self.options.included_sniper_missions.value)
+
+            valid_missions.remove(self.options.starting_mission.current_key)
+            setattr(self.options, "goal_mission", self.options.goal_mission.from_text(self.random.choice(valid_missions)))
+
         if self.options.game_version.value < 3 and len(self.options.included_s3_missions.value) != 0:
             raise OptionError("Cannot enable HITMAN 3 Missions when HITMAN "+str(self.options.game_version.value)+" is selected as game")
 
@@ -212,9 +242,6 @@ class HitmanWorld(World):
                 case self.options.goal_rating.option_sniper_assassin:
                                 self.enabled_entitlements[self.player].append(self.options.goal_mission.current_key + "_sna")
                                 self.goal_location = mission_info_table[self.options.goal_mission.current_key].name + " Completed - Sniper Assassin"
-
-        # make sure the start Level is added as location
-        self.enabled_entitlements[self.player].append(self.options.starting_mission.current_key)
 
         self.enabled_entitlements[self.player].extend(self.options.included_s1_missions.value)
         self.enabled_entitlements[self.player].extend(self.options.included_s2_missions.value)
