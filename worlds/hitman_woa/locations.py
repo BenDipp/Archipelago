@@ -8714,7 +8714,8 @@ for exception in itemsanity_exceptions:
         if exception.location in condition.require_all:
             condition.require_none.append(exception.added_restriction)
 
-disguise_location_table["Disguise - The Farewell - 47's Signature Suit with Gloves"].inclusion_conditions[0].require_none.extend(["SKIP_LOCATIONS_WITH_WAIT_TIMES", "SKIP_LOCATIONS_WITH_EXTRA_STEPS", "SKIP_LOCATIONS_THAT_REQUIRE_OTHER_ITEM", "mendoza_no_pacification"])
+disguise_location_table["Disguise - The Farewell - 47's Signature Suit with Gloves"].inclusion_conditions[0].require_none.extend(["SKIP_LOCATIONS_WITH_WAIT_TIMES", "SKIP_LOCATIONS_WITH_EXTRA_STEPS", "SKIP_LOCATIONS_THAT_REQUIRE_OTHER_ITEM", "farewell_no_pacification"])
+disguise_location_table["Disguise - The Farewell - 47's Signature Suit with Gloves"].inclusion_conditions[1].require_none.extend(["SKIP_LOCATIONS_WITH_WAIT_TIMES", "SKIP_LOCATIONS_WITH_EXTRA_STEPS", "SKIP_LOCATIONS_THAT_REQUIRE_OTHER_ITEM", "farewell_no_pacification"])
 
 #chongqing+vanilla targets+no agility makes reactor core impossible => require startinglocation which skips reactor
 for name in level_completion_location_table:
