@@ -1031,7 +1031,7 @@ item_table: dict[str,ItemTableEntry] = {
     "Mission - Hokkaido Snow Festival":ItemTableEntry(1003, False, ItemClassification.progression, [["hokkaido_snow_festival"],["hokkaido_snow_festival"]], ["Mission - Any"]),
     "Mission - Patient Zero":ItemTableEntry(1004, False, ItemClassification.progression, [["patient_zero"],["patient_zero"],["patient_zero"]], ["Mission - Any"]),
     "Mission - Dartmoor Garden Show":ItemTableEntry(1005, False, ItemClassification.progression, [["dartmoor_garden_show"]], ["Mission - Any"]),
-    "Mission - The Last Yardbird":ItemTableEntry(1006, False, ItemClassification.progression, [["last_yardbrid"],["last_yardbrid"]], ["Mission - Any"]),
+    "Mission - The Last Yardbird":ItemTableEntry(1006, False, ItemClassification.progression, [["last_yardbird"],["last_yardbird"]], ["Mission - Any"]),
     "Mission - The Pen and the Sword":ItemTableEntry(1007, False, ItemClassification.progression, [["pen_and_sword"],["pen_and_sword"]], ["Mission - Any"]),
     "Mission - Crime and Punishment":ItemTableEntry(1008, False, ItemClassification.progression, [["crime_and_punishment"],["crime_and_punishment"]], ["Mission - Any"]),
     #"Starting Location - Washed Up":ItemTableEntry(1009, False, ItemClassification.filler, [["H3_BASE","unknown"]], ["Starting Location - Any"]),
