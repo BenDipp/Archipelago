@@ -8351,7 +8351,7 @@ const setupUnlockables = (controller: Controller)=> {
 			}
         }else{
             const start = apItemMap[apid].apItemName.split(" - ")[0]
-            if(start !== "Mission" && start !== "Package" && start !== "Heavy Sniper"){
+            if(start !== "Mission" && start !== "Package" && customUnlockables[apItemMap[apid].unlockableId] !== undefined){
                 errArchipelago("Unlockable "+unlockableId+" is not in allunlockables.json")
             }
         }
