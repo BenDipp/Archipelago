@@ -87,7 +87,6 @@ class HitmanContext(SuperContext):
                 try:
                     self.check_versions()
                     self.set_slot_data()
-                    self.set_goal()
                     self.process_checked_locations(args["checked_locations"])
                     self.sse_thread = threading.Thread(name="SSE-Thread",target=self.periodically_get_checks, daemon=True)
                     self.sse_thread.start()
@@ -135,20 +134,13 @@ class HitmanContext(SuperContext):
     def set_slot_data(self):
         logger.info("Sending Slot Data to Peacock...")
         try:
-            cares_about_goal_rating = self.slot_data["goal_mode_name"] == "mission_completion" or\
-                    self.slot_data["goal_mode_name"] == "contract_collection_mission_completion"
-
             enabled_missions = self.slot_data["included_s1_missions"]+\
             self.slot_data["included_s2_missions"]+\
             self.slot_data["included_s2_dlc_missions"]+\
             self.slot_data["included_s3_missions"]+\
             self.slot_data["included_patient_zero_missions"]+\
             self.slot_data["included_bonus_missions"]+\
-            self.slot_data["included_sniper_missions"]+\
-            [self.slot_data["starting_mission_name"]]
-
-            if(cares_about_goal_rating):
-                enabled_missions.append(self.slot_data["goal_mission_name"])
+            self.slot_data["included_sniper_missions"]
 
             mission_data = {}
             targets = self.slot_data.get("targets","vanilla")
@@ -204,6 +196,21 @@ class HitmanContext(SuperContext):
             all_checks["eliminationChecks"].sort()
             all_checks["disguiseChecks"].sort()
 
+            goal_data = {"goalMode":self.slot_data.get("goal_mode_name")}
+            match self.slot_data.get("goal_mode_name"):
+                case "mission_completion":
+                    goal_data["goalMission"] = self.slot_data.get("goal_mission_name")
+                    goal_data["goalRating"] = self.slot_data.get("goal_rating_name")
+                case "contract_collection":
+                    goal_data["goalAmount"] = self.slot_data.get("goal_required_contract_pieces")
+                case "contract_collection_mission_completion":
+                    goal_data["goalMission"] = self.slot_data.get("goal_mission_name")
+                    goal_data["goalRating"] = self.slot_data.get("goal_rating_name")
+                    goal_data["goalAmount"] = self.slot_data.get("goal_required_contract_pieces")
+                case "number_of_completions":
+                    goal_data["goalRating"] = self.slot_data.get("goal_rating_name")
+                    goal_data["goalAmount"] = self.slot_data.get("goal_amount")
+
             r = requests.post(
                 self.peacock_url+"/setData",
                 json={
@@ -213,48 +220,14 @@ class HitmanContext(SuperContext):
                     "checks":all_checks,
                     "missions":mission_data,
                     "genVersion":self.slot_data.get("gen_version","pre-0.8.0"),
-                    "clientVersion":AutoWorldRegister.world_types[self.game].world_version.as_simple_string()
-                    #TODO: consolidate goal into this
+                    "clientVersion":AutoWorldRegister.world_types[self.game].world_version.as_simple_string(),
+                    "goalData": goal_data
                 })
             r.raise_for_status()
             logger.info("Slot Data sent.")
         except Exception as e:
             self.print_error("No response when sending slot data to Peacock, disconnecting")
             print("Error sending slot data:", e)
-            raise RuntimeError()
-        
-    def set_goal(self):
-        try:
-            #Hotfix for compatibility with 0.8.0 and 0.8.1 generated worlds. TODO: Can be removed next major version
-            if self.slot_data.get("gen_version","pre-0.8.0") == "0.8.1" or self.slot_data.get("gen_version","pre-0.8.0") == "0.8.0":
-                self.slot_data["goal_mode_name"] = self.slot_data.get("goal_mode","N/A")
-                self.slot_data["goal_rating_name"] = self.slot_data.get("goal_rating", "N/A")
-
-            match self.slot_data.get("goal_mode_name"):
-                case "mission_completion":
-                    goal_data = self.slot_data["goal_mission_name"]
-                    more_goal_data = self.slot_data.get("goal_rating_name")
-                    even_more_goal_data = "none"
-                case "contract_collection":
-                    goal_data = self.slot_data["goal_required_contract_pieces"]
-                    more_goal_data = "none"
-                    even_more_goal_data = "none"
-                case "contract_collection_mission_completion":
-                    goal_data = self.slot_data["goal_required_contract_pieces"]
-                    more_goal_data = self.slot_data["goal_mission_name"]
-                    even_more_goal_data = self.slot_data.get("goal_rating_name")
-                case "number_of_completions":
-                    goal_data = self.slot_data["goal_amount"]
-                    more_goal_data = self.slot_data.get("goal_rating_name")
-                    even_more_goal_data = "none"
-
-            logger.info("Sending Goal information...")
-            r = requests.get(self.peacock_url+"/setGoal/"+self.slot_data.get("goal_mode_name")+"/"+str(goal_data)+"/"+str(more_goal_data)+"/"+str(even_more_goal_data))
-            r.raise_for_status()
-            logger.info("Goal information sent.")
-        except Exception as e:
-            self.print_error("No response when sending Goal Data to Peacock, disconnecting!")
-            print("Error sending goal info:", e)
             raise RuntimeError()
 
     def process_recieved_items(self, items:list[NetworkItem]):

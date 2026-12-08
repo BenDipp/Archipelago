@@ -35,7 +35,13 @@ interface slotData {
         eliminationChecks:number[],
         disguiseChecks:number[]
     },
-    missions: Record<string,{enabled:boolean, complications?:number[], targets?:number[]}>
+    missions: Record<string,{enabled:boolean, complications?:number[], targets?:number[]}>,
+    goalData: {
+        goalMode:string,
+        goalMission?:string,
+        goalRating?:string,
+        goalAmount?:string
+    }
 }
 
 const contractMap: Record<string,{entitlement:string, contractId:string, contractCreationId:string, locationParent:string, completionApIds:Record<string,number>, vanillaTargets:string[], customImage?:string, contractData?:MissionManifest}>= {
@@ -9401,6 +9407,45 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         if(req.body.checks.eliminationChecks.length !== 0){
 			addEliminationChallanges(controller, req.body)
 		}
+        }
+
+        switch(req.body.goalData.goalMode){
+            case "contract_collection":
+                contractGoalAmount = req.body.goalData.goalAmount
+                goalLevelString = ""
+
+                editMenuGoalUi(
+                    "Contract Collection "+collectedContractPieces+"/"+contractGoalAmount,
+                    "$res images/challenges/wet/rat_killthepast.jpg"
+                )
+                break;
+            case "contract_collection_mission_completion":
+                contractGoalAmount = req.body.goalData.goalAmount
+	    	    goalLevelString = req.body.goalData.goalMission+" ("+req.body.goalData.goalRating.replaceAll("_"," ")+")"
+
+                editMenuGoalUi(
+                    "Contract Collection "+collectedContractPieces+"/"+contractGoalAmount+" - "+goalLevelString,
+                    "$res "+controller.resolveContract(getContractFromName(req.body.goalData.goalMission), "h3")!.Metadata.TileImage
+                )
+                break;
+            case "mission_completion":
+                editMenuGoalUi(
+                    "Goal Level: "+req.body.goalData.goalMission+" ("+req.body.goalData.goalRating.replaceAll("_"," ")+")",
+                    "$res "+controller.resolveContract(getContractFromName(req.body.goalData.goalMission), "h3")!.Metadata.TileImage
+                )
+                break;
+            case "number_of_completions":
+                contractGoalAmount = req.body.goalData.goalAmount
+	    	    goalLevelString = "Goal Rating: "+req.body.goalData.goalRating
+
+                editMenuGoalUi(
+                    "Contract Collection "+collectedContractPieces+"/"+contractGoalAmount+" - "+goalLevelString,
+                    "$res images/challenges/wet/rat_killthepast.jpg"
+                )
+                break;
+            default:
+                errArchipelago("Archipelago Client tried to set unknown goal Mode: "+req.body.goalData.goalMode)
+        }
 		res.status(200).send()
     })
     webFeaturesRouter.get("/archipelago/checks", (req,res) =>{
@@ -9408,50 +9453,6 @@ module.exports = function archipelagoCampaign(controller: Controller) {
 
         while(listOfUnsentChecks.length !== 0){
             listOfUnsentChecks.pop()
-        }
-    })
-    webFeaturesRouter.get("/archipelago/setGoal/:goalMode/:goalDetails{/:moreGoalDetails}{/:evenMoreGoalDetails}",(req,res)=>{
-        switch(req.params.goalMode){
-            case "contract_collection":
-                contractGoalAmount = req.params.goalDetails
-                goalLevelString = ""
-
-                editMenuGoalUi(
-                    "Contract Collection "+collectedContractPieces+"/"+contractGoalAmount,
-                    "$res images/challenges/wet/rat_killthepast.jpg"
-                )
-                res.status(200).send()
-                break;
-            case "contract_collection_mission_completion":
-                contractGoalAmount = req.params.goalDetails
-	    	    goalLevelString = req.params.moreGoalDetails+" ("+req.params.evenMoreGoalDetails!.replaceAll("_"," ")+")"
-
-                editMenuGoalUi(
-                    "Contract Collection "+collectedContractPieces+"/"+contractGoalAmount+" - "+goalLevelString,
-                    "$res "+controller.resolveContract(getContractFromName(req.params.moreGoalDetails!), "h3")!.Metadata.TileImage
-                )
-	    	    res.status(200).send()
-                break;
-            case "mission_completion":
-                editMenuGoalUi(
-                    "Goal Level: "+req.params.goalDetails+" ("+req.params.moreGoalDetails!.replaceAll("_"," ")+")",
-                    "$res "+controller.resolveContract(getContractFromName(req.params.goalDetails), "h3")!.Metadata.TileImage
-                )
-                res.status(200).send()
-                break;
-            case "number_of_completions":
-                contractGoalAmount = req.params.goalDetails
-	    	    goalLevelString = "Goal Rating: "+req.params.moreGoalDetails
-
-                editMenuGoalUi(
-                    "Contract Collection "+collectedContractPieces+"/"+contractGoalAmount+" - "+goalLevelString,
-                    "$res images/challenges/wet/rat_killthepast.jpg"
-                )
-                res.status(200).send()
-                break;
-            default:
-                errArchipelago("Archipelago Client tried to set unknown goal Mode: "+req.params.goalMode)
-                res.status(200).send("Invalid goal mode")
         }
     })
     webFeaturesRouter.get("/archipelago/SSE",(req,res)=>{
