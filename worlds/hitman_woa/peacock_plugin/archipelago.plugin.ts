@@ -8269,7 +8269,7 @@ const customImages: Record<string, {path:string, base64:string}> = {
 
 let challangeIdToApIdMap:Record<string,number> = {}
 let challangesNeedToBeUnset:boolean = false
-
+let lastUserSeen:{userId:string, gameVersion:GameVersion} | undefined = undefined
 let SSEres: any = undefined
 const logTag = "Archipelago Plugin"
 const logArchipelago = (msg: string) => {
@@ -8310,7 +8310,7 @@ const checkLocation = (id:number) =>{
     }
     sendToSSE({id:"checkedLocation",location:(id + baseId)})
 }
-const listOfUncheckedChallanges:string[]=[]
+let listOfUncheckedChallanges:string[]=[]
 function handleCheckedLocations(controller:Controller, locations:number[]):boolean{
 	for(const id in locations){
 		const locationApId = locations[id] //- baseId
@@ -9305,6 +9305,45 @@ function sendToSSE(message:any){
     SSEres.write(`data:${stringedMessage}\n\n`);
 }
 
+async function setAlreadyCompletedChallengesforUser(userId:string, gameVersion:GameVersion){
+    logArchipelago("Marking challenges as completed")
+    const userData = getUserData(userId, gameVersion)
+    if (listOfUncheckedChallanges.length !== 0) {
+        for (const id in listOfUncheckedChallanges) {
+            userData.Extensions.ChallengeProgression[listOfUncheckedChallanges[id]] = {
+                CurrentState: "Start",
+                State: {},
+                Completed: true,
+                Ticked: true,
+            }
+        }
+    }
+    writeUserData(userId, gameVersion)
+    await asyncGuard.forceFlush()
+    loadUserData(userId, gameVersion)
+
+    listOfUncheckedChallanges = []
+}
+
+async function unsetChallengesForUser(userId:string, gameVersion:GameVersion){
+    const userData = getUserData(userId, gameVersion)
+    logArchipelago("Unsetting challenge completion")
+    for (const challangeId in challangeIdToApIdMap) {
+        if (userData.Extensions.ChallengeProgression[challangeId] !== undefined) {
+            userData.Extensions.ChallengeProgression[challangeId] = {
+                CurrentState: "Start",
+                State: {},
+                Completed: false,
+                Ticked: false,
+            }
+        }
+    }
+    writeUserData(userId, gameVersion)
+    await asyncGuard.forceFlush()
+    loadUserData(userId, gameVersion)
+
+    challangesNeedToBeUnset = false
+}
 module.exports = function archipelagoCampaign(controller: Controller) {
     logArchipelago("Loading Archipelago Plugin (v0.9.0 Beta 1 (Trap Support))")
 
@@ -9345,6 +9384,10 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         }else{
             res.status(500).contentType("text").send("Error while receiving locations, see console for details")
         }
+
+        if(lastUserSeen !== undefined){
+            setAlreadyCompletedChallengesforUser(lastUserSeen.userId, lastUserSeen.gameVersion)
+        }
     })
 	webFeaturesRouter.post("/archipelago/sendItems", (req,res)=>{
         const itemIds: number[] = JSON.parse(String(req.query.items))
@@ -9360,7 +9403,7 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         // @ts-ignore
         logArchipelago("Connected to AP with data: "+req.rawBody)
         // logArchipelago(req.body)
-
+        listOfUncheckedChallanges = []
         collectedContractPieces = 0
         controller.configManager.configs.allunlockables.splice(0, controller.configManager.configs.allunlockables.length)
 		controller.configManager.configs.H2allunlockables.splice(0, controller.configManager.configs.H2allunlockables.length)
@@ -9372,7 +9415,6 @@ module.exports = function archipelagoCampaign(controller: Controller) {
             controller.challengeService.removeChallenge(challangeId,"h1")
 		}
 		challangeIdToApIdMap = {}
-		challangesNeedToBeUnset = true;
 
         for(const id in everythingUnlockables){
             apItemMap[everythingUnlockables[id].apId].h3unlockable = JSON.parse(JSON.stringify(everythingUnlockables[id].unlockableTemplate))
@@ -9407,6 +9449,10 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         if(req.body.checks.eliminationChecks.length !== 0){
 			addEliminationChallanges(controller, req.body)
 		}
+        if(lastUserSeen !== undefined){
+            unsetChallengesForUser(lastUserSeen.userId, lastUserSeen.gameVersion)
+        }else{
+            challangesNeedToBeUnset = true
         }
 
         switch(req.body.goalData.goalMode){
@@ -9536,42 +9582,17 @@ module.exports = function archipelagoCampaign(controller: Controller) {
 		}
 	)
 	controller.hooks.onUserLogin.tap("markChallangesAsChecked",
-		(gameVersion: GameVersion,
+		async (gameVersion: GameVersion,
 		userId: string) =>  {
 			logArchipelago("User logged in with gameVerison: "+gameVersion)
-	        if(challangesNeedToBeUnset){
-	        	logArchipelago("Unsetting challanges")
-	        	const userData = getUserData(userId, gameVersion)
-	        	for(const challangeId in challangeIdToApIdMap){
-	        		if(userData.Extensions.ChallengeProgression[challangeId] !== undefined){
-	        			userData.Extensions.ChallengeProgression[challangeId] = {
-	        				CurrentState: "Start",
-	        				State: {},
-	        				Completed: false,
-	        				Ticked: false,
-	        			}
-	        		}
-	        	}
-	        	writeUserData(userId,gameVersion)
-                asyncGuard.forceFlush().then(()=>{loadUserData(userId,gameVersion)})
-	        	challangesNeedToBeUnset = false;
-	        }
-	        if(listOfUncheckedChallanges.length !== 0){
-	        	const userData = getUserData(userId,gameVersion)
-	        	for(const id in listOfUncheckedChallanges){
-	        		userData.Extensions.ChallengeProgression[listOfUncheckedChallanges[id]] = {
-                    	CurrentState: "Start",
-                    	State: {},
-                    	Completed: true,
-                    	Ticked: true,
-                	}
-	        	}
-	        	while(listOfUncheckedChallanges.length !== 0){
-	        		listOfUncheckedChallanges.pop()
-	        	}
-                writeUserData(userId,gameVersion)
-                asyncGuard.forceFlush().then(()=>{loadUserData(userId,gameVersion)})
-	        }
+            lastUserSeen = {userId:userId, gameVersion:gameVersion}
+            if(challangesNeedToBeUnset){
+                unsetChallengesForUser(userId, gameVersion)
+            }
+
+            if(listOfUncheckedChallanges.length != 0){
+                setAlreadyCompletedChallengesforUser(userId, gameVersion)
+            }
 		}
 	)
     controller.hooks.getContractManifest.tap("getArchipelagoContract",(contractId, gameVersion) => {
