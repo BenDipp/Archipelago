@@ -8271,6 +8271,7 @@ let challangeIdToApIdMap:Record<string,number> = {}
 let challangesNeedToBeUnset:boolean = false
 let lastUserSeen:{userId:string, gameVersion:GameVersion} | undefined = undefined
 let SSEres: any = undefined
+let outstandingSSEmsgs = []
 const logTag = "Archipelago Plugin"
 const logArchipelago = (msg: string) => {
     log(LogLevel.INFO, msg, logTag)
@@ -8935,7 +8936,7 @@ const handleRecivedItems = (controller: Controller, itemIds: number[]) => {
                 editMenuGoalUi("Contract Collection "+collectedContractPieces+"/"+contractGoalAmount+" - "+goalLevelString, undefined)
 
 				if(collectedContractPieces >= parseInt(contractGoalAmount)){
-					checkLocation(10000) //got all pieces
+					checkLocation(20000) //got all pieces
 				}
 				continue;
             }
@@ -9299,6 +9300,7 @@ function sendToSSE(message:any){
     const stringedMessage = (typeof message === "string" ? message : JSON.stringify(message))
     if(SSEres === undefined){
         errArchipelago("Failed to send to client, no connection found. Sent data: "+ stringedMessage)
+        outstandingSSEmsgs.push(message)
         return
     }
     logArchipelago("Sending as SSE: "+stringedMessage)
@@ -9403,6 +9405,7 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         // @ts-ignore
         logArchipelago("Connected to AP with data: "+req.rawBody)
         // logArchipelago(req.body)
+        outstandingSSEmsgs = []
         listOfUncheckedChallanges = []
         collectedContractPieces = 0
         controller.configManager.configs.allunlockables.splice(0, controller.configManager.configs.allunlockables.length)
@@ -9509,6 +9512,11 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         SSEres = res
 
         sendToSSE({id:"text", text:"Connected to SSE"})
+
+        for(const id in outstandingSSEmsgs){
+            sendToSSE(outstandingSSEmsgs[id])
+        }
+        outstandingSSEmsgs = []
     })
     webFeaturesRouter.get("/archipelago/abortSSE",(req,res)=>{
         if(SSEres !== undefined){
