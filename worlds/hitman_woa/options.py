@@ -82,7 +82,7 @@ class GoalDifficulty(Choice):
 class GoalLevel(MissionChoice):
     """When goal is set to mission_completion or contract_collection_mission_completion, which mission is the goal. If the selected mission is not included in the "included_x_missions" options, generation will fail. If "random" is selected, a random mission from "included_x_missions" will be chosen."""
     display_name = "Goal Mission"
-    default = super().option_untouchable
+    default = MissionChoice.option_untouchable
 
 class GoalAmount(Range):
    """When the goal is set to number_of_completions, how many missions must be beaten with the selected rating to award the goal."""
@@ -118,7 +118,7 @@ class GameVersion(Choice):
 class StartingLevel(MissionChoice):
     """Which mission is unlocked from the start. If the selected mission is not included in the "included_x_missions" options, generation will fail. If "random" is selected, a random mission from "included_x_missions" will be chosen."""
     display_name = "Starting Mission"
-    default = super().option_final_test
+    default = MissionChoice.option_final_test
 
 class IncludedH1Levels(OptionSet):
     """
