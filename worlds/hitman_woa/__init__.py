@@ -119,35 +119,36 @@ class HitmanWorld(World):
     ut_can_gen_without_yaml = True
 
     def generate_early(self):
-        if self.options.starting_mission.value == self.options.starting_mission.option_random_mission:
-            valid_missions = list(
-                self.options.included_s1_missions.value |
-                self.options.included_s2_missions.value |
-                self.options.included_s2_dlc_missions.value |
-                self.options.included_s3_missions.value |
-                self.options.included_patient_zero_missions.value |
-                self.options.included_bonus_missions.value |
-                self.options.included_sniper_missions.value)
+        enabled_missions = list(
+            self.options.included_s1_missions.value |
+            self.options.included_s2_missions.value |
+            self.options.included_s2_dlc_missions.value |
+            self.options.included_s3_missions.value |
+            self.options.included_patient_zero_missions.value |
+            self.options.included_bonus_missions.value |
+            self.options.included_sniper_missions.value)
 
+        if self.options.starting_mission.current_key not in enabled_missions\
+          and self.options.starting_mission.value != self.options.starting_mission.option_random_mission:
+            raise OptionError("Cannot set "+self.options.starting_mission.current_key+" as starting Mission when it is not enabled.")
+
+        if (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
+          or self.options.goal_mode.value == self.options.goal_mode.option_mission_completion) \
+          and self.options.goal_mission.value != self.options.goal_mission.option_random_mission\
+          and self.options.starting_mission.current_key not in enabled_missions:
+            raise OptionError("Cannot set "+self.options.goal_mission.current_key+" as goal Mission when it is not enabled.")
+
+        if self.options.starting_mission.value == self.options.starting_mission.option_random_mission:
             if (self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion
             or self.options.goal_mode.value == self.options.goal_mode.option_mission_completion) \
             and self.options.goal_mission.value != self.options.goal_mission.option_random_mission:
-                valid_missions.remove(self.options.goal_mission.current_key)
+                enabled_missions.remove(self.options.goal_mission.current_key)
 
-            setattr(self.options, "starting_mission", self.options.starting_mission.from_text(self.random.choice(valid_missions)))
+            setattr(self.options, "starting_mission", self.options.starting_mission.from_text(self.random.choice(enabled_missions)))
 
         if self.options.goal_mission.value == self.options.goal_mission.option_random_mission:
-            valid_missions = list(
-                self.options.included_s1_missions.value |
-                self.options.included_s2_missions.value |
-                self.options.included_s2_dlc_missions.value |
-                self.options.included_s3_missions.value |
-                self.options.included_patient_zero_missions.value |
-                self.options.included_bonus_missions.value |
-                self.options.included_sniper_missions.value)
-
-            valid_missions.remove(self.options.starting_mission.current_key)
-            setattr(self.options, "goal_mission", self.options.goal_mission.from_text(self.random.choice(valid_missions)))
+            enabled_missions.remove(self.options.starting_mission.current_key)
+            setattr(self.options, "goal_mission", self.options.goal_mission.from_text(self.random.choice(enabled_missions)))
 
         if self.options.game_version.value < 3 and len(self.options.included_s3_missions.value) != 0:
             raise OptionError("Cannot enable HITMAN 3 Missions when HITMAN "+str(self.options.game_version.value)+" is selected as game")
@@ -263,7 +264,7 @@ class HitmanWorld(World):
 
         if self.options.goal_mode.value == self.options.goal_mode.option_number_of_completions and\
            self.options.goal_rating == self.options.goal_rating.option_sniper_assassin and\
-           "carpathian_mountains" in self.enabled_entitlements[self.player] and\
+           "untouchable" in self.enabled_entitlements[self.player] and\
            self.options.goal_amount.value > len(set(self.enabled_entitlements[self.player]))-1:
             raise OptionError("Not enough Missions enabled for chosen Goal Amount. (Note: Untouchable cannot contain a Sniper Assassin check)")
 
