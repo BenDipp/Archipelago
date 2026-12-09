@@ -322,6 +322,7 @@ class HitmanContext(SuperContext):
 
     def print_error(self, text:str):
         self.ui.print_json([{"text":text,"type":"color","color":"red"}])
+        logger.debug("HitmanClient Error: "+text)
 
 async def main(args):
     ctx = HitmanContext(args.connect, args.password)
