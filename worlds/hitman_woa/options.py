@@ -427,6 +427,8 @@ class IncludeHeavySnipers(Toggle):
 
 class IncludeSniperSuits(Toggle):
     """Include Knight and Stones Playermodels from the Sniper Assassin Multiplayer as Suits.
+    WARNING: These suits are a bit bugged and the game does not consider you as 47 while wearing them.
+    Some areas where 47 would be allowed are considered trespassing (such as 47's suite in Bangkok and Hokkaido) and some interactions requiring 47 do not trigger (such as attending the auction on Paris or the party in Mendoza).
     Only available on game version HITMAN 3"""
     display_name = "Include Sniper Assassin Suits"
 
