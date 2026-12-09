@@ -127,6 +127,7 @@ class HitmanWorld(World):
             self.options.included_patient_zero_missions.value |
             self.options.included_bonus_missions.value |
             self.options.included_sniper_missions.value)
+        enabled_missions.sort()
 
         if self.options.starting_mission.current_key not in enabled_missions\
           and self.options.starting_mission.value != self.options.starting_mission.option_random_mission:
