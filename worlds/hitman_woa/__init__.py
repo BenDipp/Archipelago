@@ -526,6 +526,12 @@ class HitmanWorld(World):
                         available_complications["No Balistic Kills"] = 0
                         available_complications["Accident Kills Only"] = 0
 
+                    if mission == "situs inversus" and not self.options.random_targets.value:
+                        #since Soders still triggers "CrowdNPC_Died", we cannot allow "no non-target kills"
+                        #while killing only his heart would still work, forcing it is not very user friendy.
+                        available_complications["No Civilian Casualties"] = 0
+                        available_complications["No Non-Target Civilian Kills or Pacifications"] = 0
+
                     for _ in range(0, num_of_complications):
                         if 0 == sum(1 for x, w in available_complications.items() if w != 0 and x not in already_used_complications):
                             break
