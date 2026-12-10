@@ -453,6 +453,9 @@ class HitmanWorld(World):
                     valid_targets = mission_info_table[mission].valid_targets.copy()
                     if self.options.game_difficulty.value != self.options.game_difficulty.option_master:
                         valid_targets += mission_info_table[mission].valid_targets_non_master
+                    for target in self.options.disallowed_random_targets.value:
+                        if location_table["Elimination - "+target].id in valid_targets:
+                            valid_targets.remove(location_table["Elimination - "+target].id)
                     if len(valid_targets) == 0 and self.options.enable_target_checks.value:
                         for i in mission_info_table[mission].vanilla_targets:
                             self.enabled_entitlements[self.player].append("TARGET_"+str(i))

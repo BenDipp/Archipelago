@@ -3,7 +3,8 @@ from dataclasses import dataclass
 
 from Options import Choice, ItemSet, OptionCounter, OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle, Visibility, DefaultOnToggle
 from .items import trap_table
-from .locations import game_changers_table
+from .locations import game_changers_table, target_kill_location_table
+
 
 class MissionChoice(Choice):
     option_final_test = 0
@@ -283,6 +284,14 @@ class GameDifficulty(Choice):
 class RandomTargets(Toggle):
     """Should random Targets be assigned to each Mission. For each mission, a random number of targets between min_number_of_targets and max_number_of_targets is chosen. If off, the vanilla targets will be chosen (Note: Untouchable, The Vector and the Sniper Assassin missions will always remain vanilla.)"""
     display_name = "Random Targets"
+
+class RandomTargetBlacklist(OptionSet):
+    """List of Targets that are not allowed to be chosen as Random Targets.
+    If every target for a specific mission is disallowed, that mission will retain it's vanilla targets.
+    The format for entries is \"[Mission Name] - [Target Name]\" (ex.: \"The Showstopper - Viktor Novikov\").
+    A full list of available targets can be found here: https://github.com/BenDipp/Archipelago/blob/hitman_woa/worlds/hitman_woa/locations.py#L1717"""
+    display_name = "Disallowed Random Targets"
+    valid_keys = list(x.split(" - ",1)[1] for x in target_kill_location_table.keys())
 
 class MaxRandomTargets(Range):
     """The maximum number of Targets to be assigned to a Mission if Random Targets is active"""
@@ -592,6 +601,7 @@ class HitmanOptions(PerGameCommonOptions):
     random_targets: RandomTargets
     min_number_of_targets: MinRandomTargets
     max_number_of_targets: MaxRandomTargets
+    disallowed_random_targets: RandomTargetBlacklist
 
     include_sniper_suits:IncludeSniperSuits
 
@@ -634,6 +644,7 @@ option_groups = [
             RandomTargets,
             MinRandomTargets,
             MaxRandomTargets,
+            RandomTargetBlacklist,
             RandomComplications,
             MinComplications,
             MaxComplications,
