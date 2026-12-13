@@ -8710,6 +8710,21 @@ for exception in itemsanity_exceptions:
 disguise_location_table["Disguise - The Farewell - 47's Signature Suit with Gloves"].inclusion_conditions[0].require_none.extend(["SKIP_LOCATIONS_WITH_WAIT_TIMES", "SKIP_LOCATIONS_WITH_EXTRA_STEPS", "SKIP_LOCATIONS_THAT_REQUIRE_OTHER_ITEM", "farewell_no_pacification"])
 disguise_location_table["Disguise - The Farewell - 47's Signature Suit with Gloves"].inclusion_conditions[1].require_none.extend(["SKIP_LOCATIONS_WITH_WAIT_TIMES", "SKIP_LOCATIONS_WITH_EXTRA_STEPS", "SKIP_LOCATIONS_THAT_REQUIRE_OTHER_ITEM", "farewell_no_pacification"])
 
+#In Showstopper Master, all Emetic Rat Poisons are removed and added back as being carried by NPCs
+emetic_showstopper = next(condition for condition in item_pickup_location_table["Itempickup - Emetic Rat Poison"].inclusion_conditions if ("showstopper" in condition.require_all))
+new_emetic_showstopper = deepcopy(emetic_showstopper)
+emetic_showstopper.require_none = ["master"]
+new_emetic_showstopper.require_all.append("master")
+new_emetic_showstopper.require_none = ["showstopper_no_pacification"]
+item_pickup_location_table["Itempickup - Emetic Rat Poison"].inclusion_conditions.append(new_emetic_showstopper)
+
+emetic_showstopper = split_item_pickup_location_table["Itempickup - The Showstopper - Emetic Rat Poison"].inclusion_conditions[0]
+new_emetic_showstopper = deepcopy(emetic_showstopper)
+emetic_showstopper.require_none = ["master"]
+new_emetic_showstopper.require_all.append("master")
+new_emetic_showstopper.require_none = ["showstopper_no_pacification"]
+split_item_pickup_location_table["Itempickup - The Showstopper - Emetic Rat Poison"].inclusion_conditions.append(new_emetic_showstopper)
+
 #chongqing+vanilla targets+no agility makes reactor core impossible => require startinglocation which skips reactor
 for name in level_completion_location_table:
     if "End of an Era" in name:
