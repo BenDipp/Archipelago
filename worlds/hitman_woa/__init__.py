@@ -1,5 +1,5 @@
 from typing import Dict, List, Optional
-from BaseClasses import Item, ItemClassification, Region, Tutorial, LocationProgressType
+from BaseClasses import Item, ItemClassification, Region, Tutorial, LocationProgressType, CollectionState
 from Options import OptionError, Option
 from rule_builder.rules import *
 from worlds.AutoWorld import WebWorld, World
@@ -190,8 +190,12 @@ class HitmanWorld(World):
             raise OptionError("Goal Mission cannot be the same as Starting Level")
 
         if any(x.startswith("Mission - ") for x in self.options.excluded_items.value) or\
-           any(x.startswith("Mission - ") for x in self.options.excluded_items.value) :
+           any(x.startswith("Mission - ") for x in self.options.excluded_starting_items.value):
             raise OptionError("Cannot exclude Mission-Items. If you want to exclude a Mission, use the \"included_x_missions\" options.")
+
+        if any(x.startswith("Destination - ") for x in self.options.excluded_items.value) or\
+           any(x.startswith("Destination - ") for x in self.options.excluded_starting_items.value):
+            raise OptionError("Cannot exclude Destination-Items. If you want to exclude a Destination, use the \"included_x_missions\" options.")
 
         if self.options.include_sniper_assassin_weapons.value and self.options.game_version.value != 3:
             raise OptionError("Sniper Assassin Weapons can only be enabled when game version is HITMAN 3")
@@ -719,9 +723,18 @@ class HitmanWorld(World):
         valid_useful = []
         priority_filler = []
         valid_duplicats = []
-        starting_locaiton = "Mission - "+mission_info_table[self.options.starting_mission.current_key].name
+        starting_locations = []
         required_itemgroups = list(group for location in location_table for group in location_table[location].get_required_item_groups(self.enabled_entitlements[self.player]))
         required_items = list(item for location in location_table for item in location_table[location].get_required_items(self.enabled_entitlements[self.player]))
+
+        match self.options.required_mission_items.value:
+            case self.options.required_mission_items.option_only_mission:
+                starting_locations = ["Mission - "+mission_info_table[self.options.starting_mission.current_key].name]
+            case self.options.required_mission_items.option_only_destination:
+                starting_locations = ["Destination - "+mission_info_table[self.options.starting_mission.current_key].destination]
+            case self.options.required_mission_items.option_both_mission_and_destination:
+                starting_locations = ["Mission - " + mission_info_table[self.options.starting_mission.current_key].name,
+                                      "Destination - " + mission_info_table[self.options.starting_mission.current_key].destination]
 
         for item in item_table:
             if item_table[item].is_allowed(self.enabled_entitlements[self.player]):
@@ -734,8 +747,13 @@ class HitmanWorld(World):
                     continue
                 if item in self.options.excluded_items.value:
                     continue
-                if item in required_items and item != starting_locaiton:
-                    item_pool.append(self.create_item_with_classification(item, ItemClassification.progression))
+                if item in required_items and item not in starting_locations:
+                    if item.startswith("Destination - ") and self.options.required_mission_items.value == self.options.required_mission_items.option_only_mission:
+                        self.multiworld.push_precollected(self.create_item(item))
+                    elif item.startswith("Mission - ") and self.options.required_mission_items.value == self.options.required_mission_items.option_only_destination:
+                        self.multiworld.push_precollected(self.create_item(item))
+                    else:
+                        item_pool.append(self.create_item_with_classification(item, ItemClassification.progression))
                 if item_table[item].classification == ItemClassification.filler and item not in self.options.prioritized_filler.value and item not in required_items:
                     valid_filler.append(item)
                 if item_table[item].classification == ItemClassification.useful and item not in self.options.prioritized_filler.value and item not in required_items:
@@ -770,8 +788,14 @@ class HitmanWorld(World):
                 item_pool.append(self.create_item_with_classification("Contract Piece", ItemClassification.progression_deprioritized_skip_balancing))
 
         if self.options.goal_mode.value == self.options.goal_mode.option_contract_collection_mission_completion:
-            item_pool.remove(self.create_item("Mission - " + mission_info_table[self.options.goal_mission.current_key].name))
-            self.multiworld.get_location("All Contract Pieces Collected", self.player).place_locked_item(self.create_item("Mission - " + mission_info_table[self.options.goal_mission.current_key].name))
+            if self.options.required_mission_items.value == self.options.required_mission_items.option_only_destination:
+                mission_item = "Destination - "+mission_info_table[self.options.goal_mission.current_key].destination
+            else:
+                mission_item = "Mission - "+mission_info_table[self.options.goal_mission.current_key].name
+
+            if self.create_item(mission_item) in item_pool:
+                item_pool.remove(self.create_item(mission_item))
+            self.multiworld.get_location("All Contract Pieces Collected", self.player).place_locked_item(self.create_item(mission_item))
 
         if self.options.goal_mode.value == self.options.goal_mode.option_number_of_completions:
             goal_entitlement = None 
@@ -846,7 +870,14 @@ class HitmanWorld(World):
             else:
                 item_pool.append(self.create_item(chosen_item))
 
-        self.multiworld.push_precollected(self.create_item(starting_locaiton))
+        for starting_location in starting_locations:
+            self.multiworld.push_precollected(self.create_item(starting_location))
+
+        if self.options.required_mission_items.value == self.options.required_mission_items.option_both_mission_and_destination:
+            test_state = CollectionState(self.multiworld)
+            if sum(1 for location in self.multiworld.get_locations(self.player) if test_state.can_reach(location)) < 3:
+                raise OptionError("Sphere 1 contains not enough locations for \"Both Mission and Destination\" mode. Please add more locations.")
+
         self.multiworld.itempool.extend(item_pool)
 
     def fill_hook(self,
@@ -854,8 +885,15 @@ class HitmanWorld(World):
                   usefulitempool: List["Item"],
                   filleritempool: List["Item"],
                   fill_locations: List["Location"]) -> None:
+        #https://discord.com/channels/731205301247803413/1214608557077700720/1453544826254659615
         if self.options.goal_mode.value == self.options.goal_mode.option_mission_completion:
-            progitempool.sort(key = lambda item: item.player == self.player and item.name == "Mission - "+mission_info_table[self.options.goal_mission.current_key].name)
+            #(try to) move Goal mission into later spheres, to avoid finding it early and instantly goaling
+            progitempool.sort(key = lambda item: item.player == self.player and
+             (item.name == "Mission - "+mission_info_table[self.options.goal_mission.current_key].name or
+              item.name == "Destination - "+mission_info_table[self.options.goal_mission.current_key].destination))
+        else:
+            #(try to) move Contract Pieces into later spheres, to avoid them filling up Sphere 1 and failing gen
+            progitempool.sort(key = lambda item: item.player == self.player and item.name == "Contract Piece")
 
     def set_rules(self) -> None:
         match self.options.goal_mode.value:

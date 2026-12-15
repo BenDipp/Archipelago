@@ -44,43 +44,43 @@ interface slotData {
     }
 }
 
-const contractMap: Record<string,{entitlement:string, contractId:string, contractCreationId:string, locationParent:string, completionApIds:Record<string,number>, vanillaTargets:string[], customImage?:string, contractData?:MissionManifest}>= {
-    "The Final Test": {entitlement:"final_test", contractId:"ada5f2b1-8529-48bb-a596-717f75f5eacb", contractCreationId:"535615f2-f8b2-492a-a9c7-150f954dd078", locationParent:"LOCATION_PARENT_ICA_FACILITY", completionApIds:{"completed": 1000,"sa": 1001,"so": 1002,"saso": 1003,"sna": 1004}, vanillaTargets:["579f2544-1970-4865-afa3-ad4566e5f98d"]},
-    "The Showstopper": {entitlement:"showstopper", contractId:"00000000-0000-0000-0000-000000000200", contractCreationId:"e9f86bbc-ce66-4aa3-8759-2e0580178156", locationParent:"LOCATION_PARENT_PARIS", completionApIds:{"completed": 1005,"sa": 1006,"so": 1007,"saso": 1008,"sna": 1009}, vanillaTargets:["052434e7-f451-462f-a9d7-13657cb047c0","edad702b-5b37-4dc1-a47c-36a1588f1d3f"]},
-    "World of Tomorrow": {entitlement:"world_of_tomorrow", contractId:"00000000-0000-0000-0000-000000000600", contractCreationId:"3984dfed-edd5-4697-a1a2-1c3a77f580f5", locationParent:"LOCATION_PARENT_COASTALTOWN", completionApIds:{"completed": 1010,"sa": 1011,"so": 1012,"saso": 1013,"sna": 1014}, vanillaTargets:["94ab740b-b30f-4086-9aea-5c9c0de28456","0dfaea51-3c36-4722-9eff-f1e7ef139878"]},
-    "A Gilded Cage": {entitlement:"gilded_cage", contractId:"00000000-0000-0000-0000-000000000400", contractCreationId:"dff84b03-6c7d-4f80-a04c-98a6ffc73d71", locationParent:"LOCATION_PARENT_MARRAKECH", completionApIds:{"completed": 1015,"sa": 1016,"so": 1017,"saso": 1018,"sna": 1019}, vanillaTargets:["ca31c88f-d15e-407b-8407-231f1b068402","b38b0b62-8071-4761-b2a5-2f635cd8da1b"]},
-    "Club 27": {entitlement:"club_27", contractId:"db341d9f-58a4-411d-be57-0bc4ed85646b", contractCreationId:"3919d59e-fbf8-4c40-90e5-b800c9e74694", locationParent:"LOCATION_PARENT_BANGKOK", completionApIds:{"completed": 1020,"sa": 1021,"so": 1022,"saso": 1023,"sna": 1024}, vanillaTargets:["ee3f55b8-12f8-4245-8ef2-3022b4f6f120","f65fff84-6cad-4a11-9a0a-b89430c03397"]},
-    "Freedom Fighters": {entitlement:"freedom_fighters", contractId:"42bac555-bbb9-429d-a8ce-f1ffdf94211c", contractCreationId:"0ac9d7ef-8923-4ce9-b7b8-f99cc3f47c59", locationParent:"LOCATION_PARENT_COLORADO", completionApIds:{"completed": 1025,"sa": 1026,"so": 1027,"saso": 1028,"sna": 1029}, vanillaTargets:["5b54d9fb-fa85-4302-a8d5-c5c5e97344c4","963c2774-cb9a-4b0c-ab69-210b2405383b","1a8a827f-932e-49c0-a1b3-e3201795ae19","d94f3e83-36e3-453c-8d4b-28c93229826a"]},
-    "Situs Inversus": {entitlement:"situs_inversus", contractId:"0e81a82e-b409-41e9-9e3b-5f82e57f7a12", contractCreationId:"3b7072e6-febc-46f6-901d-717987f2d22e", locationParent:"LOCATION_PARENT_HOKKAIDO", completionApIds:{"completed": 1030,"sa": 1031,"so": 1032,"saso": 1033,"sna": 1034}, vanillaTargets:["9bebb40a-3746-4ba2-8bfc-a1fcabaec72c","5651198f-9ef7-4f3c-908b-a570f1cd64e2"]},
-    "Nightcall": {entitlement:"nightcall", contractId:"c65019e5-43a8-4a33-8a2a-84c750a5eeb3", contractCreationId:"3f95f6fd-a0f7-4d07-9df4-9736167a6c5e", locationParent:"LOCATION_PARENT_NEWZEALAND", completionApIds:{"completed": 1035,"sa": 1036,"so": 1037,"saso": 1038,"sna": 1039}, vanillaTargets:["9e85c891-9eb7-4f3c-8115-896bf54d979b"]},
-    "The Finish Line": {entitlement:"finish_line", contractId:"c1d015b4-be08-4e44-808e-ada0f387656f", contractCreationId:"66ea2e0f-17a7-4172-91d5-d96e2548ca1d", locationParent:"LOCATION_PARENT_MIAMI", completionApIds:{"completed": 1040,"sa": 1041,"so": 1042,"saso": 1043,"sna": 1044}, vanillaTargets:["c0ab162c-1502-40d5-801f-c5471289d6b7","ee454990-0c4b-49e5-9572-a67887325283"]},
-    "Three-Headed Serpent": {entitlement:"three_headed_serpent", contractId:"422519be-ed2e-44df-9dac-18f739d44fd9", contractCreationId:"df1b1e23-9d50-43a4-86c8-6d917a4f1899", locationParent:"LOCATION_PARENT_COLOMBIA", completionApIds:{"completed": 1045,"sa": 1046,"so": 1047,"saso": 1048,"sna": 1049}, vanillaTargets:["db21a429-add2-46fa-8176-540f846d89e0","00df867e-f27f-4904-8bc7-9504443ccb5a","b87b242e-4ef4-42d8-94ed-17cbfc9009bf"]},
-    "Chasing a Ghost": {entitlement:"chasing_ghost", contractId:"0fad48d7-3d0f-4c66-8605-6cbe9c3a46d7", contractCreationId:"e00ea75e-2596-4a78-b0fd-12e583db5bde", locationParent:"LOCATION_PARENT_MUMBAI", completionApIds:{"completed": 1050,"sa": 1051,"so": 1052,"saso": 1053,"sna": 1054}, vanillaTargets:["076f23cc-09d8-423f-b890-74020f53b1d6","78f98c70-b7be-4578-9b6a-1c96a3e1ff1a","c7c9e213-16f9-4215-bf07-dd8f801ce3e0"]},
-    "Another Life": {entitlement:"another_life", contractId:"82f55837-e26c-41bf-bc6e-fa97b7981fbc", contractCreationId:"26977adc-17b5-489d-a9b7-f276d5cfd9e6", locationParent:"LOCATION_PARENT_NORTHAMERICA", completionApIds:{"completed": 1055,"sa": 1056,"so": 1057,"saso": 1058,"sna": 1059}, vanillaTargets:["672a7a52-a08a-45cd-a061-ced6a7b8d8c4","b8f0bf6c-4826-4de2-a785-2d139967e09c"]},
-    "The Ark Society": {entitlement:"ark_society", contractId:"0d225edf-40cd-4f20-a30f-b62a373801d3", contractCreationId:"fa162cbe-c9be-4e28-b28a-83f235c0ab86", locationParent:"LOCATION_PARENT_NORTHSEA", completionApIds:{"completed": 1060,"sa": 1061,"so": 1062,"saso": 1063,"sna": 1064}, vanillaTargets:["67f39ab8-c25f-48c3-84be-0ec495a553ec","7eb39f2d-1030-44d2-be82-6df608085ec0"]},
-    "Golden Handshake": {entitlement:"golden_handshake", contractId:"7a03a97d-238c-48bd-bda0-e5f279569cce", contractCreationId:"aa8f57ec-792f-4ab4-8de9-0b65637bd177", locationParent:"LOCATION_PARENT_GREEDY", completionApIds:{"completed": 1065,"sa": 1066,"so": 1067,"saso": 1068,"sna": 1069}, vanillaTargets:["ad93e268-3d6e-4aba-bec0-607cb5451ac7"]},
-    "The Last Resort": {entitlement:"last_resort", contractId:"095261b5-e15b-4ca1-9bb7-001fb85c5aaa", contractCreationId:"b565439d-784b-47db-a946-bf2b91b8a16f", locationParent:"LOCATION_PARENT_OPULENT", completionApIds:{"completed": 1070,"sa": 1071,"so": 1072,"saso": 1073,"sna": 1074}, vanillaTargets:["5bc06fb1-bfb3-48ef-94ae-6f18c16c1eee","0afcc59e-6d6e-433f-8404-7699df872c9d","7504b78e-e766-42fe-930c-c5640f5f507b"]},
-    "On Top of the World": {entitlement:"top_of_world", contractId:"7d85f2b0-80ca-49be-a2b7-d56f67faf252", contractCreationId:"cc91b5a2-aa39-4dbd-b117-c972b5fc266b", locationParent:"LOCATION_PARENT_GOLDEN", completionApIds:{"completed": 1075,"sa": 1076,"so": 1077,"saso": 1078,"sna": 1079}, vanillaTargets:["bd0689d6-07b4-4757-b8ee-cac19f1c9e16","9571d196-8d67-4d94-8dad-6e2d970d7a91"]},
-    "Death in the Family": {entitlement:"death_in_family", contractId:"755984a8-fb0b-4673-8637-95cfe7d34e0f", contractCreationId:"a4affaf9-ce38-42d1-8e1c-b199d7bdf4d5", locationParent:"LOCATION_PARENT_ANCESTRAL", completionApIds:{"completed": 1080,"sa": 1081,"so": 1082,"saso": 1083,"sna": 1084}, vanillaTargets:["080efb03-a66a-401e-b6df-4eac496e9e2d"]},
-    "Apex Predator": {entitlement:"apex_predator", contractId:"ebcd14b2-0786-4ceb-a2a4-e771f60d0125", contractCreationId:"daf81d6c-70ed-4060-bbbf-8722027fa868", locationParent:"LOCATION_PARENT_EDGY", completionApIds:{"completed": 1085,"sa": 1086,"so": 1087,"saso": 1088,"sna": 1089}, customImage:"images/contracts/fox/fox_eliminate_lesser_obj.jpg", vanillaTargets:["8b29da09-461f-44d7-9042-d4fde829b9f2","922deccd-7fb4-45d9-ae3d-2cf11915c403","b8e7e65b-587e-471b-894d-282cda6614d4","633398ac-c4b4-4441-852d-ae6460172025","28cb7e91-bf9c-46ee-a371-1bd1448f1994","abd1c0e7-e406-43bd-9185-419029c5bf3d","eb024a5e-9580-49dc-a519-bb92c886f3b1","252428ca-3f8e-4477-b2b9-58f18cff3e44","2ab07903-e958-4af6-b01c-b62058745ce1","1305c2e4-6394-4cfa-b873-22adbd0c9702"]},
-    "End of an Era": {entitlement:"end_of_era", contractId:"3d0cbb8c-2a80-442a-896b-fea00e98768c", contractCreationId:"451bdccf-fa3a-4aba-8b81-9c7f19c7490a", locationParent:"LOCATION_PARENT_WET", completionApIds:{"completed": 1090,"sa": 1091,"so": 1092,"saso": 1093,"sna": 1094}, vanillaTargets:["a7fd7a4f-2bee-4787-bc60-90f9dd64233b","967abcf9-2672-4e81-8fef-211aaa366747"]},
-    "The Farewell": {entitlement:"farewell", contractId:"d42f850f-ca55-4fc9-9766-8c6a2b5c3129", contractCreationId:"ac8147eb-9a56-4768-bf7c-db0523637093", locationParent:"LOCATION_PARENT_ELEGANT", completionApIds:{"completed": 1095,"sa": 1096,"so": 1097,"saso": 1098,"sna": 1099}, vanillaTargets:["57907f04-329e-4faf-b753-7e95d5c2e085","651ceb9a-117f-4f8d-89dd-9b6bd2a38b5a"]},
-    "Untouchable": {entitlement:"untouchable", contractId:"a3e19d55-64a6-4282-bb3c-d18c3f3e6e29", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_TRAPPED", completionApIds:{"completed": 1100,"sa": 1101,"so": 1102,"saso": 1103,"sna": 1104}, vanillaTargets:["17c40b70-506a-494e-89ef-31360cdead47"]},
-    "Shadows in the Water": {entitlement:"shadows_in_water", contractId:"b2aac100-dfc7-4f85-b9cd-528114436f6c", contractCreationId:"0862d67a-e7a5-4092-a47d-6d3d57c83e37", locationParent:"LOCATION_PARENT_ROCKY", completionApIds:{"completed": 1105,"sa": 1106,"so": 1107,"saso": 1108,"sna": 1109}, vanillaTargets:["4f80ca40-a8f3-4a5e-9add-4c74d3bb5bcc","666521d2-1efe-4d0a-b7f7-2afeb08262b6"]},
-    "The Source": {entitlement:"source", contractId:"024b6964-a3bb-4457-b085-08f9a7dc7fb7", contractCreationId:"66696aa5-e02b-48b5-a628-6be26a4d28bd", locationParent:"LOCATION_PARENT_BANGKOK", completionApIds:{"completed": 1110,"sa": 1111,"so": 1112,"saso": 1113,"sna": 1114}, vanillaTargets:["010e451b-99de-4a73-a6df-520158636654","893ecd0c-9a13-42a6-b3f5-72c6059d4b16"]},
-    "The Author": {entitlement:"author", contractId:"7e3f758a-2435-42de-93bd-d8f0b72c63a4", contractCreationId:"bc3eb4cb-3b7a-4a37-be41-fbc84669571a", locationParent:"LOCATION_PARENT_COASTALTOWN", completionApIds:{"completed": 1115,"sa": 1116,"so": 1117,"saso": 1118,"sna": 1119}, vanillaTargets:["07c64264-9fa9-4c4a-a933-802011bee9e6","ab48a89d-e8a7-4df4-ae72-f0fccaa65e7f"]},
-    "The Vector": {entitlement:"vector", contractId:"ada6205e-6ee8-4189-9cdb-4947cccd84f4", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_COLORADO", completionApIds:{"completed": 1120,"sa": 1121,"so": 1122,"saso": 1123,"sna": 1124}, vanillaTargets:["a109591e-1225-4043-9a12-c4535dc28764"]},
-    "Patient Zero": {entitlement:"patient_zero", contractId:"a2befcec-7799-4987-9215-6a152cb6a320", contractCreationId:"6d3db235-ea1c-4e14-b677-e5f28b7f0fcc", locationParent:"LOCATION_PARENT_HOKKAIDO", completionApIds:{"completed": 1125,"sa": 1126,"so": 1127,"saso": 1128,"sna": 1129}, vanillaTargets:["3798fcf3-4e33-40db-a8a2-c160a3ec55bf","01822ba2-7b3b-4bbd-a9f3-cf8006ba945a"]},
-    "Freeform Training": {entitlement:"freeform_training", contractId:"b573932d-7a34-44f1-bcf4-ea8f79f75710", contractCreationId:"96a3c12a-2868-4a8d-a635-51cfe53697c9", locationParent:"LOCATION_PARENT_ICA_FACILITY", completionApIds:{"completed": 1130,"sa": 1131,"so": 1132,"saso": 1133,"sna": 1134}, vanillaTargets:["3d25ee6c-61fa-4ba5-8f19-fedd905fd8fb"]},
-    "Holiday Hoarders": {entitlement:"holiday_hoarders", contractId:"4e45e91a-94ca-4d89-89fc-1b250e608e73", contractCreationId:"ff129b85-92fc-4664-8058-39a8deebbac6", locationParent:"LOCATION_PARENT_PARIS", completionApIds:{"completed": 1135,"sa": 1136,"so": 1137,"saso": 1138,"sna": 1139}, vanillaTargets:["21017f2e-3090-4b41-91b9-1ec4ddd358f9","a713a8a2-e203-4032-9c4a-1f8eab4c3efa"]},
-    "The Icon": {entitlement:"icon", contractId:"00000000-0000-0000-0001-000000000006", contractCreationId:"150f6fec-41ef-48b6-9f06-d455052c841c", locationParent:"LOCATION_PARENT_COASTALTOWN", completionApIds:{"completed": 1140,"sa": 1141,"so": 1142,"saso": 1143,"sna": 1144}, vanillaTargets:["9c81b545-a234-46c5-9296-54f9f2a0bb6d"]},
-    "Landslide": {entitlement:"landslide", contractId:"00000000-0000-0000-0001-000000000005", contractCreationId:"43a1bfcb-dede-453e-95f2-c2862329ebee", locationParent:"LOCATION_PARENT_COASTALTOWN", completionApIds:{"completed": 1145,"sa": 1146,"so": 1147,"saso": 1148,"sna": 1149}, vanillaTargets:["853b4070-99b1-45da-938b-6fa7947eb7cd"]},
-    "A House Built on Sand": {entitlement:"house_built_on_sand", contractId:"ced93d8f-9535-425a-beb9-ef219e781e81", contractCreationId:"007070d6-6888-4a8b-9f34-2b47d67170f7", locationParent:"LOCATION_PARENT_MARRAKECH", completionApIds:{"completed": 1150,"sa": 1151,"so": 1152,"saso": 1153,"sna": 1154}, vanillaTargets:["23415c1d-6ee8-41a8-9975-523f3eede581","4d0953f0-7f19-4130-abae-610a8f5dddca"]},
-    "Hokkaido Snow Festival": {entitlement:"hokkaido_snow_festival", contractId:"c414a084-a7b9-43ce-b6ca-590620acd87e", contractCreationId:"8d5e9e5d-4608-442a-a992-1bd424659dd4", locationParent:"LOCATION_PARENT_HOKKAIDO", completionApIds:{"completed": 1155,"sa": 1156,"so": 1157,"saso": 1158,"sna": 1159}, vanillaTargets:["5087ab4a-586c-4967-967c-487cc2d17c92"]},
-    "Dartmoor Garden Show": {entitlement:"dartmoor_garden_show", contractId:"5680108a-19dc-4448-9344-3d0290217162", contractCreationId:"943eede4-5a1b-433f-adb4-a960f19507fe", locationParent:"LOCATION_PARENT_ANCESTRAL", completionApIds:{"completed": 1160,"sa": 1161,"so": 1162,"saso": 1163,"sna": 1164}, vanillaTargets:["20bed705-9f0f-4a3e-ad07-2a7ef3938868","defc9d36-a84d-46b9-be2c-f3a435287e96","0dd81be5-208f-48d9-81fa-8439b9dfa095","7b02fa28-081e-420a-91ae-45726306573c"]},
-    "The Last Yardbird": {entitlement:"last_yardbird", contractId:"ff9f46cf-00bd-4c12-b887-eac491c3a96d", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_AUSTRIA", completionApIds:{"completed": 1165,"sa": 1166,"so": 1167,"saso": 1168,"sna": 1169}, customImage:"images/challenges/hawk/hawk_faster_than_rocco.jpg", vanillaTargets:["2d241583-bce0-4822-822b-b2f7f155207c","2e51798e-bbf2-4872-adc6-d40d847962e4","4b4044da-5495-49b6-b624-97606e57ff3a","7b108fd9-e385-4766-b428-8bef36e34cae","b00f75a8-5ba8-4178-84ba-5458310eb780","29cdbd3d-7879-4fea-b8fb-246f9800504e","2c7cf854-9027-479e-a7a9-ad5b3142229f","c3bfa937-56cd-468e-8b4e-dbbed662e0ca","8b5dfea4-7278-4f1b-8e57-1cbcef0dc29b","f2512414-e04f-46b3-96ec-bedb6e6aeb88","dd0071eb-0a49-4759-86ae-92581fd9dce6","47de9521-bd32-4306-a070-0418cd20cfcb","d99e8574-63a0-43ca-8943-ac7dfdd5b815","a245e588-c084-4464-89c8-acb0ae73e337","c90f9a15-b42e-4b00-86de-fc8808159c99","d81e6d6c-d10b-4ee3-b313-b4e296464e87","b5a423f5-7f02-4ddc-8dc6-fdb64c1ebfcf","a95228f3-14ac-4305-8993-24a7f73ec4b6"]},
-    "The Pen and the Sword": {entitlement:"pen_and_sword", contractId:"00e57709-e049-44c9-a2c3-7655e19884fb", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_SALTY", completionApIds:{"completed": 1170,"sa": 1171,"so": 1172,"saso": 1173,"sna": 1174}, customImage:"images/contracts/seagull/tile_background.jpg", vanillaTargets:["55334e2d-45c6-41b3-920e-aeb5c5111b37","22283ca4-89cf-4235-be1d-4f76cd1bd321","0a4e517a-e1e1-41d7-af91-751bc663df35","b528b5e9-35ff-4642-93b7-421866eecf92","03024491-d477-4d74-a31f-4c50cd3b82f6","5eca3cc3-5c5c-4d94-9add-d01439381a7c","0861b91d-daa9-4ffa-8c5f-efeb5a95a321","856ec4d9-c19b-4f95-9a8e-2a139b891017","af4d2c4b-89bb-48a5-a299-8123a05c567d","56ef218a-fd31-4bc4-8430-107230e17c8e","9bb32759-bdfa-467c-a972-a54a73ea0e11","391f9fce-4ad5-4c02-93dd-a147679bd75f","49c90dbd-0400-43e8-871b-03bfb7e425c5","c99657d8-3975-409c-9326-abc55fdb1abd","bdc392d1-a48d-4326-ac87-b1e9838eb5cd","af0577a8-016e-4c55-b314-ad3771d59e6c","d26ae5c0-7491-4d75-8fb3-d54ca7c6a4bf","b3489b30-d15d-407b-9de3-1036ddd103b9"]},
-    "Crime and Punishment": {entitlement:"crime_and_punishment", contractId:"25b20d86-bb5a-4ebd-b6bb-81ed2779c180", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_CAGED", completionApIds:{"completed": 1175,"sa": 1176,"so": 1177,"saso": 1178,"sna": 1179}, customImage:"images/challenges/caged/falcon_start_fire.jpg", vanillaTargets:["ff2d44f1-133b-466a-bb63-cdc5ed21d440","d1fcedd5-b0bc-4d91-bf7f-97ff6392d2c9","5eca3cc3-5c5c-4d94-9add-d01439381a7c","bf7d1e19-89e4-425c-9391-e0b21b9a8719","d86ff8bb-283d-479b-a9a5-ce9b9b05f504","1ab92327-545e-4fa3-8a3d-a01857e6481e","798635a3-95eb-42c3-a851-08aa8eee6e4c","7c2c2c44-1351-49f8-a31f-7e2ea268ea52","4f7e3731-9f55-4f8d-9537-9e99b651f0c3","fdd864ec-edbf-48b9-b4ec-e53a73f7f211","3c418097-2077-48dd-bad3-19ea2b17516b","1a639843-940f-4777-8b8f-9d357d8751b9","ee98f38a-a955-451b-9ef5-7d908acb2055","e1694891-b8c0-484b-bf27-495bcaf54622","52210fdd-4e64-4bd9-a50e-3ca3e6d4feaa","5ad4f481-43b1-4cdd-852b-e23e44456d65","d840b6ea-2b73-460d-bd91-5138d5e0fffa"]}
+const contractMap: Record<string,{destination:string, entitlement:string, contractId:string, contractCreationId:string, locationParent:string, completionApIds:Record<string,number>, vanillaTargets:string[], customImage?:string, contractData?:MissionManifest}>= {
+    "The Final Test": {destination:"ICA Facility",entitlement:"final_test", contractId:"ada5f2b1-8529-48bb-a596-717f75f5eacb", contractCreationId:"535615f2-f8b2-492a-a9c7-150f954dd078", locationParent:"LOCATION_PARENT_ICA_FACILITY", completionApIds:{"completed": 1000,"sa": 1001,"so": 1002,"saso": 1003,"sna": 1004}, vanillaTargets:["579f2544-1970-4865-afa3-ad4566e5f98d"]},
+    "The Showstopper": {destination:"Paris",entitlement:"showstopper", contractId:"00000000-0000-0000-0000-000000000200", contractCreationId:"e9f86bbc-ce66-4aa3-8759-2e0580178156", locationParent:"LOCATION_PARENT_PARIS", completionApIds:{"completed": 1005,"sa": 1006,"so": 1007,"saso": 1008,"sna": 1009}, vanillaTargets:["052434e7-f451-462f-a9d7-13657cb047c0","edad702b-5b37-4dc1-a47c-36a1588f1d3f"]},
+    "World of Tomorrow": {destination:"Sapienza",entitlement:"world_of_tomorrow", contractId:"00000000-0000-0000-0000-000000000600", contractCreationId:"3984dfed-edd5-4697-a1a2-1c3a77f580f5", locationParent:"LOCATION_PARENT_COASTALTOWN", completionApIds:{"completed": 1010,"sa": 1011,"so": 1012,"saso": 1013,"sna": 1014}, vanillaTargets:["94ab740b-b30f-4086-9aea-5c9c0de28456","0dfaea51-3c36-4722-9eff-f1e7ef139878"]},
+    "A Gilded Cage": {destination:"Marrakesh",entitlement:"gilded_cage", contractId:"00000000-0000-0000-0000-000000000400", contractCreationId:"dff84b03-6c7d-4f80-a04c-98a6ffc73d71", locationParent:"LOCATION_PARENT_MARRAKECH", completionApIds:{"completed": 1015,"sa": 1016,"so": 1017,"saso": 1018,"sna": 1019}, vanillaTargets:["ca31c88f-d15e-407b-8407-231f1b068402","b38b0b62-8071-4761-b2a5-2f635cd8da1b"]},
+    "Club 27": {destination:"Bangkok",entitlement:"club_27", contractId:"db341d9f-58a4-411d-be57-0bc4ed85646b", contractCreationId:"3919d59e-fbf8-4c40-90e5-b800c9e74694", locationParent:"LOCATION_PARENT_BANGKOK", completionApIds:{"completed": 1020,"sa": 1021,"so": 1022,"saso": 1023,"sna": 1024}, vanillaTargets:["ee3f55b8-12f8-4245-8ef2-3022b4f6f120","f65fff84-6cad-4a11-9a0a-b89430c03397"]},
+    "Freedom Fighters": {destination:"Colorado",entitlement:"freedom_fighters", contractId:"42bac555-bbb9-429d-a8ce-f1ffdf94211c", contractCreationId:"0ac9d7ef-8923-4ce9-b7b8-f99cc3f47c59", locationParent:"LOCATION_PARENT_COLORADO", completionApIds:{"completed": 1025,"sa": 1026,"so": 1027,"saso": 1028,"sna": 1029}, vanillaTargets:["5b54d9fb-fa85-4302-a8d5-c5c5e97344c4","963c2774-cb9a-4b0c-ab69-210b2405383b","1a8a827f-932e-49c0-a1b3-e3201795ae19","d94f3e83-36e3-453c-8d4b-28c93229826a"]},
+    "Situs Inversus": {destination:"Hokkaido",entitlement:"situs_inversus", contractId:"0e81a82e-b409-41e9-9e3b-5f82e57f7a12", contractCreationId:"3b7072e6-febc-46f6-901d-717987f2d22e", locationParent:"LOCATION_PARENT_HOKKAIDO", completionApIds:{"completed": 1030,"sa": 1031,"so": 1032,"saso": 1033,"sna": 1034}, vanillaTargets:["9bebb40a-3746-4ba2-8bfc-a1fcabaec72c","5651198f-9ef7-4f3c-908b-a570f1cd64e2"]},
+    "Nightcall": {destination:"Hawkes Bay",entitlement:"nightcall", contractId:"c65019e5-43a8-4a33-8a2a-84c750a5eeb3", contractCreationId:"3f95f6fd-a0f7-4d07-9df4-9736167a6c5e", locationParent:"LOCATION_PARENT_NEWZEALAND", completionApIds:{"completed": 1035,"sa": 1036,"so": 1037,"saso": 1038,"sna": 1039}, vanillaTargets:["9e85c891-9eb7-4f3c-8115-896bf54d979b"]},
+    "The Finish Line": {destination:"Miami",entitlement:"finish_line", contractId:"c1d015b4-be08-4e44-808e-ada0f387656f", contractCreationId:"66ea2e0f-17a7-4172-91d5-d96e2548ca1d", locationParent:"LOCATION_PARENT_MIAMI", completionApIds:{"completed": 1040,"sa": 1041,"so": 1042,"saso": 1043,"sna": 1044}, vanillaTargets:["c0ab162c-1502-40d5-801f-c5471289d6b7","ee454990-0c4b-49e5-9572-a67887325283"]},
+    "Three-Headed Serpent": {destination:"Santa Fortuna",entitlement:"three_headed_serpent", contractId:"422519be-ed2e-44df-9dac-18f739d44fd9", contractCreationId:"df1b1e23-9d50-43a4-86c8-6d917a4f1899", locationParent:"LOCATION_PARENT_COLOMBIA", completionApIds:{"completed": 1045,"sa": 1046,"so": 1047,"saso": 1048,"sna": 1049}, vanillaTargets:["db21a429-add2-46fa-8176-540f846d89e0","00df867e-f27f-4904-8bc7-9504443ccb5a","b87b242e-4ef4-42d8-94ed-17cbfc9009bf"]},
+    "Chasing a Ghost": {destination:"Mumbai",entitlement:"chasing_ghost", contractId:"0fad48d7-3d0f-4c66-8605-6cbe9c3a46d7", contractCreationId:"e00ea75e-2596-4a78-b0fd-12e583db5bde", locationParent:"LOCATION_PARENT_MUMBAI", completionApIds:{"completed": 1050,"sa": 1051,"so": 1052,"saso": 1053,"sna": 1054}, vanillaTargets:["076f23cc-09d8-423f-b890-74020f53b1d6","78f98c70-b7be-4578-9b6a-1c96a3e1ff1a","c7c9e213-16f9-4215-bf07-dd8f801ce3e0"]},
+    "Another Life": {destination:"Whittleton Creek",entitlement:"another_life", contractId:"82f55837-e26c-41bf-bc6e-fa97b7981fbc", contractCreationId:"26977adc-17b5-489d-a9b7-f276d5cfd9e6", locationParent:"LOCATION_PARENT_NORTHAMERICA", completionApIds:{"completed": 1055,"sa": 1056,"so": 1057,"saso": 1058,"sna": 1059}, vanillaTargets:["672a7a52-a08a-45cd-a061-ced6a7b8d8c4","b8f0bf6c-4826-4de2-a785-2d139967e09c"]},
+    "The Ark Society": {destination:"Isle of Sgail",entitlement:"ark_society", contractId:"0d225edf-40cd-4f20-a30f-b62a373801d3", contractCreationId:"fa162cbe-c9be-4e28-b28a-83f235c0ab86", locationParent:"LOCATION_PARENT_NORTHSEA", completionApIds:{"completed": 1060,"sa": 1061,"so": 1062,"saso": 1063,"sna": 1064}, vanillaTargets:["67f39ab8-c25f-48c3-84be-0ec495a553ec","7eb39f2d-1030-44d2-be82-6df608085ec0"]},
+    "Golden Handshake": {destination:"New York",entitlement:"golden_handshake", contractId:"7a03a97d-238c-48bd-bda0-e5f279569cce", contractCreationId:"aa8f57ec-792f-4ab4-8de9-0b65637bd177", locationParent:"LOCATION_PARENT_GREEDY", completionApIds:{"completed": 1065,"sa": 1066,"so": 1067,"saso": 1068,"sna": 1069}, vanillaTargets:["ad93e268-3d6e-4aba-bec0-607cb5451ac7"]},
+    "The Last Resort": {destination:"Haven Island",entitlement:"last_resort", contractId:"095261b5-e15b-4ca1-9bb7-001fb85c5aaa", contractCreationId:"b565439d-784b-47db-a946-bf2b91b8a16f", locationParent:"LOCATION_PARENT_OPULENT", completionApIds:{"completed": 1070,"sa": 1071,"so": 1072,"saso": 1073,"sna": 1074}, vanillaTargets:["5bc06fb1-bfb3-48ef-94ae-6f18c16c1eee","0afcc59e-6d6e-433f-8404-7699df872c9d","7504b78e-e766-42fe-930c-c5640f5f507b"]},
+    "On Top of the World": {destination:"Dubai",entitlement:"top_of_world", contractId:"7d85f2b0-80ca-49be-a2b7-d56f67faf252", contractCreationId:"cc91b5a2-aa39-4dbd-b117-c972b5fc266b", locationParent:"LOCATION_PARENT_GOLDEN", completionApIds:{"completed": 1075,"sa": 1076,"so": 1077,"saso": 1078,"sna": 1079}, vanillaTargets:["bd0689d6-07b4-4757-b8ee-cac19f1c9e16","9571d196-8d67-4d94-8dad-6e2d970d7a91"]},
+    "Death in the Family": {destination:"Dartmoor",entitlement:"death_in_family", contractId:"755984a8-fb0b-4673-8637-95cfe7d34e0f", contractCreationId:"a4affaf9-ce38-42d1-8e1c-b199d7bdf4d5", locationParent:"LOCATION_PARENT_ANCESTRAL", completionApIds:{"completed": 1080,"sa": 1081,"so": 1082,"saso": 1083,"sna": 1084}, vanillaTargets:["080efb03-a66a-401e-b6df-4eac496e9e2d"]},
+    "Apex Predator": {destination:"Berlin",entitlement:"apex_predator", contractId:"ebcd14b2-0786-4ceb-a2a4-e771f60d0125", contractCreationId:"daf81d6c-70ed-4060-bbbf-8722027fa868", locationParent:"LOCATION_PARENT_EDGY", completionApIds:{"completed": 1085,"sa": 1086,"so": 1087,"saso": 1088,"sna": 1089}, customImage:"images/contracts/fox/fox_eliminate_lesser_obj.jpg", vanillaTargets:["8b29da09-461f-44d7-9042-d4fde829b9f2","922deccd-7fb4-45d9-ae3d-2cf11915c403","b8e7e65b-587e-471b-894d-282cda6614d4","633398ac-c4b4-4441-852d-ae6460172025","28cb7e91-bf9c-46ee-a371-1bd1448f1994","abd1c0e7-e406-43bd-9185-419029c5bf3d","eb024a5e-9580-49dc-a519-bb92c886f3b1","252428ca-3f8e-4477-b2b9-58f18cff3e44","2ab07903-e958-4af6-b01c-b62058745ce1","1305c2e4-6394-4cfa-b873-22adbd0c9702"]},
+    "End of an Era": {destination:"Chongqing",entitlement:"end_of_era", contractId:"3d0cbb8c-2a80-442a-896b-fea00e98768c", contractCreationId:"451bdccf-fa3a-4aba-8b81-9c7f19c7490a", locationParent:"LOCATION_PARENT_WET", completionApIds:{"completed": 1090,"sa": 1091,"so": 1092,"saso": 1093,"sna": 1094}, vanillaTargets:["a7fd7a4f-2bee-4787-bc60-90f9dd64233b","967abcf9-2672-4e81-8fef-211aaa366747"]},
+    "The Farewell": {destination:"Mendoza",entitlement:"farewell", contractId:"d42f850f-ca55-4fc9-9766-8c6a2b5c3129", contractCreationId:"ac8147eb-9a56-4768-bf7c-db0523637093", locationParent:"LOCATION_PARENT_ELEGANT", completionApIds:{"completed": 1095,"sa": 1096,"so": 1097,"saso": 1098,"sna": 1099}, vanillaTargets:["57907f04-329e-4faf-b753-7e95d5c2e085","651ceb9a-117f-4f8d-89dd-9b6bd2a38b5a"]},
+    "Untouchable": {destination:"Carpathian Mountains",entitlement:"untouchable", contractId:"a3e19d55-64a6-4282-bb3c-d18c3f3e6e29", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_TRAPPED", completionApIds:{"completed": 1100,"sa": 1101,"so": 1102,"saso": 1103,"sna": 1104}, vanillaTargets:["17c40b70-506a-494e-89ef-31360cdead47"]},
+    "Shadows in the Water": {destination:"Ambrose Island",entitlement:"shadows_in_water", contractId:"b2aac100-dfc7-4f85-b9cd-528114436f6c", contractCreationId:"0862d67a-e7a5-4092-a47d-6d3d57c83e37", locationParent:"LOCATION_PARENT_ROCKY", completionApIds:{"completed": 1105,"sa": 1106,"so": 1107,"saso": 1108,"sna": 1109}, vanillaTargets:["4f80ca40-a8f3-4a5e-9add-4c74d3bb5bcc","666521d2-1efe-4d0a-b7f7-2afeb08262b6"]},
+    "The Source": {destination:"Bangkok",entitlement:"source", contractId:"024b6964-a3bb-4457-b085-08f9a7dc7fb7", contractCreationId:"66696aa5-e02b-48b5-a628-6be26a4d28bd", locationParent:"LOCATION_PARENT_BANGKOK", completionApIds:{"completed": 1110,"sa": 1111,"so": 1112,"saso": 1113,"sna": 1114}, vanillaTargets:["010e451b-99de-4a73-a6df-520158636654","893ecd0c-9a13-42a6-b3f5-72c6059d4b16"]},
+    "The Author": {destination:"Sapienza",entitlement:"author", contractId:"7e3f758a-2435-42de-93bd-d8f0b72c63a4", contractCreationId:"bc3eb4cb-3b7a-4a37-be41-fbc84669571a", locationParent:"LOCATION_PARENT_COASTALTOWN", completionApIds:{"completed": 1115,"sa": 1116,"so": 1117,"saso": 1118,"sna": 1119}, vanillaTargets:["07c64264-9fa9-4c4a-a933-802011bee9e6","ab48a89d-e8a7-4df4-ae72-f0fccaa65e7f"]},
+    "The Vector": {destination:"Colorado",entitlement:"vector", contractId:"ada6205e-6ee8-4189-9cdb-4947cccd84f4", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_COLORADO", completionApIds:{"completed": 1120,"sa": 1121,"so": 1122,"saso": 1123,"sna": 1124}, vanillaTargets:["a109591e-1225-4043-9a12-c4535dc28764"]},
+    "Patient Zero": {destination:"Hokkaido",entitlement:"patient_zero", contractId:"a2befcec-7799-4987-9215-6a152cb6a320", contractCreationId:"6d3db235-ea1c-4e14-b677-e5f28b7f0fcc", locationParent:"LOCATION_PARENT_HOKKAIDO", completionApIds:{"completed": 1125,"sa": 1126,"so": 1127,"saso": 1128,"sna": 1129}, vanillaTargets:["3798fcf3-4e33-40db-a8a2-c160a3ec55bf","01822ba2-7b3b-4bbd-a9f3-cf8006ba945a"]},
+    "Freeform Training": {destination:"ICA Facility",entitlement:"freeform_training", contractId:"b573932d-7a34-44f1-bcf4-ea8f79f75710", contractCreationId:"96a3c12a-2868-4a8d-a635-51cfe53697c9", locationParent:"LOCATION_PARENT_ICA_FACILITY", completionApIds:{"completed": 1130,"sa": 1131,"so": 1132,"saso": 1133,"sna": 1134}, vanillaTargets:["3d25ee6c-61fa-4ba5-8f19-fedd905fd8fb"]},
+    "Holiday Hoarders": {destination:"Paris",entitlement:"holiday_hoarders", contractId:"4e45e91a-94ca-4d89-89fc-1b250e608e73", contractCreationId:"ff129b85-92fc-4664-8058-39a8deebbac6", locationParent:"LOCATION_PARENT_PARIS", completionApIds:{"completed": 1135,"sa": 1136,"so": 1137,"saso": 1138,"sna": 1139}, vanillaTargets:["21017f2e-3090-4b41-91b9-1ec4ddd358f9","a713a8a2-e203-4032-9c4a-1f8eab4c3efa"]},
+    "The Icon": {destination:"Sapienza",entitlement:"icon", contractId:"00000000-0000-0000-0001-000000000006", contractCreationId:"150f6fec-41ef-48b6-9f06-d455052c841c", locationParent:"LOCATION_PARENT_COASTALTOWN", completionApIds:{"completed": 1140,"sa": 1141,"so": 1142,"saso": 1143,"sna": 1144}, vanillaTargets:["9c81b545-a234-46c5-9296-54f9f2a0bb6d"]},
+    "Landslide": {destination:"Sapienza",entitlement:"landslide", contractId:"00000000-0000-0000-0001-000000000005", contractCreationId:"43a1bfcb-dede-453e-95f2-c2862329ebee", locationParent:"LOCATION_PARENT_COASTALTOWN", completionApIds:{"completed": 1145,"sa": 1146,"so": 1147,"saso": 1148,"sna": 1149}, vanillaTargets:["853b4070-99b1-45da-938b-6fa7947eb7cd"]},
+    "A House Built on Sand": {destination:"Marrakesh",entitlement:"house_built_on_sand", contractId:"ced93d8f-9535-425a-beb9-ef219e781e81", contractCreationId:"007070d6-6888-4a8b-9f34-2b47d67170f7", locationParent:"LOCATION_PARENT_MARRAKECH", completionApIds:{"completed": 1150,"sa": 1151,"so": 1152,"saso": 1153,"sna": 1154}, vanillaTargets:["23415c1d-6ee8-41a8-9975-523f3eede581","4d0953f0-7f19-4130-abae-610a8f5dddca"]},
+    "Hokkaido Snow Festival": {destination:"Hokkaido",entitlement:"hokkaido_snow_festival", contractId:"c414a084-a7b9-43ce-b6ca-590620acd87e", contractCreationId:"8d5e9e5d-4608-442a-a992-1bd424659dd4", locationParent:"LOCATION_PARENT_HOKKAIDO", completionApIds:{"completed": 1155,"sa": 1156,"so": 1157,"saso": 1158,"sna": 1159}, vanillaTargets:["5087ab4a-586c-4967-967c-487cc2d17c92"]},
+    "Dartmoor Garden Show": {destination:"Dartmoor",entitlement:"dartmoor_garden_show", contractId:"5680108a-19dc-4448-9344-3d0290217162", contractCreationId:"943eede4-5a1b-433f-adb4-a960f19507fe", locationParent:"LOCATION_PARENT_ANCESTRAL", completionApIds:{"completed": 1160,"sa": 1161,"so": 1162,"saso": 1163,"sna": 1164}, vanillaTargets:["20bed705-9f0f-4a3e-ad07-2a7ef3938868","defc9d36-a84d-46b9-be2c-f3a435287e96","0dd81be5-208f-48d9-81fa-8439b9dfa095","7b02fa28-081e-420a-91ae-45726306573c"]},
+    "The Last Yardbird": {destination:"Austria",entitlement:"last_yardbird", contractId:"ff9f46cf-00bd-4c12-b887-eac491c3a96d", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_AUSTRIA", completionApIds:{"completed": 1165,"sa": 1166,"so": 1167,"saso": 1168,"sna": 1169}, customImage:"images/challenges/hawk/hawk_faster_than_rocco.jpg", vanillaTargets:["2d241583-bce0-4822-822b-b2f7f155207c","2e51798e-bbf2-4872-adc6-d40d847962e4","4b4044da-5495-49b6-b624-97606e57ff3a","7b108fd9-e385-4766-b428-8bef36e34cae","b00f75a8-5ba8-4178-84ba-5458310eb780","29cdbd3d-7879-4fea-b8fb-246f9800504e","2c7cf854-9027-479e-a7a9-ad5b3142229f","c3bfa937-56cd-468e-8b4e-dbbed662e0ca","8b5dfea4-7278-4f1b-8e57-1cbcef0dc29b","f2512414-e04f-46b3-96ec-bedb6e6aeb88","dd0071eb-0a49-4759-86ae-92581fd9dce6","47de9521-bd32-4306-a070-0418cd20cfcb","d99e8574-63a0-43ca-8943-ac7dfdd5b815","a245e588-c084-4464-89c8-acb0ae73e337","c90f9a15-b42e-4b00-86de-fc8808159c99","d81e6d6c-d10b-4ee3-b313-b4e296464e87","b5a423f5-7f02-4ddc-8dc6-fdb64c1ebfcf","a95228f3-14ac-4305-8993-24a7f73ec4b6"]},
+    "The Pen and the Sword": {destination:"Singapore",entitlement:"pen_and_sword", contractId:"00e57709-e049-44c9-a2c3-7655e19884fb", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_SALTY", completionApIds:{"completed": 1170,"sa": 1171,"so": 1172,"saso": 1173,"sna": 1174}, customImage:"images/contracts/seagull/tile_background.jpg", vanillaTargets:["55334e2d-45c6-41b3-920e-aeb5c5111b37","22283ca4-89cf-4235-be1d-4f76cd1bd321","0a4e517a-e1e1-41d7-af91-751bc663df35","b528b5e9-35ff-4642-93b7-421866eecf92","03024491-d477-4d74-a31f-4c50cd3b82f6","5eca3cc3-5c5c-4d94-9add-d01439381a7c","0861b91d-daa9-4ffa-8c5f-efeb5a95a321","856ec4d9-c19b-4f95-9a8e-2a139b891017","af4d2c4b-89bb-48a5-a299-8123a05c567d","56ef218a-fd31-4bc4-8430-107230e17c8e","9bb32759-bdfa-467c-a972-a54a73ea0e11","391f9fce-4ad5-4c02-93dd-a147679bd75f","49c90dbd-0400-43e8-871b-03bfb7e425c5","c99657d8-3975-409c-9326-abc55fdb1abd","bdc392d1-a48d-4326-ac87-b1e9838eb5cd","af0577a8-016e-4c55-b314-ad3771d59e6c","d26ae5c0-7491-4d75-8fb3-d54ca7c6a4bf","b3489b30-d15d-407b-9de3-1036ddd103b9"]},
+    "Crime and Punishment": {destination:"Russia",entitlement:"crime_and_punishment", contractId:"25b20d86-bb5a-4ebd-b6bb-81ed2779c180", contractCreationId:"undefined", locationParent:"LOCATION_PARENT_CAGED", completionApIds:{"completed": 1175,"sa": 1176,"so": 1177,"saso": 1178,"sna": 1179}, customImage:"images/challenges/caged/falcon_start_fire.jpg", vanillaTargets:["ff2d44f1-133b-466a-bb63-cdc5ed21d440","d1fcedd5-b0bc-4d91-bf7f-97ff6392d2c9","5eca3cc3-5c5c-4d94-9add-d01439381a7c","bf7d1e19-89e4-425c-9391-e0b21b9a8719","d86ff8bb-283d-479b-a9a5-ce9b9b05f504","1ab92327-545e-4fa3-8a3d-a01857e6481e","798635a3-95eb-42c3-a851-08aa8eee6e4c","7c2c2c44-1351-49f8-a31f-7e2ea268ea52","4f7e3731-9f55-4f8d-9537-9e99b651f0c3","fdd864ec-edbf-48b9-b4ec-e53a73f7f211","3c418097-2077-48dd-bad3-19ea2b17516b","1a639843-940f-4777-8b8f-9d357d8751b9","ee98f38a-a955-451b-9ef5-7d908acb2055","e1694891-b8c0-484b-bf27-495bcaf54622","52210fdd-4e64-4bd9-a50e-3ca3e6d4feaa","5ad4f481-43b1-4cdd-852b-e23e44456d65","d840b6ea-2b73-460d-bd91-5138d5e0fffa"]},
 }
 let modifiedContractMap: Record<string,{name:string, oldId:string}> = {}
 const itemPickupMap: Record<string,{apId:number, name:string, otherIds:string[], locations:string[], locationsNonMaster:string[], locationSpecificApIds:Record<string,number>}> = {
@@ -357,28 +357,28 @@ const targetTemplate = {
             }
 const baseId = 2023011800
 const apItemMap: Record<string, {apItemName: string, unlockableId:string, inventorySlot?: string, h3unlockable?:Unlockable, h2unlockable?:Unlockable, h1unlockable?:Unlockable}> = {
-    "1":{apItemName:"Mission - The Final Test",unlockableId:"FACILITY"},
-    "2":{apItemName:"Mission - The Showstopper",unlockableId:"PARIS"},
-    "3":{apItemName:"Mission - World of Tomorrow",unlockableId:"SAPIENZA"},
-    "4":{apItemName:"Mission - A Gilded Cage",unlockableId:"MARRAKESH"},
-    "5":{apItemName:"Mission - Club 27",unlockableId:"BANGKOK"},
-    "6":{apItemName:"Mission - Freedom Fighters",unlockableId:"COLORADO"},
-    "7":{apItemName:"Mission - Situs Inversus",unlockableId:"HOKKAIDO"},
-    "8":{apItemName:"Mission - Nightcall",unlockableId:"NEWZEALAND"},
-    "9":{apItemName:"Mission - The Finish Line",unlockableId:"MIAMI"},
-    "10":{apItemName:"Mission - Three-Headed Serpent",unlockableId:"COLOMBIA"},
-    "11":{apItemName:"Mission - Chasing a Ghost",unlockableId:"MUMBAI"},
-    "12":{apItemName:"Mission - Another Life",unlockableId:"NORTHAMERICA"},
-    "13":{apItemName:"Mission - The Ark Society",unlockableId:"THEISLAND"},
-    "14":{apItemName:"Mission - Golden Handshake",unlockableId:"GREEDY"},
-    "15":{apItemName:"Mission - The Last Resort",unlockableId:"STINGRAY"},
-    "16":{apItemName:"Mission - On Top of the World",unlockableId:"GOLDEN"},
-    "17":{apItemName:"Mission - Death in the Family",unlockableId:"ANCESTRAL"},
-    "18":{apItemName:"Mission - Apex Predator",unlockableId:"EDGY"},
-    "19":{apItemName:"Mission - End of an Era",unlockableId:"WET"},
-    "20":{apItemName:"Mission - The Farewell",unlockableId:"ELEGANT"},
-    "21":{apItemName:"Mission - Untouchable",unlockableId:"TRAPPED"},
-    "22":{apItemName:"Mission - Shadows in the Water",unlockableId:"ROCKY"},
+    "1":{apItemName:"Mission - The Final Test",unlockableId:""},
+    "2":{apItemName:"Mission - The Showstopper",unlockableId:""},
+    "3":{apItemName:"Mission - World of Tomorrow",unlockableId:""},
+    "4":{apItemName:"Mission - A Gilded Cage",unlockableId:""},
+    "5":{apItemName:"Mission - Club 27",unlockableId:""},
+    "6":{apItemName:"Mission - Freedom Fighters",unlockableId:""},
+    "7":{apItemName:"Mission - Situs Inversus",unlockableId:""},
+    "8":{apItemName:"Mission - Nightcall",unlockableId:""},
+    "9":{apItemName:"Mission - The Finish Line",unlockableId:""},
+    "10":{apItemName:"Mission - Three-Headed Serpent",unlockableId:""},
+    "11":{apItemName:"Mission - Chasing a Ghost",unlockableId:""},
+    "12":{apItemName:"Mission - Another Life",unlockableId:""},
+    "13":{apItemName:"Mission - The Ark Society",unlockableId:""},
+    "14":{apItemName:"Mission - Golden Handshake",unlockableId:""},
+    "15":{apItemName:"Mission - The Last Resort",unlockableId:""},
+    "16":{apItemName:"Mission - On Top of the World",unlockableId:""},
+    "17":{apItemName:"Mission - Death in the Family",unlockableId:""},
+    "18":{apItemName:"Mission - Apex Predator",unlockableId:""},
+    "19":{apItemName:"Mission - End of an Era",unlockableId:""},
+    "20":{apItemName:"Mission - The Farewell",unlockableId:""},
+    "21":{apItemName:"Mission - Untouchable",unlockableId:""},
+    "22":{apItemName:"Mission - Shadows in the Water",unlockableId:""},
     "23":{apItemName:"Suit - 47's Signature Suit",unlockableId:"TOKEN_OUTFIT_HITMANSUIT"},
     "24":{apItemName:"Suit - Tuxedo",unlockableId:"TOKEN_OUTFIT_PARIS_HERO_PARISSUIT"},
     "25":{apItemName:"Suit - Requiem Suit",unlockableId:"TOKEN_OUTFIT_LEGACY_HERO_REQUIEMSUIT"},
@@ -1404,6 +1404,31 @@ const apItemMap: Record<string, {apItemName: string, unlockableId:string, invent
     "1045":{apItemName:"Explosive - Rock Royalty Duck",unlockableId:"TOKEN_PROP_DEVICE_GROG_RUBBERDUCK_PROXIMITY_EXPLOSIVE"},
     "1046":{apItemName:"Tool - Candy Cane Crowbar",unlockableId:"TOKEN_PROP_TOOL_CROWBAR_XMAS_A"},
     "1047":{apItemName:"Starting Location - Chongqing - STARTING_LOCATION_WET_RAT_GLADIOLUS_DEFAULT_ENTRANCE",unlockableId:"STARTING_LOCATION_WET_RAT_GLADIOLUS_DEFAULT_ENTRANCE"},
+    "1048":{apItemName:"Destination - ICA Facility",unlockableId:""},
+    "1049":{apItemName:"Destination - Paris",unlockableId:""},
+    "1050":{apItemName:"Destination - Sapienza",unlockableId:""},
+    "1051":{apItemName:"Destination - Marrakesh",unlockableId:""},
+    "1052":{apItemName:"Destination - Bangkok",unlockableId:""},
+    "1053":{apItemName:"Destination - Colorado",unlockableId:""},
+    "1054":{apItemName:"Destination - Hokkaido",unlockableId:""},
+    "1055":{apItemName:"Destination - Hawkes Bay",unlockableId:""},
+    "1056":{apItemName:"Destination - Miami",unlockableId:""},
+    "1057":{apItemName:"Destination - Santa Fortuna",unlockableId:""},
+    "1058":{apItemName:"Destination - Mumbai",unlockableId:""},
+    "1059":{apItemName:"Destination - Whittleton Creek",unlockableId:""},
+    "1060":{apItemName:"Destination - Isle of Sgail",unlockableId:""},
+    "1061":{apItemName:"Destination - New York",unlockableId:""},
+    "1062":{apItemName:"Destination - Haven Island",unlockableId:""},
+    "1063":{apItemName:"Destination - Dubai",unlockableId:""},
+    "1064":{apItemName:"Destination - Dartmoor",unlockableId:""},
+    "1065":{apItemName:"Destination - Berlin",unlockableId:""},
+    "1066":{apItemName:"Destination - Chongqing",unlockableId:""},
+    "1067":{apItemName:"Destination - Mendoza",unlockableId:""},
+    "1068":{apItemName:"Destination - Carpathian Mountains",unlockableId:""},
+    "1069":{apItemName:"Destination - Ambrose Island",unlockableId:""},
+    "1070":{apItemName:"Destination - Austria",unlockableId:""},
+    "1071":{apItemName:"Destination - Singapore",unlockableId:""},
+    "1072":{apItemName:"Destination - Russia",unlockableId:""},
 
 
     "1500":{apItemName:"Package - Everythings",unlockableId:"EVERYTHING_PACKAGE"},
@@ -8286,6 +8311,9 @@ const getContractFromName = (contractName:string) =>{
         if(contractMap[modifiedContractMap[contractId].name].entitlement === contractName){
             return contractId
         }
+        if(contractMap[modifiedContractMap[contractId].name].destination === contractName){
+            return contractId
+        }
     }
 
     // if nothing was found, try snakecase
@@ -8350,7 +8378,7 @@ const setupUnlockables = (controller: Controller)=> {
 			}
         }else{
             const start = apItemMap[apid].apItemName.split(" - ")[0]
-            if(start !== "Mission" && start !== "Package" && customUnlockables[apItemMap[apid].unlockableId] !== undefined){
+            if(start !== "Mission" && start !== "Destination" && start !== "Package" && customUnlockables[apItemMap[apid].unlockableId] !== undefined){
                 errArchipelago("Unlockable "+unlockableId+" is not in allunlockables.json")
             }
         }
@@ -8747,7 +8775,6 @@ const addEliminationChallanges = (controller:Controller, slotData:slotData)=>{
 }
 const addModifiedMissions = (controller: Controller, slotData:slotData) => {
     // add copy of contracts to the game
-
     for (const missionName in contractMap){
         const missionData = slotData.missions[missionName]
 		if(missionData === undefined || !missionData.enabled){
@@ -8951,13 +8978,18 @@ const handleRecivedItems = (controller: Controller, itemIds: number[]) => {
         }
         const itemName = apItemMap[id].apItemName
 
-        if(itemName.startsWith("Mission -")){
+        if(apItemMap[id].unlockableId === ""){
             logArchipelago("Setting Flag: " + itemName)
 
             setFlag(itemName, true)
 
-            latestUnlockedLevel = getContractFromName(itemName.split("Mission - ")[1])
-                // TODO: somehow force update the menu and campaign
+            const latestUnlockedLevelCanidate = getContractFromName(itemName.split(" - ")[1])
+            if(getFlag("Mission - "+modifiedContractMap[latestUnlockedLevelCanidate].name)&&
+             getFlag("Destination - "+contractMap[modifiedContractMap[latestUnlockedLevelCanidate].name].destination)){
+                latestUnlockedLevel = latestUnlockedLevelCanidate
+                logArchipelago("Setting next Mission as "+modifiedContractMap[latestUnlockedLevel].name)
+            }
+            // TODO: somehow force update the menu and campaign
         }else{
             logArchipelago("Awarding Unlockable: "+apItemMap[id].unlockableId+" in "+(apItemMap[id].h3unlockable !== undefined ? "h3 " : "")+(apItemMap[id].h2unlockable !== undefined ? "h2 " : "")+(apItemMap[id].h1unlockable !== undefined ? "h1 " : ""))
             if(apItemMap[id].h3unlockable === undefined){
@@ -8999,7 +9031,6 @@ const handleRecivedItems = (controller: Controller, itemIds: number[]) => {
 			}
             let subtype = apItemMap[id].h3unlockable.Subtype
             if(everythingUnlockables[subtype!] !== undefined){
-
                 addToEverythingItem(
                     apItemMap[id].h3unlockable,
                     apItemMap[everythingUnlockables[subtype!].apId].h3unlockable,
@@ -9291,6 +9322,8 @@ function setupFlags(){
 
     for (const levelName in contractMap){
         setFlag("Mission - "+levelName, false)
+        setFlag("Destination - "+contractMap[levelName].destination, false)
+
     }
 }
 
@@ -9434,6 +9467,7 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         controller.inventoryService.clearInventoryCache()
         for (const levelName in contractMap){
             setFlag("Mission - "+levelName, false)
+            setFlag("Destination - "+contractMap[levelName].destination, false)
         }
         modifiedContractMap = {}
 

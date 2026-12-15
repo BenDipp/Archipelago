@@ -184,6 +184,19 @@ class IncludedSniperMissions(OptionSet):
     valid_keys = ["last_yardbird", "pen_and_sword", "crime_and_punishment"]
     default = []
 
+class RequiredMissionItems(Choice):
+    """
+    What are the requirements for each mission
+    - Only Mission: each mission needs their own unlock item (i.e.: "Mission - Final Test")
+    - Only Destination: each destination needs their own unlock item which unlocks all missions in that location (i.e.: "Destination - ICA Facility" unlocks "Final Test" and "Freeform Training")
+    - Both Mission and Destination: each mission has their own unlock item but the destination also needs to be unlocked (i.e.: "Final Test" requires both "Destination - ICA Facility" and "Mission - Final Test")
+    """
+    display_name = "Required MissionItems"
+    option_only_mission = 1
+    option_only_destination = 2
+    option_both_mission_and_destination = 3
+    default = 1
+
 class CheckForCompletion(MissionSet):
     """Add a check for beating each of the listed missions, regardless of Rating
     valid options: all, final_test, showstopper, world_of_tomorrow, gilded_cage, club_27, freedom_fighters, situs_inversus, nightcall, finish_line, three_headed_serpent, chasing_ghost, another_life, ark_society, golden_handshake, last_resort, top_of_world, death_in_family, apex_predator, end_of_era, farewell, untouchable, shadows_in_water, freeform_training, holiday_hoarders, icon, landslide, author, house_built_on_sand, source, vector, hokkaido_snow_festival, patient_zero, dartmoor_garden_show, last_yardbird, pen_and_sword, crime_and_punishment"""
@@ -575,6 +588,7 @@ class HitmanOptions(PerGameCommonOptions):
     included_bonus_missions: IncludedBonusMissions
     included_sniper_missions: IncludedSniperMissions
 
+    required_mission_items: RequiredMissionItems
     excluded_items: ExcludedItems
     excluded_starting_items: ExcludedStartingItems
     prioritized_filler: IncludedFiller
@@ -683,6 +697,7 @@ option_groups = [
             AdditionalContractPieces
         ]),
         OptionGroup("Item Settings",[
+            RequiredMissionItems,
             EnableEverythingItem,
             ExcludedItems,
             ExcludedStartingItems,
