@@ -67,7 +67,7 @@ class Goal(Choice):
     option_contract_collection = 3
     option_contract_collection_mission_completion = 4
     option_number_of_completions = 5
-    default = 2
+    default = 4
     
 class GoalDifficulty(Choice):
     """When goal is set to contract_collection_mission_completion or mission_completion, which rating the goal mission needs to be completed with to win.
@@ -104,7 +104,7 @@ class AdditionalContractPieces(Range):
     display_name = "Number of Additional Contract Pieces"
     range_end = 100
     range_start = 0
-    default = 5
+    default = 3
 
 class GameVersion(Choice):
     """
@@ -186,8 +186,8 @@ class IncludedSniperMissions(OptionSet):
 
 class RequiredMissionItems(Choice):
     """
-    What are the requirements for each mission
-    - Only Mission: each mission needs their own unlock item (i.e.: "Mission - Final Test")
+    What are the requirements for each mission to be playable
+    - Only Mission: each mission needs their own unlock item (i.e.: "Mission - Final Test" unlocks "Final Test")
     - Only Destination: each destination needs their own unlock item which unlocks all missions in that location (i.e.: "Destination - ICA Facility" unlocks "Final Test" and "Freeform Training")
     - Both Mission and Destination: each mission has their own unlock item but the destination also needs to be unlocked (i.e.: "Final Test" requires both "Destination - ICA Facility" and "Mission - Final Test")
     """
