@@ -9617,7 +9617,8 @@ module.exports = function archipelagoCampaign(controller: Controller) {
             const myStoryData = []
 
             for (const contractId in modifiedContractMap) {
-                if (getFlag("Mission - "+modifiedContractMap[contractId].name)){
+                if (getFlag("Mission - "+modifiedContractMap[contractId].name)&&
+                    getFlag("Destination - "+contractMap[modifiedContractMap[contractId].name].destination)){
 					myStoryData.push(
                         genSingleMissionFunc(contractId, gameVersion)
                     )
@@ -9686,7 +9687,8 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         const manifest:MissionManifest = JSON.parse(JSON.stringify(contractMap[modifiedContractMap[contractId].name].contractData))
 
         // Make level unplayable if it was reached outside of campaign menu
-        if(!getFlag("Mission - "+modifiedContractMap[contractId].name)){
+        if(!(getFlag("Mission - "+modifiedContractMap[contractId].name)&&
+         getFlag("Destination - "+contractMap[modifiedContractMap[contractId].name].destination))){
             errArchipelago("Attempted to launch contract "+contractId+", but Mission - "+modifiedContractMap[contractId].name+" is not unlocked. Making contract unlaunchable...")
             manifest.Metadata.ScenePath = manifest.Metadata.ScenePath+"Refusing to load"
         }
