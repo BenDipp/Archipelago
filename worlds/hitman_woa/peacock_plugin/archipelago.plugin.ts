@@ -9004,7 +9004,10 @@ const handleRecivedItems = (controller: Controller, itemIds: number[]) => {
             const alreadyUnlockedH3Unlockable = controller.configManager.configs.allunlockables.find((element: Unlockable) => element.Id === apItemMap[id].unlockableId)
 
 			if(alreadyUnlockedH3Unlockable !== undefined){ //Modify existing if it would be a copy
-				alreadyUnlockedH3Unlockable.Properties.GameAssets.push(...apItemMap[id].h3unlockable.Properties.GameAssets!)
+				if(id >= 1500 && id < 1520) {
+                    continue //no one has use for multiple everything items
+                }
+                alreadyUnlockedH3Unlockable.Properties.GameAssets.push(...apItemMap[id].h3unlockable.Properties.GameAssets!)
 				alreadyUnlockedH3Unlockable.Properties.RepositoryAssets.push(...apItemMap[id].h3unlockable.Properties.RepositoryAssets!)
 
                 const alreadyUnlockedH2Unlockable = controller.configManager.configs.H2allunlockables.find((element: Unlockable) => element.Id === apItemMap[id].unlockableId)
