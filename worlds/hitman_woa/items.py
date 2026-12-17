@@ -1129,7 +1129,8 @@ custom_item_table: dict[str,ItemTableEntry] = {
     "Suit - Knight":ItemTableEntry(1609, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"]),
     "Suit - Stone":ItemTableEntry(1610, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"]),
     "Suit - Knight (Siberia)":ItemTableEntry(1611, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"]),
-    "Suit - Stone (Siberia)":ItemTableEntry(1612, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"])
+    "Suit - Stone (Siberia)":ItemTableEntry(1612, False, ItemClassification.filler, [["sniper_suits"]], ["Suit - Any"]),
+    "Suit - Random Suit":ItemTableEntry(1613, False, ItemClassification.filler, [["N/A"]], ["Suit - Any"]),
 }
 
 trap_table: dict[str,ItemTableEntry] = { #TODO: consider if "Trap - NAME" format works so it can be consistent with the other items

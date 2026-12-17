@@ -10,7 +10,7 @@ import {
     GenSingleVideoFunc,
     MissionManifest,
     PlayNextGetCampaignsHookReturn,
-    RegistryChallenge,
+    RegistryChallenge, type RequestWithJwt,
     Unlockable,
 } from "@peacockproject/core/types/types"
 
@@ -21,11 +21,14 @@ import { ChallengePack } from "@peacockproject/core/candle/challengeService"
 import { asyncGuard, getUserData, loadUserData, writeUserData } from "@peacockproject/core/databaseHandler"
 import * as fs from "fs"
 import path from "path"
+import { menuDataRouter } from "@peacockproject/core/menuData"
+import { PlanningQuery } from "@peacockproject/core/types/gameSchemas"
 
 interface slotData {
     difficulty:"normal" | "hard" | "easy",
     seed:string,
     everythingItemInInventory:boolean,
+    randomSuit:"off" | "from_unlocked" | "from_all"
     genVersion:string,
     clientVersion:string,
     checks: {
@@ -1455,7 +1458,7 @@ const apItemMap: Record<string, {apItemName: string, unlockableId:string, invent
     "1610":{apItemName:"Suit - Stone", unlockableId: "Suit - Stone"},
     "1611":{apItemName:"Suit - Knight (Siberia)", unlockableId: "Suit - Knight (Siberia)"},
     "1612":{apItemName:"Suit - Stone (Siberia)", unlockableId: "Suit - Stone (Siberia)"},
-
+    "1613":{apItemName:"Random Suit", unlockableId: "Random Suit"},
 }
 // when pasting a new apItemMap, don't forget the custom items (packages and Heavy snipers)
 const targetMap: Record<string, {targetId:string, contractId:string, name:string, imagePath:string}> = {
@@ -8295,7 +8298,7 @@ let challangeIdToApIdMap:Record<string,number> = {}
 let challangesNeedToBeUnset:boolean = false
 let lastUserSeen:{userId:string, gameVersion:GameVersion} | undefined = undefined
 let SSEres: any = undefined
-let outstandingSSEmsgs = []
+let outstandingSSEmsgs:{id:string, text:string}[] = []
 const logTag = "Archipelago Plugin"
 const logArchipelago = (msg: string) => {
     log(LogLevel.INFO, msg, logTag)
@@ -8327,7 +8330,7 @@ const getContractFromName = (contractName:string) =>{
     return "ERROR but cant return undefined otherwise typescript will murder my family"
 }
 
-
+let randomSuitMode = "off"
 let latestUnlockedLevel = ""
 
 const listOfUnsentChecks:number[] = []
@@ -9440,6 +9443,7 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         outstandingSSEmsgs = []
         listOfUncheckedChallanges = []
         collectedContractPieces = 0
+        randomSuitMode = req.body.randomSuit
         controller.configManager.configs.allunlockables.splice(0, controller.configManager.configs.allunlockables.length)
 		controller.configManager.configs.H2allunlockables.splice(0, controller.configManager.configs.H2allunlockables.length)
         controller.configManager.configs.Legacyallunlockables.splice(0, controller.configManager.configs.Legacyallunlockables.length)
@@ -9563,7 +9567,42 @@ module.exports = function archipelagoCampaign(controller: Controller) {
         sendToSSE(req.params.msg)
         res.status(200).send()
     })
-
+    menuDataRouter.get(
+        "/planning",
+        // @ts-expect-error Jwt props.
+        (req: RequestWithJwt<PlanningQuery>, res, next) => {
+            let unlockable = controller.inventoryService.getUnlockableById("TOKEN_OUTFIT_RANDOM", req.gameVersion)
+            if(unlockable !== undefined){
+                let chosenSuitUnlockable:Unlockable|{Id:string,Properties:{RepositoryId:string}} = {Id:"(Help, couldnt find random suit, using default one)", Properties:{RepositoryId:"4fc9396e-2619-4e66-a51e-2bd366230da7"}} //Singature Suit
+                if(randomSuitMode == "from_all"){
+                    //TODO: currently veeeery conservative regarding Entitlements (disallowes any DLC suit)
+                    if(req.gameVersion == "h3"){
+                        let validRandomSuits = Object.values(apItemMap).filter((value) => value.h3unlockable !== undefined && value.h3unlockable.Type == "disguise" && value.h3unlockable.Id != "TOKEN_OUTFIT_RANDOM" && value.h3unlockable.Properties.Entitlements == undefined)
+                        chosenSuitUnlockable = validRandomSuits[Math.floor(Math.random() * validRandomSuits.length)].h3unlockable!
+                    } else if(req.gameVersion == "h2"){
+                        let validRandomSuits = Object.values(apItemMap).filter((value) => value.h2unlockable !== undefined && value.h2unlockable.Type == "disguise" && value.h2unlockable.Id != "TOKEN_OUTFIT_RANDOM" && value.h2unlockable.Properties.Entitlements == undefined)
+                        chosenSuitUnlockable = validRandomSuits[Math.floor(Math.random() * validRandomSuits.length)].h2unlockable!
+                    } else if(req.gameVersion == "h1"){
+                        let validRandomSuits = Object.values(apItemMap).filter((value) => value.h1unlockable !== undefined && value.h1unlockable.Type == "disguise" && value.h1unlockable.Id != "TOKEN_OUTFIT_RANDOM" && value.h1unlockable.Properties.Entitlements == undefined)
+                        chosenSuitUnlockable = validRandomSuits[Math.floor(Math.random() * validRandomSuits.length)].h1unlockable!
+                    }
+                }else if(randomSuitMode == "from_unlocked") {
+                    let validRandomSuits = controller.inventoryService.createInventory(req.jwt.unique_name,req.gameVersion).filter((inventoryItem) => inventoryItem.Unlockable.Type == "disguise" && inventoryItem.Unlockable.Id != "TOKEN_OUTFIT_RANDOM")
+                    if(validRandomSuits.length != 0){
+                        chosenSuitUnlockable = validRandomSuits[Math.floor(Math.random() * validRandomSuits.length)].Unlockable
+                    }
+                }else{
+                    next()
+                    return
+                }
+                unlockable.Properties.RepositoryId = chosenSuitUnlockable.Properties.RepositoryId
+                controller.inventoryService.clearInventoryCache()
+                logArchipelago("Rerolling random suit to "+ chosenSuitUnlockable.Id)
+            }
+            next()
+        }
+    )
+    menuDataRouter.stack.unshift(menuDataRouter.stack.pop()!) //make sure this is called first
     // =============== CAMPAIGN SETUP ==================
     controller.hooks.contributeCampaigns.tap("addArchipelagoCampaign",
         (

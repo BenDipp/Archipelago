@@ -454,6 +454,21 @@ class IncludeSniperSuits(Toggle):
     Only available on game version HITMAN 3 and HITMAN 2"""
     display_name = "Include Sniper Assassin Suits"
 
+class IncludeRandomStartingSuit(Choice):
+    """
+    Include a random suit in starting inventory
+    **none**: No Suit is added to Starting Inventory
+    **static**: Adds one random suit to the starting inventory
+    **dynamic from unlocked**: include a suit in starting inventory, which changes each mission to random suit you have already unlocked.
+    **dynamic from all**: include a suit in starting inventory, which changes each mission to a random suit in the game.
+    """
+    display_name = "Random Starting Suit"
+    option_none = 0
+    option_static = 1
+    option_dynamic_from_unlocked = 2
+    option_dynamic_from_all = 3
+    default = option_none
+
 class IncludeDeluxeItems(Toggle):
     """Include Items from the HITMAN 3 Deluxe Pack"""
     display_name = "Include Deluxe Pack Items"
@@ -591,6 +606,7 @@ class HitmanOptions(PerGameCommonOptions):
     required_mission_items: RequiredMissionItems
     excluded_items: ExcludedItems
     excluded_starting_items: ExcludedStartingItems
+    random_starting_suit: IncludeRandomStartingSuit
     prioritized_filler: IncludedFiller
     item_packages: EnableEverythingItem
     include_sniper_assassin_weapons: IncludeHeavySnipers
@@ -701,6 +717,7 @@ option_groups = [
             EnableEverythingItem,
             ExcludedItems,
             ExcludedStartingItems,
+            IncludeRandomStartingSuit,
             IncludedFiller,
             IncludeHeavySnipers,
             TrapPercent,

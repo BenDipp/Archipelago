@@ -217,6 +217,7 @@ class HitmanContext(SuperContext):
                     "difficulty":self.slot_data.get("difficulty","normal"),
                     "seed":self.current_seed,
                     "everythingItemInInventory":self.slot_data.get("item_packages","") == 1, #option_in_inventory
+                    "randomSuit":self.slot_data.get("random_suit","off"),
                     "checks":all_checks,
                     "missions":mission_data,
                     "genVersion":self.slot_data.get("gen_version","pre-0.8.0"),

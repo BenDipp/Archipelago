@@ -878,6 +878,12 @@ class HitmanWorld(World):
             if sum(1 for location in self.multiworld.get_locations(self.player) if test_state.can_reach(location)) < 3:
                 raise OptionError("Sphere 1 contains not enough locations for \"Both Mission and Destination\" mode. Please add more locations.")
 
+        if self.options.random_starting_suit.value == self.options.random_starting_suit.option_static:
+            suits = list(name for name, item in item_table.items() if "Suit - Any" in item.item_groups and item.is_allowed(self.enabled_entitlements[self.player]))
+            self.push_precollected(self.create_item(self.random.choice(suits)))
+        elif self.options.random_starting_suit.value != self.options.random_starting_suit.option_none:
+            self.push_precollected(self.create_item("Suit - Random Suit"))
+
         self.multiworld.itempool.extend(item_pool)
 
     def fill_hook(self,
@@ -953,5 +959,15 @@ class HitmanWorld(World):
         if hasattr(self, "allowed_sanity_checks"):
             #TODO: Discouraged by "world api.md" docs, but found no other way to give that data to UT at the right time
             slotdata["allowed_sanity_checks"] = self.allowed_sanity_checks
+
+        match self.options.random_starting_suit.value:
+            case self.options.random_starting_suit.option_none:
+                slotdata["random_suit"] = "off"
+            case self.options.random_starting_suit.option_static:
+                slotdata["random_suit"] = "off"
+            case self.options.random_starting_suit.option_dynamic_from_unlocked:
+                slotdata["random_suit"] = "from_unlocked"
+            case self.options.random_starting_suit.option_dynamic_from_all:
+                slotdata["random_suit"] = "from_all"
 
         return slotdata
